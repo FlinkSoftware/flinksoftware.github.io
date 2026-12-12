@@ -1,0 +1,859 @@
+<!doctype html><html lang="nl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Trainingen Kubernetes, secure coding en AI | Flink Software</title>
+    <meta name="description" content="Incompany training van één dag in Kubernetes, secure coding of Claude Code, door engineers uit de praktijk. € 4.000 per groep, exclusief btw.">
+    <link rel="canonical" href="https://flinksoftware.com/trainingen">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="theme-color" content="#04172e">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Flink Software">
+    <meta property="og:locale" content="nl_NL">
+    <meta property="og:url" content="https://flinksoftware.com/trainingen">
+    <meta property="og:title" content="Trainingen Kubernetes, secure coding en AI | Flink Software">
+    <meta property="og:description" content="Incompany training van één dag in Kubernetes, secure coding of Claude Code, door engineers uit de praktijk. € 4.000 per groep, exclusief btw.">
+    <meta property="og:image" content="https://flinksoftware.com/img/og/og-trainingen.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Trainingen met minder slides, meer terminal. Incompany voor € 4.000 per groep.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="preload" href="/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/app.css">
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-JJHWMCQYCE", { allow_google_signals: false, allow_ad_personalization_signals: false });
+      (function () {
+        var loaded = false;
+        function load() {
+          if (loaded) return;
+          loaded = true;
+          var script = document.createElement("script");
+          script.async = true;
+          script.src = "https://www.googletagmanager.com/gtag/js?id=G-JJHWMCQYCE";
+          document.head.appendChild(script);
+        }
+        ["scroll", "pointerdown", "keydown"].forEach(function (type) {
+          window.addEventListener(type, load, { once: true, passive: true });
+        });
+        setTimeout(load, 3000);
+      })();
+      // Click measurement: cta_click on links with data-track, contact_click on every phone and e-mail link.
+      (function () {
+        function measure(event) {
+          if (event.type === "auxclick" && event.button !== 1) return;
+          var link = event.target.closest ? event.target.closest("a") : null;
+          if (!link || typeof gtag !== "function") return;
+          var href = link.getAttribute("href") || "";
+          var area = link.closest("section[id], header, footer");
+          var where = area ? area.id || area.tagName.toLowerCase() : "page";
+          if (href.indexOf("tel:") === 0 || href.indexOf("mailto:") === 0) {
+            gtag("event", "contact_click", { method: href.indexOf("tel:") === 0 ? "phone" : "email", click_location: where });
+          } else if (link.dataset.track) {
+            gtag("event", link.dataset.track, {
+              click_text: link.textContent.replace(/\s+/g, " ").trim(),
+              click_location: where,
+              link_url: href,
+            });
+          }
+        }
+        document.addEventListener("click", measure);
+        document.addEventListener("auxclick", measure);
+      })();
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://flinksoftware.com/#organization",
+      "name": "Flink Software B.V.",
+      "alternateName": "Flink Software",
+      "url": "https://flinksoftware.com/",
+      "logo": "https://flinksoftware.com/img/flink-software.svg",
+      "image": "https://flinksoftware.com/img/og/og-standaard.jpg",
+      "description": "Flink Software bouwt, beveiligt en moderniseert bedrijfskritische software. Senior engineers uit Nijmegen, voor organisaties in heel Nederland.",
+      "email": "info@flinksoftware.com",
+      "telephone": "+31246757990",
+      "vatID": "NL866609209B01",
+      "duns": "965542492",
+      "identifier": { "@type": "PropertyValue", "propertyID": "KVK", "value": "94025711" },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Hollandiaweg 3",
+        "postalCode": "6541 BL",
+        "addressLocality": "Nijmegen",
+        "addressRegion": "Gelderland",
+        "addressCountry": "NL"
+      },
+      "areaServed": { "@type": "Country", "name": "Nederland" },
+      "founder": [
+        { "@type": "Person", "name": "Adis Ćorović" },
+        { "@type": "Person", "name": "Tonny Garić" }
+      ],
+      "sameAs": ["https://www.linkedin.com/company/flinksoftware/"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://flinksoftware.com/#website",
+      "name": "Flink Software",
+      "url": "https://flinksoftware.com/",
+      "inLanguage": "nl",
+      "publisher": { "@id": "https://flinksoftware.com/#organization" }
+    },
+    {
+      "@type": "Course",
+      "name": "Kubernetes voor teams die al met containers werken.",
+      "description": "Je team bouwt images en draait containers, en wil de stap naar Kubernetes zetten. In één dag zet je team een applicatie op een cluster, rolt een nieuwe versie uit zonder downtime en oefent met de fouten die je het vaakst tegenkomt.",
+      "provider": { "@id": "https://flinksoftware.com/#organization" },
+      "inLanguage": "nl",
+      "url": "https://flinksoftware.com/trainingen#kubernetes",
+      "offers": { "@type": "Offer", "category": "Incompany", "price": "4000", "priceCurrency": "EUR", "priceSpecification": { "@type": "PriceSpecification", "price": "4000", "priceCurrency": "EUR", "valueAddedTaxIncluded": false } },
+      "hasCourseInstance": { "@type": "CourseInstance", "courseMode": ["Onsite", "Online"], "courseWorkload": "P1D" }
+    },
+    {
+      "@type": "Course",
+      "name": "Secure coding en code reviews voor je team.",
+      "description": "Een kwetsbaarheid die je voorkomt of in de pull request vindt, hoeft niemand in productie te herstellen. In één dag leert je team veilige code schrijven en code lezen vanuit de aanvaller.",
+      "provider": { "@id": "https://flinksoftware.com/#organization" },
+      "inLanguage": "nl",
+      "url": "https://flinksoftware.com/trainingen#secure-coding",
+      "offers": { "@type": "Offer", "category": "Incompany", "price": "4000", "priceCurrency": "EUR", "priceSpecification": { "@type": "PriceSpecification", "price": "4000", "priceCurrency": "EUR", "valueAddedTaxIncluded": false } },
+      "hasCourseInstance": { "@type": "CourseInstance", "courseMode": ["Onsite", "Online"], "courseWorkload": "P1D" }
+    },
+    {
+      "@type": "Course",
+      "name": "Claude Code voor DevSecOps-teams.",
+      "description": "Claude Code is de AI-agent van Anthropic die zelfstandig code leest en schrijft. In één dag richt je team die in op de eigen repository, met een veilige, herhaalbare werkwijze voor het hele team.",
+      "provider": { "@id": "https://flinksoftware.com/#organization" },
+      "inLanguage": "nl",
+      "url": "https://flinksoftware.com/trainingen#claude-code",
+      "offers": { "@type": "Offer", "category": "Incompany", "price": "4000", "priceCurrency": "EUR", "priceSpecification": { "@type": "PriceSpecification", "price": "4000", "priceCurrency": "EUR", "valueAddedTaxIncluded": false } },
+      "hasCourseInstance": { "@type": "CourseInstance", "courseMode": ["Onsite", "Online"], "courseWorkload": "P1D" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Waar en wanneer vinden de trainingen plaats?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Op een datum die we samen kiezen. We plannen op korte termijn: meestal is de intake binnen een week en de training zo’n vier weken later. Je kiest één dag, bij je op locatie, bij Flink Software of online, of twee dagdelen online. Het zijn incompany trainingen voor één team of organisatie. Open inschrijving met vaste datums hebben we nu niet." }
+        },
+        {
+          "@type": "Question",
+          "name": "Hoe stemmen jullie de training af op ons team?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Met een online intake van 30 minuten met de deelnemers. We vragen wat ze al doen, met welke stack ze werken en waar ze vastlopen. Daar kiezen we de voorbeelden, de accenten en het tempo bij, binnen het programma van de dag. Wil je bij Kubernetes labs op je eigen applicatie, of bij secure coding een pre-scan van je eigen code, dan is dat maatwerk met een eigen prijs." }
+        },
+        {
+          "@type": "Question",
+          "name": "Wat hebben deelnemers nodig?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Een laptop met een terminal en rechten om software te installeren. Voor Kubernetes draait het oefencluster lokaal op de laptop, zodat je geen cloudaccount nodig hebt. Voor Claude Code heeft elke deelnemer een licentie van je organisatie nodig, via Team, Enterprise of de API. Kies je bij secure coding voor het deel over AI, dan gebruik je de AI-assistent waarvoor je organisatie licenties heeft. Een week vooraf krijgen deelnemers de instructies en een controle of alles werkt." }
+        },
+        {
+          "@type": "Question",
+          "name": "Werken we met onze eigen code?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Bij Claude Code wel. Je team werkt in de eigen repository, op taken uit de eigen backlog, met de licenties van je organisatie. De code blijft in je eigen omgeving. Bij Kubernetes kan het met een voorbereidingsdag, waarin we de labs afstemmen op je applicatie en platform. Bij secure coding kunnen we vooraf een pre-scan van je repository doen en de bevindingen als lesmateriaal gebruiken. Voor die pre-scan gelden dezelfde afspraken als voor onze security audit. Waar nodig of gewenst tekenen we vooraf een NDA." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is één dag genoeg?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Voor een goede start wel. Elke training is zo ingedeeld dat je team de dag erna zelf verder kan. Niet alles past in een dag, en dat zeggen we er per training bij. De onderwerpen die verder gaan dan de eerste dag, vind je in de verdiepingsdag." }
+        },
+        {
+          "@type": "Question",
+          "name": "Zijn dit officiële trainingen met een examen of certificaat?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Nee. Het zijn praktijktrainingen van Flink Software, onafhankelijk van de makers van de tools. De Kubernetes-training is geen voorbereiding op de certificeringsexamens CKA en CKAD, en de Claude Code-training is geen training van Anthropic. Er is geen examen. Elke deelnemer krijgt een bewijs van deelname, met de leerdoelen en het aantal uren." }
+        },
+        {
+          "@type": "Question",
+          "name": "Werkt de training secure coding met AI?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Als je organisatie dat wil. Standaard werkt je team zonder AI, en is er meer tijd voor het lab. Wil je AI erbij, dan voegen we reviewen met AI en het beoordelen van code van AI toe, met de AI-assistent waarvoor je organisatie licenties heeft. De prijs blijft gelijk. Geef je keuze door in de kennismaking of de intake." }
+        },
+        {
+          "@type": "Question",
+          "name": "Vervangt de training secure coding een pentest of een audit?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Nee. In de training leert je team zelf veilige code schrijven en kwetsbaarheden vinden, in de dagelijkse code review. Een pentest test je draaiende systeem van buitenaf. Bij een security audit onderzoeken wij je code en krijg je een rapport met bewijs per bevinding. Ze vullen elkaar aan. De audit laat zien waar je staat, de training helpt voorkomen dat er nieuwe fouten bijkomen." }
+        },
+        {
+          "@type": "Question",
+          "name": "Waar gaat onze code heen als we met Claude Code werken?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Claude Code stuurt de code waarmee je werkt naar het AI-model om die te verwerken. Dat draait bij Anthropic, of bij de cloudleverancier via wie je organisatie Claude afneemt. Wat er daarna mee gebeurt, hangt af van je contract en je instellingen. In de training lopen we langs waar je die afspraken en instellingen vindt, en waarom code van je organisatie niet onder een persoonlijk account hoort. Wat past bij het beleid van je organisatie, beslis je zelf." }
+        },
+        {
+          "@type": "Question",
+          "name": "Werkt de Claude Code-training ook voor teams met een andere AI-codeertool?",
+          "acceptedAnswer": { "@type": "Answer", "text": "De principes zijn overdraagbaar. Context geven, eerst plannen, regels afdwingen en elke wijziging lezen werkt bij elke tool. De labs en voorbeelden zijn in Claude Code. Werkt je team met een andere tool, zeg dat dan in de intake." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is onze software veilig na de training?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Het doel is dat je team daarna meer fouten voorkomt, en de rest eerder vindt. Een training maakt je software niet vanzelf veilig, en geen enkele review vindt gegarandeerd alles. Beveiliging blijft doorlopend werk. Wil je weten waar je nu staat, dan past een security audit." }
+        },
+        {
+          "@type": "Question",
+          "name": "Helpt een training bij de Cyberbeveiligingswet of ISO 27001?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Een training kan helpen, maar is op zichzelf geen bewijs dat je voldoet. De zorgplicht uit die wet en de norm ISO 27001 vragen om veilig ontwikkelen en om kennis bij je mensen. Een bepaalde training schrijven ze niet voor. Scholing die je kunt aantonen en een vastgelegd reviewproces helpen je bij de onderbouwing. Welk bewijs een auditor of toezichthouder van je vraagt, bepaalt die zelf." }
+        },
+        {
+          "@type": "Question",
+          "name": "Wat als de training niet aansluit op ons niveau?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Daarvoor is de intake met de deelnemers. Zien we daar dat een training niet past, dan hoor je dat direct en zoeken we samen naar wat wel past." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <a href="#inhoud" class="sr-only z-50 rounded-full bg-ink px-5 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Naar de inhoud</a>
+    <header class="absolute inset-x-0 top-0 z-40 text-white [--scan-frame:rgb(255_255_255/0.5)]">
+  <nav class="wrap flex h-16 items-center justify-between gap-6 lg:h-22" aria-label="Hoofdmenu">
+    <a href="/" class="-m-1 rounded-sm p-1 text-white">
+      <svg class="h-5 w-auto max-[379px]:h-[1.0625rem] lg:h-7" viewBox="0 0 698 100" fill="currentColor" role="img" aria-label="Flink Software, naar de homepage" focusable="false"><path d="m50 15.2v11.3h-29.1v17.9h22.3v11.1h-22.3v29.5h-14v-69.8zm22.9273-4.2v74h-14v-74zm19.9321 12c-2.4667 0-4.5334-.7667-6.2-2.3-1.6-1.6-2.4-3.5667-2.4-5.9s.8-4.2667 2.4-5.80001c1.6666-1.59999 3.7333-2.39999 6.2-2.39999 2.4666 0 4.5.8 6.1 2.39999 1.6666 1.53331 2.4996 3.46671 2.4996 5.80001s-.833 4.3-2.4996 5.9c-1.6 1.5333-3.6334 2.3-6.1 2.3zm6.9 6.6v55.4h-14v-55.4zm43.5316-.8c6.6 0 11.934 2.1 16 6.3 4.067 4.1333 6.1 9.9333 6.1 17.4v32.5h-14v-30.6c0-4.4-1.1-7.7667-3.3-10.1-2.2-2.4-5.2-3.6-9-3.6-3.866 0-6.933 1.2-9.2 3.6-2.2 2.3333-3.3 5.7-3.3 10.1v30.6h-14v-55.4h14v6.9c1.867-2.4 4.234-4.2667 7.1-5.6 2.934-1.4 6.134-2.1 9.6-2.1zm67.214 56.2-18.8-23.6v23.6h-14v-74h14v42.1l18.6-23.5h18.2l-24.4 27.8 24.6 27.6zm72.526.7c-4.866 0-9.266-.8333-13.2-2.5-3.866-1.6667-6.933-4.0667-9.2-7.2-2.266-3.1333-3.433-6.8333-3.5-11.1h15c.2 2.8667 1.2 5.1333 3 6.8 1.867 1.6667 4.4 2.5 7.6 2.5 3.267 0 5.834-.7667 7.7-2.3 1.867-1.6 2.8-3.6667 2.8-6.2 0-2.0667-.633-3.7667-1.9-5.1-1.266-1.3333-2.866-2.3667-4.8-3.1-1.866-.8-4.466-1.6667-7.8-2.6-4.533-1.3333-8.233-2.6333-11.1-3.9-2.8-1.3333-5.233-3.3-7.3-5.9-2-2.6667-3-6.2-3-10.6 0-4.1333 1.034-7.7333 3.1-10.8 2.067-3.0667 4.967-5.4 8.7-7 3.734-1.6667 8-2.5 12.8-2.5 7.2 0 13.034 1.7667 17.5 5.3 4.534 3.4667 7.034 8.3333 7.5 14.6h-15.4c-.133-2.4-1.166-4.3667-3.1-5.9-1.866-1.6-4.366-2.4-7.5-2.4-2.733 0-4.933.7-6.6 2.1-1.6 1.4-2.4 3.4333-2.4 6.1 0 1.8667.6 3.4333 1.8 4.7 1.267 1.2 2.8 2.2 4.6 3 1.867.7333 4.467 1.6 7.8 2.6 4.534 1.3333 8.234 2.6667 11.1 4 2.867 1.3333 5.334 3.3333 7.4 6 2.067 2.6667 3.1 6.1667 3.1 10.5 0 3.7333-.966 7.2-2.9 10.4-1.933 3.2-4.766 5.7667-8.5 7.7-3.733 1.8667-8.166 2.8-13.3 2.8zm60.438.2c-5.334 0-10.134-1.1667-14.4-3.5-4.267-2.4-7.634-5.7667-10.1-10.1-2.4-4.3333-3.6-9.3333-3.6-15s1.233-10.6667 3.7-15c2.533-4.3333 5.966-7.6667 10.3-10 4.333-2.4 9.166-3.6 14.5-3.6 5.333 0 10.166 1.2 14.5 3.6 4.333 2.3333 7.733 5.6667 10.2 10 2.533 4.3333 3.8 9.3333 3.8 15s-1.3 10.6667-3.9 15c-2.534 4.3333-6 7.7-10.4 10.1-4.334 2.3333-9.2 3.5-14.6 3.5zm0-12.2c2.533 0 4.9-.6 7.1-1.8 2.266-1.2667 4.066-3.1333 5.4-5.6 1.333-2.4667 2-5.4667 2-9 0-5.2667-1.4-9.3-4.2-12.1-2.734-2.8667-6.1-4.3-10.1-4.3s-7.367 1.4333-10.1 4.3c-2.667 2.8-4 6.8333-4 12.1s1.3 9.3333 3.9 12.2c2.666 2.8 6 4.2 10 4.2zm63.569-32.6h-9.7v43.9h-14.2v-43.9h-6.3v-11.5h6.3v-2.8c0-6.8 1.934-11.8 5.8-15 3.867-3.2 9.7-4.7 17.5-4.5v11.8c-3.4-.0667-5.766.5-7.1 1.7-1.333 1.2-2 3.3667-2 6.5v2.3h9.7zm24.373 0v26.8c0 1.8667.433 3.2333 1.3 4.1.933.8 2.467 1.2 4.6 1.2h6.5v11.8h-8.8c-11.8 0-17.7-5.7333-17.7-17.2v-26.7h-6.6v-11.5h6.6v-13.7h14.1v13.7h12.4v11.5zm98.269-11.5-16.2 55.4h-15.1l-10.1-38.7-10.1 38.7h-15.2l-16.3-55.4h14.2l9.8 42.2 10.6-42.2h14.8l10.4 42.1 9.8-42.1zm2.975 27.5c0-5.6 1.1-10.5667 3.3-14.9 2.267-4.3333 5.3-7.6667 9.1-10 3.867-2.3333 8.167-3.5 12.9-3.5 4.134 0 7.734.8333 10.8 2.5 3.134 1.6667 5.634 3.7667 7.5 6.3v-7.9h14.1v55.4h-14.1v-8.1c-1.8 2.6-4.3 4.7667-7.5 6.5-3.133 1.6667-6.766 2.5-10.9 2.5-4.666 0-8.933-1.2-12.8-3.6-3.8-2.4-6.833-5.7667-9.1-10.1-2.2-4.4-3.3-9.4333-3.3-15.1zm43.6.2c0-3.4-.666-6.3-2-8.7-1.333-2.4667-3.133-4.3333-5.4-5.6-2.266-1.3333-4.7-2-7.3-2s-5 .6333-7.2 1.9-4 3.1333-5.4 5.6c-1.333 2.4-2 5.2667-2 8.6s.667 6.2667 2 8.8c1.4 2.4667 3.2 4.3667 5.4 5.7 2.267 1.3333 4.667 2 7.2 2 2.6 0 5.034-.6333 7.3-1.9 2.267-1.3333 4.067-3.2 5.4-5.6 1.334-2.4667 2-5.4 2-8.8zm40.774-19.1c1.8-2.9333 4.133-5.2333 7-6.9 2.933-1.6667 6.267-2.5 10-2.5v14.7h-3.7c-4.4 0-7.733 1.0333-10 3.1-2.2 2.0667-3.3 5.6667-3.3 10.8v27.6h-14v-55.4h14zm76.93 17.9c0 2-.134 3.8-.4 5.4h-40.5c.333 4 1.733 7.1333 4.2 9.4 2.466 2.2667 5.5 3.4 9.1 3.4 5.2 0 8.9-2.2333 11.1-6.7h15.1c-1.6 5.3333-4.667 9.7333-9.2 13.2-4.534 3.4-10.1 5.1-16.7 5.1-5.334 0-10.134-1.1667-14.4-3.5-4.2-2.4-7.5-5.7667-9.9-10.1-2.334-4.3333-3.5-9.3333-3.5-15 0-5.7333 1.166-10.7667 3.5-15.1 2.333-4.3333 5.6-7.6667 9.8-10s9.033-3.5 14.5-3.5c5.266 0 9.966 1.1333 14.1 3.4 4.2 2.2667 7.433 5.5 9.7 9.7 2.333 4.1333 3.5 8.9 3.5 14.3zm-14.5-4c-.067-3.6-1.367-6.4667-3.9-8.6-2.534-2.2-5.634-3.3-9.3-3.3-3.467 0-6.4 1.0667-8.8 3.2-2.334 2.0667-3.767 4.9667-4.3 8.7z"/></svg>
+
+    </a>
+    <div class="hidden items-center gap-8 lg:flex">
+      <button type="button" popovertarget="menu-diensten" class="rounded-sm py-1 text-[0.9375rem] font-medium lg:text-[1.0625rem] leading-tight underline-offset-[0.45em] decoration-2 hover:underline text-white flex cursor-pointer items-center gap-1 underline text-white" aria-current="true">
+        Diensten <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9L12 15L18 9"/></svg>
+
+      </button>
+      <a href="/blog/" class="rounded-sm py-1 text-[0.9375rem] font-medium lg:text-[1.0625rem] leading-tight underline-offset-[0.45em] decoration-2 hover:underline text-white ">Blog</a>
+      <a href="/over-ons" class="rounded-sm py-1 text-[0.9375rem] font-medium lg:text-[1.0625rem] leading-tight underline-offset-[0.45em] decoration-2 hover:underline text-white ">Over ons</a>
+    </div>
+    <div class="flex items-center gap-3 sm:gap-5 lg:gap-7">
+      <a href="/security-code-audit" class="btn-ai max-[359px]:hidden max-sm:min-h-10 max-sm:gap-2 max-sm:px-3.5 max-sm:text-[0.875rem] max-[379px]:px-3 max-[379px]:text-[0.8125rem] lg:min-h-12 lg:pl-7 lg:pr-6 lg:text-[1.0625rem]"><span class="sm:hidden">Security Audit</span><span class="max-sm:hidden">Security Code Audit met AI</span> <svg class="size-4 max-[399px]:hidden sm:size-[18px] lg:size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g class="scan-corners"><path d="M4 8.5V5.5C4 4.5 4.5 4 5.5 4H8.5"/><path d="M15.5 4H18.5C19.5 4 20 4.5 20 5.5V8.5"/><path d="M20 15.5V18.5C20 19.5 19.5 20 18.5 20H15.5"/><path d="M8.5 20H5.5C4.5 20 4 19.5 4 18.5V15.5"/></g><path class="scan-dot" d="M10.5 10.5H13.5V13.5H10.5V10.5Z" fill="currentColor"/></svg>
+</a>
+      <a href="/contact" class="max-lg:hidden rounded-sm py-1 text-[0.9375rem] font-medium lg:text-[1.0625rem] leading-tight underline-offset-[0.45em] decoration-2 hover:underline text-white ">Contact</a>
+      <button type="button" popovertarget="menu-mobiel" class="-m-2 flex size-11 cursor-pointer items-center justify-center rounded-full lg:hidden" aria-label="Menu">
+        <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7H20"/><path d="M4 12H20"/><path d="M4 17H20"/></svg>
+
+      </button>
+    </div>
+  </nav>
+
+  <div id="menu-diensten" popover class="menu-popover absolute top-[5.75rem] left-1/2 w-[min(78rem,calc(100vw-3rem))] -translate-x-1/2">
+    <ul class="grid grid-cols-4 gap-2 rounded-2xl bg-card p-3 text-ink shadow-menu ring-1 ring-line">
+      <li>
+        <a href="/security-code-audit" class="group flex h-full flex-col gap-2 rounded-xl p-5 hover:bg-bg-subtle aria-[current=page]:bg-bg-subtle">
+          <span class="text-pillar-security"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.8L4.5 5.6V11.5C4.5 16.1 7.6 19.8 12 21.2C16.4 19.8 19.5 16.1 19.5 11.5V5.6L12 2.8Z"/><path d="M8.6 12.2L11 14.6L15.6 9.8"/></svg>
+</span>
+          <span class="font-semibold decoration-2 underline-offset-[0.3em] group-aria-[current=page]:text-link group-aria-[current=page]:underline">Security</span>
+          <span class="text-muted">Kwetsbaarheden vinden voordat een aanvaller dat doet.</span>
+        </a>
+      </li>
+      <li>
+        <a href="/moderniseren" class="group flex h-full flex-col gap-2 rounded-xl p-5 hover:bg-bg-subtle aria-[current=page]:bg-bg-subtle">
+          <span class="text-pillar-moderniseren"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3L21 7.5L12 12L3 7.5L12 3Z"/><path d="M3 12L12 16.5L21 12"/><path d="M3 16.5L12 21L21 16.5"/></svg>
+</span>
+          <span class="font-semibold decoration-2 underline-offset-[0.3em] group-aria-[current=page]:text-link group-aria-[current=page]:underline">Moderniseren</span>
+          <span class="text-muted">Legacy naar een moderne stack, stap voor stap.</span>
+        </a>
+      </li>
+      <li>
+        <a href="/inhuren" class="group flex h-full flex-col gap-2 rounded-xl p-5 hover:bg-bg-subtle aria-[current=page]:bg-bg-subtle">
+          <span class="text-pillar-inhuren"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.5 8C12.5 9.933 10.933 11.5 9 11.5C7.067 11.5 5.5 9.933 5.5 8C5.5 6.067 7.067 4.5 9 4.5C10.933 4.5 12.5 6.067 12.5 8Z"/><path d="M2.5 20C3.3 16.4 5.9 14.5 9 14.5C12.1 14.5 14.7 16.4 15.5 20"/><path d="M19.5 9C19.5 10.3807 18.3807 11.5 17 11.5C15.6193 11.5 14.5 10.3807 14.5 9C14.5 7.61929 15.6193 6.5 17 6.5C18.3807 6.5 19.5 7.61929 19.5 9Z"/><path d="M16.2 14.6C18.9 14.4 20.9 16.1 21.5 19"/></svg>
+</span>
+          <span class="font-semibold decoration-2 underline-offset-[0.3em] group-aria-[current=page]:text-link group-aria-[current=page]:underline">Inhuren</span>
+          <span class="text-muted">Java DevOps Engineers en Solution Architecten in je team.</span>
+        </a>
+      </li>
+      <li>
+        <a href="/trainingen" class="group flex h-full flex-col gap-2 rounded-xl p-5 hover:bg-bg-subtle aria-[current=page]:bg-bg-subtle" aria-current="page">
+          <span class="text-pillar-trainingen"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 4H21"/><path d="M4 4V14C4 14.6667 4.33333 15 5 15H19C19.6667 15 20 14.6667 20 14V4"/><path d="M12 15V18"/><path d="M8 21L12 18L16 21"/><path d="M8 11L11 8.5L13.5 10.5L16 8"/></svg>
+</span>
+          <span class="font-semibold decoration-2 underline-offset-[0.3em] group-aria-[current=page]:text-link group-aria-[current=page]:underline">Trainingen</span>
+          <span class="text-muted">Kubernetes, secure coding of Claude Code in één dag.</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <div id="menu-mobiel" popover class="menu-popover absolute inset-x-0 top-0 w-full [--scan-frame:initial]">
+    <div class="min-h-dvh bg-bg text-ink">
+      <div class="wrap flex h-16 items-center justify-between border-b border-line">
+        <a href="/" class="-m-1 rounded-sm p-1 text-primary"><svg class="h-5 w-auto" viewBox="0 0 698 100" fill="currentColor" role="img" aria-label="Flink Software, naar de homepage" focusable="false"><path d="m50 15.2v11.3h-29.1v17.9h22.3v11.1h-22.3v29.5h-14v-69.8zm22.9273-4.2v74h-14v-74zm19.9321 12c-2.4667 0-4.5334-.7667-6.2-2.3-1.6-1.6-2.4-3.5667-2.4-5.9s.8-4.2667 2.4-5.80001c1.6666-1.59999 3.7333-2.39999 6.2-2.39999 2.4666 0 4.5.8 6.1 2.39999 1.6666 1.53331 2.4996 3.46671 2.4996 5.80001s-.833 4.3-2.4996 5.9c-1.6 1.5333-3.6334 2.3-6.1 2.3zm6.9 6.6v55.4h-14v-55.4zm43.5316-.8c6.6 0 11.934 2.1 16 6.3 4.067 4.1333 6.1 9.9333 6.1 17.4v32.5h-14v-30.6c0-4.4-1.1-7.7667-3.3-10.1-2.2-2.4-5.2-3.6-9-3.6-3.866 0-6.933 1.2-9.2 3.6-2.2 2.3333-3.3 5.7-3.3 10.1v30.6h-14v-55.4h14v6.9c1.867-2.4 4.234-4.2667 7.1-5.6 2.934-1.4 6.134-2.1 9.6-2.1zm67.214 56.2-18.8-23.6v23.6h-14v-74h14v42.1l18.6-23.5h18.2l-24.4 27.8 24.6 27.6zm72.526.7c-4.866 0-9.266-.8333-13.2-2.5-3.866-1.6667-6.933-4.0667-9.2-7.2-2.266-3.1333-3.433-6.8333-3.5-11.1h15c.2 2.8667 1.2 5.1333 3 6.8 1.867 1.6667 4.4 2.5 7.6 2.5 3.267 0 5.834-.7667 7.7-2.3 1.867-1.6 2.8-3.6667 2.8-6.2 0-2.0667-.633-3.7667-1.9-5.1-1.266-1.3333-2.866-2.3667-4.8-3.1-1.866-.8-4.466-1.6667-7.8-2.6-4.533-1.3333-8.233-2.6333-11.1-3.9-2.8-1.3333-5.233-3.3-7.3-5.9-2-2.6667-3-6.2-3-10.6 0-4.1333 1.034-7.7333 3.1-10.8 2.067-3.0667 4.967-5.4 8.7-7 3.734-1.6667 8-2.5 12.8-2.5 7.2 0 13.034 1.7667 17.5 5.3 4.534 3.4667 7.034 8.3333 7.5 14.6h-15.4c-.133-2.4-1.166-4.3667-3.1-5.9-1.866-1.6-4.366-2.4-7.5-2.4-2.733 0-4.933.7-6.6 2.1-1.6 1.4-2.4 3.4333-2.4 6.1 0 1.8667.6 3.4333 1.8 4.7 1.267 1.2 2.8 2.2 4.6 3 1.867.7333 4.467 1.6 7.8 2.6 4.534 1.3333 8.234 2.6667 11.1 4 2.867 1.3333 5.334 3.3333 7.4 6 2.067 2.6667 3.1 6.1667 3.1 10.5 0 3.7333-.966 7.2-2.9 10.4-1.933 3.2-4.766 5.7667-8.5 7.7-3.733 1.8667-8.166 2.8-13.3 2.8zm60.438.2c-5.334 0-10.134-1.1667-14.4-3.5-4.267-2.4-7.634-5.7667-10.1-10.1-2.4-4.3333-3.6-9.3333-3.6-15s1.233-10.6667 3.7-15c2.533-4.3333 5.966-7.6667 10.3-10 4.333-2.4 9.166-3.6 14.5-3.6 5.333 0 10.166 1.2 14.5 3.6 4.333 2.3333 7.733 5.6667 10.2 10 2.533 4.3333 3.8 9.3333 3.8 15s-1.3 10.6667-3.9 15c-2.534 4.3333-6 7.7-10.4 10.1-4.334 2.3333-9.2 3.5-14.6 3.5zm0-12.2c2.533 0 4.9-.6 7.1-1.8 2.266-1.2667 4.066-3.1333 5.4-5.6 1.333-2.4667 2-5.4667 2-9 0-5.2667-1.4-9.3-4.2-12.1-2.734-2.8667-6.1-4.3-10.1-4.3s-7.367 1.4333-10.1 4.3c-2.667 2.8-4 6.8333-4 12.1s1.3 9.3333 3.9 12.2c2.666 2.8 6 4.2 10 4.2zm63.569-32.6h-9.7v43.9h-14.2v-43.9h-6.3v-11.5h6.3v-2.8c0-6.8 1.934-11.8 5.8-15 3.867-3.2 9.7-4.7 17.5-4.5v11.8c-3.4-.0667-5.766.5-7.1 1.7-1.333 1.2-2 3.3667-2 6.5v2.3h9.7zm24.373 0v26.8c0 1.8667.433 3.2333 1.3 4.1.933.8 2.467 1.2 4.6 1.2h6.5v11.8h-8.8c-11.8 0-17.7-5.7333-17.7-17.2v-26.7h-6.6v-11.5h6.6v-13.7h14.1v13.7h12.4v11.5zm98.269-11.5-16.2 55.4h-15.1l-10.1-38.7-10.1 38.7h-15.2l-16.3-55.4h14.2l9.8 42.2 10.6-42.2h14.8l10.4 42.1 9.8-42.1zm2.975 27.5c0-5.6 1.1-10.5667 3.3-14.9 2.267-4.3333 5.3-7.6667 9.1-10 3.867-2.3333 8.167-3.5 12.9-3.5 4.134 0 7.734.8333 10.8 2.5 3.134 1.6667 5.634 3.7667 7.5 6.3v-7.9h14.1v55.4h-14.1v-8.1c-1.8 2.6-4.3 4.7667-7.5 6.5-3.133 1.6667-6.766 2.5-10.9 2.5-4.666 0-8.933-1.2-12.8-3.6-3.8-2.4-6.833-5.7667-9.1-10.1-2.2-4.4-3.3-9.4333-3.3-15.1zm43.6.2c0-3.4-.666-6.3-2-8.7-1.333-2.4667-3.133-4.3333-5.4-5.6-2.266-1.3333-4.7-2-7.3-2s-5 .6333-7.2 1.9-4 3.1333-5.4 5.6c-1.333 2.4-2 5.2667-2 8.6s.667 6.2667 2 8.8c1.4 2.4667 3.2 4.3667 5.4 5.7 2.267 1.3333 4.667 2 7.2 2 2.6 0 5.034-.6333 7.3-1.9 2.267-1.3333 4.067-3.2 5.4-5.6 1.334-2.4667 2-5.4 2-8.8zm40.774-19.1c1.8-2.9333 4.133-5.2333 7-6.9 2.933-1.6667 6.267-2.5 10-2.5v14.7h-3.7c-4.4 0-7.733 1.0333-10 3.1-2.2 2.0667-3.3 5.6667-3.3 10.8v27.6h-14v-55.4h14zm76.93 17.9c0 2-.134 3.8-.4 5.4h-40.5c.333 4 1.733 7.1333 4.2 9.4 2.466 2.2667 5.5 3.4 9.1 3.4 5.2 0 8.9-2.2333 11.1-6.7h15.1c-1.6 5.3333-4.667 9.7333-9.2 13.2-4.534 3.4-10.1 5.1-16.7 5.1-5.334 0-10.134-1.1667-14.4-3.5-4.2-2.4-7.5-5.7667-9.9-10.1-2.334-4.3333-3.5-9.3333-3.5-15 0-5.7333 1.166-10.7667 3.5-15.1 2.333-4.3333 5.6-7.6667 9.8-10s9.033-3.5 14.5-3.5c5.266 0 9.966 1.1333 14.1 3.4 4.2 2.2667 7.433 5.5 9.7 9.7 2.333 4.1333 3.5 8.9 3.5 14.3zm-14.5-4c-.067-3.6-1.367-6.4667-3.9-8.6-2.534-2.2-5.634-3.3-9.3-3.3-3.467 0-6.4 1.0667-8.8 3.2-2.334 2.0667-3.767 4.9667-4.3 8.7z"/></svg>
+</a>
+        <button type="button" popovertarget="menu-mobiel" popovertargetaction="hide" class="-m-2 flex size-11 cursor-pointer items-center justify-center rounded-full" aria-label="Menu sluiten">
+          <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6L18 18"/><path d="M18 6L6 18"/></svg>
+
+        </button>
+      </div>
+      <div class="wrap pt-6 pb-10">
+        <p class="text-body-xs text-muted">Diensten</p>
+        <ul class="mt-2 divide-y divide-line border-b border-line">
+          <li><a href="/security-code-audit" class="flex items-center gap-3 py-4 text-h4 font-semibold decoration-2 underline-offset-[0.3em] aria-[current=page]:text-link aria-[current=page]:underline"><span class="text-pillar-security"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.8L4.5 5.6V11.5C4.5 16.1 7.6 19.8 12 21.2C16.4 19.8 19.5 16.1 19.5 11.5V5.6L12 2.8Z"/><path d="M8.6 12.2L11 14.6L15.6 9.8"/></svg>
+</span>Security</a></li>
+          <li><a href="/moderniseren" class="flex items-center gap-3 py-4 text-h4 font-semibold decoration-2 underline-offset-[0.3em] aria-[current=page]:text-link aria-[current=page]:underline"><span class="text-pillar-moderniseren"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3L21 7.5L12 12L3 7.5L12 3Z"/><path d="M3 12L12 16.5L21 12"/><path d="M3 16.5L12 21L21 16.5"/></svg>
+</span>Moderniseren</a></li>
+          <li><a href="/inhuren" class="flex items-center gap-3 py-4 text-h4 font-semibold decoration-2 underline-offset-[0.3em] aria-[current=page]:text-link aria-[current=page]:underline"><span class="text-pillar-inhuren"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.5 8C12.5 9.933 10.933 11.5 9 11.5C7.067 11.5 5.5 9.933 5.5 8C5.5 6.067 7.067 4.5 9 4.5C10.933 4.5 12.5 6.067 12.5 8Z"/><path d="M2.5 20C3.3 16.4 5.9 14.5 9 14.5C12.1 14.5 14.7 16.4 15.5 20"/><path d="M19.5 9C19.5 10.3807 18.3807 11.5 17 11.5C15.6193 11.5 14.5 10.3807 14.5 9C14.5 7.61929 15.6193 6.5 17 6.5C18.3807 6.5 19.5 7.61929 19.5 9Z"/><path d="M16.2 14.6C18.9 14.4 20.9 16.1 21.5 19"/></svg>
+</span>Inhuren</a></li>
+          <li><a href="/trainingen" class="flex items-center gap-3 py-4 text-h4 font-semibold decoration-2 underline-offset-[0.3em] aria-[current=page]:text-link aria-[current=page]:underline" aria-current="page"><span class="text-pillar-trainingen"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 4H21"/><path d="M4 4V14C4 14.6667 4.33333 15 5 15H19C19.6667 15 20 14.6667 20 14V4"/><path d="M12 15V18"/><path d="M8 21L12 18L16 21"/><path d="M8 11L11 8.5L13.5 10.5L16 8"/></svg>
+</span>Trainingen</a></li>
+        </ul>
+        <ul class="mt-2 divide-y divide-line border-b border-line">
+          <li><a href="/blog/" class="block py-4 text-h4 font-semibold decoration-2 underline-offset-[0.3em] aria-[current=page]:text-link aria-[current=page]:underline">Blog</a></li>
+          <li><a href="/over-ons" class="block py-4 text-h4 font-semibold decoration-2 underline-offset-[0.3em] aria-[current=page]:text-link aria-[current=page]:underline">Over ons</a></li>
+          <li><a href="/contact" class="block py-4 text-h4 font-semibold decoration-2 underline-offset-[0.3em] aria-[current=page]:text-link aria-[current=page]:underline">Contact</a></li>
+        </ul>
+        <div class="mt-8">
+          <a href="/security-code-audit" class="btn-ai">Security Code Audit met AI <svg class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g class="scan-corners"><path d="M4 8.5V5.5C4 4.5 4.5 4 5.5 4H8.5"/><path d="M15.5 4H18.5C19.5 4 20 4.5 20 5.5V8.5"/><path d="M20 15.5V18.5C20 19.5 19.5 20 18.5 20H15.5"/><path d="M8.5 20H5.5C4.5 20 4 19.5 4 18.5V15.5"/></g><path class="scan-dot" d="M10.5 10.5H13.5V13.5H10.5V10.5Z" fill="currentColor"/></svg>
+</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+    <main id="inhoud" tabindex="-1" class="flex-1 outline-none">
+      <section class="bg-bg-inverse pt-16 text-on-inverse lg:pt-20">
+  <div class="wrap grid items-center gap-12 pt-12 pb-16 md:pb-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] lg:gap-16">
+    <div class="flex flex-col gap-6 md:gap-8">
+      <h1 class="type-hero">Trainingen met minder slides, meer terminal.</h1>
+      <p class="lede text-on-inverse-muted">Je team leert Kubernetes, secure coding of Claude Code in één dag, van de engineers die het dagelijks doen.</p>
+      <div class="flex flex-col items-stretch gap-5 sm:flex-row sm:items-center sm:gap-8">
+        <a href="/gesprek" class="btn btn-primary" data-track="cta_click">Bespreek je training</a>
+        <a href="#trainingen" class="link link-inverse link-underline">Bekijk de trainingen</a>
+      </div>
+      <p class="text-body-xs text-on-inverse-muted md:text-body-s">Incompany voor € 4.000 per groep tot acht, exclusief btw.</p>
+    </div>
+    <figure class="overflow-hidden rounded-2xl border border-line-inverse bg-bg-inverse-raised" role="img" aria-label="Voorbeeld uit lab 2: een nieuwe versie uitgerold op Kubernetes, drie van drie pods beschikbaar, zonder downtime.">
+      <div aria-hidden="true">
+        <p class="border-b border-line-inverse px-5 py-4 text-body-xs text-on-inverse-muted md:px-7">Lab 2, uitrollen</p>
+        <pre class="overflow-x-auto px-5 py-5 font-mono text-code-s leading-7 md:px-7 md:text-code-m">$ kubectl rollout status deploy/api
+<span class="text-blue-300">deployment "api" successfully rolled out</span>
+$ kubectl get deploy api
+<span class="text-on-inverse-muted">NAME   READY   UP-TO-DATE   AVAILABLE</span>
+api    3/3     3            3</pre>
+        <p class="flex flex-wrap gap-2 px-5 pb-5 md:px-7"><span class="badge bg-resolved px-2.5 py-0.5 text-caption text-white">Nieuwe versie live</span><span class="badge bg-resolved px-2.5 py-0.5 text-caption text-white">Zonder downtime</span></p>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section id="trainingen" class="wrap py-16 md:py-24" aria-labelledby="aanpak-kop">
+  <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:gap-16">
+    <div class="flex flex-col gap-4 md:gap-6">
+      <h2 id="aanpak-kop" class="type-h2">We trainen wat we zelf dagelijks doen.</h2>
+      <p class="lede text-muted">Wij bouwen, beveiligen en schalen bedrijfskritische software voor banken, overheid en energie. Onze eigen engineers geven de training, met de lessons learned uit de praktijk erbij.</p>
+    </div>
+    <img src="/img/gen/training-adis-960.webp" srcset="/img/gen/training-adis-480.webp 480w, /img/gen/training-adis-960.webp 960w" sizes="(min-width: 64rem) 480px, 100vw" width="960" height="640" alt="Adis Ćorović geeft een training aan een volle zaal ontwikkelaars achter hun laptops" class="aspect-[3/2] w-full rounded-2xl object-cover" loading="lazy" decoding="async">
+  </div>
+  <ul class="mt-12 grid gap-8 md:grid-cols-3">
+    <li class="flex flex-col gap-2 border-t-2 border-line-strong pt-5"><h3 class="font-semibold md:text-body-m">Meer doen dan luisteren</h3><p class="text-muted">Meer dan de helft van de dag werkt je team zelf. De uitleg komt op het moment dat je die nodig hebt.</p></li>
+    <li class="flex flex-col gap-2 border-t-2 border-line-strong pt-5"><h3 class="font-semibold md:text-body-m">Afgestemd op je team</h3><p class="text-muted">In een intake van 30 minuten met de deelnemers kiezen we de voorbeelden, de accenten en het tempo.</p></li>
+    <li class="flex flex-col gap-2 border-t-2 border-line-strong pt-5"><h3 class="font-semibold md:text-body-m">Eerlijk over wat werkt</h3><p class="text-muted">Je hoort wat in productie werkt en wat tegenvalt, ook als je iets beter kunt laten.</p></li>
+  </ul>
+  <h3 class="mt-14 type-h4 md:text-[1.5rem]">Kies je training</h3>
+  <ul class="mt-4 border-b border-line">
+    <li class="grid gap-2 border-t border-line py-5 md:grid-cols-[18rem_minmax(0,1fr)_auto] md:items-center md:gap-8">
+      <span class="font-semibold md:text-body-m">Van Docker naar Kubernetes</span>
+      <span class="text-muted">Voor teams die al met containers werken.</span>
+      <a href="#kubernetes" class="link link-underline">Bekijk de Kubernetes-training</a>
+    </li>
+    <li class="grid gap-2 border-t border-line py-5 md:grid-cols-[18rem_minmax(0,1fr)_auto] md:items-center md:gap-8">
+      <span class="font-semibold md:text-body-m">Secure coding en code reviews</span>
+      <span class="text-muted">Voorkom de fout, en vind de rest voordat die live staat.</span>
+      <a href="#secure-coding" class="link link-underline">Bekijk de training secure coding</a>
+    </li>
+    <li class="grid gap-2 border-t border-line py-5 md:grid-cols-[18rem_minmax(0,1fr)_auto] md:items-center md:gap-8">
+      <span class="font-semibold md:text-body-m">Claude Code voor DevSecOps</span>
+      <span class="text-muted">Een veilige, herhaalbare werkwijze voor het hele team.</span>
+      <a href="#claude-code" class="link link-underline">Bekijk de Claude Code-training</a>
+    </li>
+  </ul>
+</section>
+<section id="kubernetes" class="bg-bg-muted" aria-labelledby="kubernetes-kop">
+  <div class="wrap py-16 md:py-24">
+    <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] lg:gap-16">
+      <div class="flex flex-col gap-4 md:gap-6 ">
+        <h2 id="kubernetes-kop" class="type-h2">Kubernetes voor teams die al met containers werken.</h2>
+        <p class="lede text-muted">Je team bouwt images en draait containers, en wil de stap naar Kubernetes zetten. In één dag zet je team een applicatie op een cluster, rolt een nieuwe versie uit zonder downtime en oefent met de fouten die je het vaakst tegenkomt.</p>
+      </div>
+      <figure class="overflow-hidden rounded-2xl bg-bg-inverse-raised text-on-inverse  " role="img" aria-label="Voorbeeld uit het lab: Lab 2, een nieuwe versie uitrollen. Uitkomst: uitgerold zonder downtime, terug met één commando.">
+        <div aria-hidden="true">
+          <p class="border-b border-line-inverse px-5 py-4 text-body-xs text-on-inverse-muted">Lab 2, een nieuwe versie uitrollen</p>
+          <pre class="overflow-x-auto px-5 py-5 font-mono text-code-s leading-6">$ kubectl set image deploy/orders orders=orders:1.4
+deployment.apps/orders image updated
+$ kubectl rollout status deploy/orders
+Waiting for rollout: 2 of 3 updated replicas…
+<span class="text-blue-300">deployment &quot;orders&quot; successfully rolled out</span>
+</pre>
+          <p class="flex flex-wrap gap-2 px-5 pb-5"><span class="badge bg-resolved px-2.5 py-0.5 text-caption text-white">Uitgerold zonder downtime</span><span class="badge bg-resolved px-2.5 py-0.5 text-caption text-white">Terug met één commando</span></p>
+        </div>
+      </figure>
+    </div>
+    <dl class="mt-12 grid gap-8 md:grid-cols-3">
+      <div class="flex flex-col gap-2 border-t border-ink pt-5"><dt class="font-semibold md:text-body-m">Voor wie</dt><dd class="text-muted">Ontwikkelaars, DevOps- en platformengineers met ervaring in Docker. Niet voor wie een examen wil halen.</dd></div>
+      <div class="flex flex-col gap-2 border-t border-ink pt-5"><dt class="font-semibold md:text-body-m">Voorkennis</dt><dd class="text-muted">Je bouwt en draait zelf images, werkt in een Linux-shell en kent Git. Ervaring met Kubernetes is niet nodig.</dd></div>
+      <div class="flex flex-col gap-2 border-t border-ink pt-5"><dt class="font-semibold md:text-body-m">Vorm</dt><dd class="text-muted">Eén dag, of twee dagdelen online. Ongeveer driekwart is lab, op een lokaal cluster op je eigen laptop.</dd></div>
+    </dl>
+    <div class="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] lg:gap-16">
+      <div>
+        <h3 class="font-semibold md:text-body-m">Wat je leert</h3>
+        <ul class="mt-4 flex flex-col gap-3"><li class="flex gap-2.5 text-muted"><span class="mt-1 shrink-0 text-ink"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12.5L9 17L19.5 6"/></svg>
+</span>Bepalen wanneer Kubernetes past, en wanneer niet</li><li class="flex gap-2.5 text-muted"><span class="mt-1 shrink-0 text-ink"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12.5L9 17L19.5 6"/></svg>
+</span>Een applicatie uitrollen met Deployments en Services</li><li class="flex gap-2.5 text-muted"><span class="mt-1 shrink-0 text-ink"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12.5L9 17L19.5 6"/></svg>
+</span>Een nieuwe versie uitrollen en terugdraaien zonder downtime</li><li class="flex gap-2.5 text-muted"><span class="mt-1 shrink-0 text-ink"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12.5L9 17L19.5 6"/></svg>
+</span>Health checks en resources instellen, met de valkuilen van de JVM</li><li class="flex gap-2.5 text-muted"><span class="mt-1 shrink-0 text-ink"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12.5L9 17L19.5 6"/></svg>
+</span>Configuratie en secrets buiten je image houden</li><li class="flex gap-2.5 text-muted"><span class="mt-1 shrink-0 text-ink"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12.5L9 17L19.5 6"/></svg>
+</span>De fouten oplossen die het vaakst voorkomen</li>
+        </ul>
+      </div>
+      <div>
+        <details class="faq border-y border-line-strong">
+          <summary class="flex items-center justify-between gap-6 py-5 font-semibold md:text-body-m">Programma van de dag <span class="faq-icon shrink-0"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5V19"/><path d="M5 12H19"/></svg>
+</span></summary>
+          <ol class="flex flex-col gap-4 pb-6"><li class="flex flex-col gap-1"><span class="font-semibold">1.&nbsp;Waarom Kubernetes, en wanneer niet</span><span class="text-muted">Kubernetes naast Docker Compose en beheerde platformen, en de architectuur in een half uur.</span></li><li class="flex flex-col gap-1"><span class="font-semibold">2.&nbsp;Werken met het cluster</span><span class="text-muted">kubectl, namespaces en declaratief werken met YAML, op een lokaal cluster met kind of k3d.</span></li><li class="flex flex-col gap-1"><span class="font-semibold">3.&nbsp;Pods en Deployments</span><span class="text-muted">Je draait je eigen image als pod, rolt een update uit zonder downtime en draait die weer terug.</span></li><li class="flex flex-col gap-1"><span class="font-semibold">4.&nbsp;Services en DNS</span><span class="text-muted">Hoe applicaties elkaar vinden in het cluster, en hoe verkeer bij je applicatie komt.</span></li><li class="flex flex-col gap-1"><span class="font-semibold">5.&nbsp;Health, resources en configuratie</span><span class="text-muted">Probes, requests en limits, met de valkuilen van de JVM. ConfigMaps en secrets houden de configuratie buiten je image.</span></li><li class="flex flex-col gap-1"><span class="font-semibold">6.&nbsp;Als het misgaat</span><span class="text-muted">Je lost fouten op die wij vooraf in het cluster hebben gezet, van een pod die blijft crashen tot een service met een verkeerde selector.</span></li>
+          </ol>
+        </details>
+        <dl class="mt-6 flex flex-col gap-5 text-body-xs md:text-body-s">
+          <div><dt class="font-semibold">In de verdiepingsdag</dt><dd class="mt-1 text-muted">Gateway API en Ingress, opslag, Helm en GitOps, en de beveiliging van je cluster.</dd></div>
+          <div><dt class="font-semibold">Niet in deze training</dt><dd class="mt-1 text-muted">Een cluster installeren en beheren, operators schrijven, service mesh en voorbereiding op de examens CKA en CKAD.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="secure-coding" class="" aria-labelledby="secure-coding-kop">
+  <div class="wrap py-16 md:py-24">
+    <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] lg:gap-16">
+      <div class="flex flex-col gap-4 md:gap-6 lg:order-2">
+        <h2 id="secure-coding-kop" class="type-h2">Secure coding en code reviews voor je team.</h2>
+        <p class="lede text-muted">Een kwetsbaarheid die je voorkomt of in de pull request vindt, hoeft niemand in productie te herstellen. In één dag leert je team veilige code schrijven en code lezen vanuit de aanvaller.</p>
+      </div>
+      <figure class="overflow-hidden rounded-2xl bg-bg-inverse-raised text-on-inverse  lg:order-1" role="img" aria-label="Voorbeeld uit het lab: Lab 3, OrderController.java. Uitkomst: gevonden in de pull request, opgelost voor de release.">
+        <div aria-hidden="true">
+          <p class="border-b border-line-inverse px-5 py-4 text-body-xs text-on-inverse-muted">Lab 3, OrderController.java</p>
+          <pre class="overflow-x-auto px-5 py-5 font-mono text-code-s leading-6">@GetMapping(&quot;/orders/{id}&quot;)
+<span class="text-pink-300">return orders.findById(id);</span>
+<span class="text-blue-300">return orders.findOwned(id, user);</span>
+review: autorisatie ontbrak (CWE-639)
+</pre>
+          <p class="flex flex-wrap gap-2 px-5 pb-5"><span class="badge bg-resolved px-2.5 py-0.5 text-caption text-white">Gevonden in de pull request</span><span class="badge bg-resolved px-2.5 py-0.5 text-caption text-white">Opgelost voor de release</span></p>
+        </div>
+      </figure>
+    </div>
+    <dl class="mt-12 grid gap-8 md:grid-cols-3">
+      <div class="flex flex-col gap-2 border-t border-ink pt-5"><dt class="font-semibold md:text-body-m">Voor wie</dt><dd class="text-muted">Ontwikkelaars, tech leads, security champions en DevSecOps-engineers. Geen opleiding in pentesten.</dd></div>
+      <div class="flex flex-col gap-2 border-t border-ink pt-5"><dt class="font-semibold md:text-body-m">Voorkennis</dt><dd class="text-muted">Ervaring met webapplicaties of API's en één backendtaal. De labs zijn in Java en TypeScript. Een andere taal stemmen we af in de intake.</dd></div>
+      <div class="flex flex-col gap-2 border-t border-ink pt-5"><dt class="font-semibold md:text-body-m">Vorm</dt><dd class="text-muted">Eén dag, of twee dagdelen online. Meer dan de helft is lab, in duo's. AI is optioneel.</dd></div>
+    </dl>
+    <div class="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] lg:gap-16">
+      <div>
+        <h3 class="font-semibold md:text-body-m">Wat je leert</h3>
+        <ul class="mt-4 flex flex-col gap-3"><li class="flex gap-2.5 text-muted"><span class="mt-1 shrink-0 text-ink"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12.5L9 17L19.5 6"/></svg>
+</span>Een applicatie in kaart brengen met een kort threat model</li><li class="flex gap-2.5 text-muted"><span class="mt-1 shrink-0 text-ink"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12.5L9 17L19.5 6"/></svg>
+</span>De OWASP Top 10 herkennen in code en voorkomen met veilige patronen</li><li class="flex gap-2.5 text-muted"><span class="mt-1 shrink-0 text-ink"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12.5L9 17L19.5 6"/></svg>
+</span>Authenticatie, autorisatie en sessies veilig opzetten en beoordelen</li><li class="flex gap-2.5 text-muted"><span class="mt-1 shrink-0 text-ink"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12.5L9 17L19.5 6"/></svg>
+</span>Code lezen vanuit de aanvaller, van invoer tot de plek waar het misgaat</li><li class="flex gap-2.5 text-muted"><span class="mt-1 shrink-0 text-ink"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12.5L9 17L19.5 6"/></svg>
+</span>Een checklist opstellen voor schrijven en reviewen</li><li class="flex gap-2.5 text-muted"><span class="mt-1 shrink-0 text-ink"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12.5L9 17L19.5 6"/></svg>
+</span>Optioneel: AI inzetten als reviewer en code van AI beoordelen</li>
+        </ul>
+      </div>
+      <div>
+        <details class="faq border-y border-line-strong">
+          <summary class="flex items-center justify-between gap-6 py-5 font-semibold md:text-body-m">Programma van de dag <span class="faq-icon shrink-0"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5V19"/><path d="M5 12H19"/></svg>
+</span></summary>
+          <ol class="flex flex-col gap-4 pb-6"><li class="flex flex-col gap-1"><span class="font-semibold">1.&nbsp;Denken als een aanvaller</span><span class="text-muted">Datastromen, vertrouwensgrenzen en het aanvalsoppervlak. Een kort threat model laat zien waar het risico zit, bij het schrijven en bij het lezen.</span></li><li class="flex flex-col gap-1"><span class="font-semibold">2.&nbsp;OWASP Top 10</span><span class="text-muted">Wat je ervan in code ziet, met het veilige patroon ernaast en het CWE-nummer erbij. Toegangscontrole, injectie, authenticatie, cryptografie, foutafhandeling en de supply chain.</span></li><li class="flex flex-col gap-1"><span class="font-semibold">3.&nbsp;Veilig schrijven</span><span class="text-muted">Invoer valideren, queries met parameters, output encoding, veilige standaardinstellingen en secrets buiten de code. Je gebruikt wat je framework al biedt.</span></li><li class="flex flex-col gap-1"><span class="font-semibold">4.&nbsp;Veilig reviewen</span><span class="text-muted">Van de plekken waar invoer binnenkomt naar de plekken waar het misgaat. Routing en autorisatie lees je eerst.</span></li><li class="flex flex-col gap-1"><span class="font-semibold">5.&nbsp;Lab</span><span class="text-muted">In duo's vind en herstel je kwetsbaarheden in oefenapplicaties in Java en TypeScript, met cases rond inloggen, tokens en sessies. Je reviewt elkaars oplossingen.</span></li><li class="flex flex-col gap-1"><span class="font-semibold">6.&nbsp;Je eigen checklist</span><span class="text-muted">Wat je controleert als je code schrijft en in elke pull request, van autorisatie tot zwakke standaardinstellingen. Je team eindigt met één checklist voor beide.</span></li>
+          </ol>
+        </details>
+        <dl class="mt-6 flex flex-col gap-5 text-body-xs md:text-body-s">
+          <div><dt class="font-semibold">In de verdiepingsdag</dt><dd class="mt-1 text-muted">Scanners in de praktijk met Semgrep en CodeQL, false positives uitfilteren, bevindingen rapporteren en een eindlab op een hele codebase.</dd></div>
+          <div><dt class="font-semibold">Niet in deze training</dt><dd class="mt-1 text-muted">Pentesten en exploits bouwen, een volledige cursus cryptografie en compliance zonder code.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="claude-code" class="bg-bg-inverse text-on-inverse" aria-labelledby="claude-code-kop">
+  <div class="wrap py-16 md:py-24">
+    <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] lg:gap-16">
+      <div class="flex flex-col gap-4 md:gap-6 ">
+        <h2 id="claude-code-kop" class="type-h2">Claude Code voor DevSecOps-teams.</h2>
+        <p class="lede text-on-inverse-muted">Claude Code is de AI-agent van Anthropic die zelfstandig code leest en schrijft. In één dag richt je team die in op de eigen repository, met een veilige, herhaalbare werkwijze voor het hele team.</p>
+      </div>
+      <figure class="overflow-hidden rounded-2xl bg-bg-inverse-raised text-on-inverse border border-line-inverse " role="img" aria-label="Voorbeeld uit het lab: Lab 3, teamregels. Uitkomst: eerst een plan, regels afgedwongen.">
+        <div aria-hidden="true">
+          <p class="border-b border-line-inverse px-5 py-4 text-body-xs text-on-inverse-muted">Lab 3, teamregels</p>
+          <pre class="overflow-x-auto px-5 py-5 font-mono text-code-s leading-6">&gt; Voeg rate limiting toe aan de login
+Plan: 3 bestanden, 1 nieuwe test
+Hook: tests draaien voor de commit
+<span class="text-blue-300">✓ 42 tests geslaagd</span>
+<span class="text-pink-300">✗ .env lezen geblokkeerd: teamregel</span>
+</pre>
+          <p class="flex flex-wrap gap-2 px-5 pb-5"><span class="badge bg-resolved px-2.5 py-0.5 text-caption text-white">Eerst een plan</span><span class="badge bg-resolved px-2.5 py-0.5 text-caption text-white">Regels afgedwongen</span></p>
+        </div>
+      </figure>
+    </div>
+    <dl class="mt-12 grid gap-8 md:grid-cols-3">
+      <div class="flex flex-col gap-2 border-t border-line-inverse pt-5"><dt class="font-semibold md:text-body-m">Voor wie</dt><dd class="text-on-inverse-muted">Professionele ontwikkelaars, tech leads en platform- en DevSecOps-engineers. Niet voor wie zonder programmeerervaring wil bouwen.</dd></div>
+      <div class="flex flex-col gap-2 border-t border-line-inverse pt-5"><dt class="font-semibold md:text-body-m">Voorkennis</dt><dd class="text-on-inverse-muted">Professionele ontwikkelervaring, Git en de terminal. Elke deelnemer heeft een Claude-licentie van je organisatie nodig.</dd></div>
+      <div class="flex flex-col gap-2 border-t border-line-inverse pt-5"><dt class="font-semibold md:text-body-m">Vorm</dt><dd class="text-on-inverse-muted">Eén dag, of twee dagdelen online. Ongeveer driekwart is lab, in je eigen repository. Na drie tot vier weken volgt een vervolgsessie van twee uur.</dd></div>
+    </dl>
+    <div class="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] lg:gap-16">
+      <div>
+        <h3 class="font-semibold md:text-body-m">Wat je leert</h3>
+        <ul class="mt-4 flex flex-col gap-3"><li class="flex gap-2.5 text-on-inverse-muted"><span class="mt-1 shrink-0 text-on-inverse"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12.5L9 17L19.5 6"/></svg>
+</span>Bepalen wanneer je een agent inzet, en wanneer niet</li><li class="flex gap-2.5 text-on-inverse-muted"><span class="mt-1 shrink-0 text-on-inverse"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12.5L9 17L19.5 6"/></svg>
+</span>Werken volgens verkennen, plannen, bouwen en controleren</li><li class="flex gap-2.5 text-on-inverse-muted"><span class="mt-1 shrink-0 text-on-inverse"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12.5L9 17L19.5 6"/></svg>
+</span>CLAUDE.md, skills en eigen commando's opzetten voor het team</li><li class="flex gap-2.5 text-on-inverse-muted"><span class="mt-1 shrink-0 text-on-inverse"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12.5L9 17L19.5 6"/></svg>
+</span>Regels afdwingen met hooks, vóór het oordeel van AI</li><li class="flex gap-2.5 text-on-inverse-muted"><span class="mt-1 shrink-0 text-on-inverse"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12.5L9 17L19.5 6"/></svg>
+</span>Subagents en MCP-servers veilig inzetten</li><li class="flex gap-2.5 text-on-inverse-muted"><span class="mt-1 shrink-0 text-on-inverse"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12.5L9 17L19.5 6"/></svg>
+</span>Een taak afmaken van idee tot pull request</li>
+        </ul>
+      </div>
+      <div>
+        <details class="faq border-y border-line-inverse">
+          <summary class="flex items-center justify-between gap-6 py-5 font-semibold md:text-body-m">Programma van de dag <span class="faq-icon shrink-0"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5V19"/><path d="M5 12H19"/></svg>
+</span></summary>
+          <ol class="flex flex-col gap-4 pb-6"><li class="flex flex-col gap-1"><span class="font-semibold">1.&nbsp;Hoe een agent werkt</span><span class="text-on-inverse-muted">Het verschil met autocomplete, wat er in de context zit en wat het kost.</span></li><li class="flex flex-col gap-1"><span class="font-semibold">2.&nbsp;Opzet en accounts</span><span class="text-on-inverse-muted">De terminal, je editor en de keuze tussen Team, Enterprise en de API. Code van je organisatie hoort niet onder een persoonlijk account.</span></li><li class="flex flex-col gap-1"><span class="font-semibold">3.&nbsp;Werkwijze</span><span class="text-on-inverse-muted">Verkennen, plannen, bouwen en controleren, in kleine stappen die een collega kan reviewen.</span></li><li class="flex flex-col gap-1"><span class="font-semibold">4.&nbsp;Inrichten voor het team</span><span class="text-on-inverse-muted">CLAUDE.md, skills en hooks. Dat zijn de instructies, werkwijzen en automatische controles die het team deelt.</span></li><li class="flex flex-col gap-1"><span class="font-semibold">5.&nbsp;Subagents en MCP</span><span class="text-on-inverse-muted">Agents voor review, tests en onderzoek, en MCP-servers, de koppelingen met je andere systemen.</span></li><li class="flex flex-col gap-1"><span class="font-semibold">6.&nbsp;Eindlab</span><span class="text-on-inverse-muted">Een taak uit je eigen backlog, van idee tot pull request, met review door een collega.</span></li>
+          </ol>
+        </details>
+        <dl class="mt-6 flex flex-col gap-5 text-body-xs md:text-body-s">
+          <div><dt class="font-semibold">In de verdiepingsdag</dt><dd class="mt-1 text-on-inverse-muted">Governance met permissies en beheerde instellingen, prompt injection en andere risico's, Claude Code in je pipeline en werkafspraken voor het team.</dd></div>
+          <div><dt class="font-semibold">Niet in deze training</dt><dd class="mt-1 text-on-inverse-muted">AI voor kantoorwerk, vergelijkingen tussen tools, zelf applicaties bouwen op de API en bouwen zonder review.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap py-16 md:py-24" aria-labelledby="werkwijze-kop">
+  <h2 id="werkwijze-kop" class="type-h2">Van kennismaking tot training.</h2>
+  <ol class="mt-10 grid gap-8 sm:grid-cols-2 md:mt-14 lg:grid-cols-4">
+    <li class="flex flex-col gap-2 border-t border-ink pt-5"><span class="text-h3 font-semibold text-primary" aria-hidden="true">1</span><h3 class="font-semibold md:text-body-m"><span class="sr-only">Stap 1: </span>Kennismaking</h3><p class="text-muted">In één gesprek hoor je welke training past, en we prikken een datum. Past er geen, dan zeggen we dat ook.</p></li>
+    <li class="flex flex-col gap-2 border-t border-ink pt-5"><span class="text-h3 font-semibold text-primary" aria-hidden="true">2</span><h3 class="font-semibold md:text-body-m"><span class="sr-only">Stap 2: </span>Intake met de deelnemers</h3><p class="text-muted">Meestal binnen een week na de kennismaking. In 30 minuten online horen we van de deelnemers wat ze al doen en waar ze vastlopen.</p></li>
+    <li class="flex flex-col gap-2 border-t border-ink pt-5"><span class="text-h3 font-semibold text-primary" aria-hidden="true">3</span><h3 class="font-semibold md:text-body-m"><span class="sr-only">Stap 3: </span>Voorbereiding</h3><p class="text-muted">Een week vooraf krijgen deelnemers de instructies om hun laptop klaar te zetten.</p></li>
+    <li class="flex flex-col gap-2 border-t border-ink pt-5"><span class="text-h3 font-semibold text-primary" aria-hidden="true">4</span><h3 class="font-semibold md:text-body-m"><span class="sr-only">Stap 4: </span>Training en nazorg</h3><p class="text-muted">Meestal zo'n vier weken na de intake. Onze engineers geven de training zelf, en het materiaal blijft bij je team.</p></li>
+  </ol>
+</section>
+
+<section aria-labelledby="klanten-trainingen" class="py-12 md:py-14">
+  <div class="wrap flex flex-col gap-4 md:flex-row md:items-center md:gap-16">
+    <h2 id="klanten-trainingen" class="shrink-0 text-body-xs text-muted md:text-sm">Zij rekenen op ons</h2>
+    <div class="marquee-track -mx-6 min-w-0 flex-1 md:mx-0">
+      <ul class="marquee-row items-center gap-10 py-1 pr-10">
+        <li class="shrink-0"><img src="/img/logos/ing.svg" alt="ING" width="83" height="21" class="opacity-70 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0 motion-reduce:transition-none" loading="lazy" decoding="async"></li>
+        <li class="shrink-0"><img src="/img/logos/belastingdienst.svg" alt="Belastingdienst" width="62" height="35" class="opacity-70 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0 motion-reduce:transition-none" loading="lazy" decoding="async"></li>
+        <li class="shrink-0"><img src="/img/logos/alliander.webp" alt="Alliander" width="63" height="24" class="opacity-70 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0 motion-reduce:transition-none" loading="lazy" decoding="async"></li>
+        <li class="shrink-0"><img src="/img/logos/s2f.svg" alt="Service2Fruit" width="107" height="18" class="opacity-70 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0 motion-reduce:transition-none" loading="lazy" decoding="async"></li>
+        <li class="shrink-0"><img src="/img/logos/kb.svg" alt="KB nationale bibliotheek" width="78" height="23" class="opacity-70 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0 motion-reduce:transition-none" loading="lazy" decoding="async"></li>
+        <li class="shrink-0"><img src="/img/logos/bmg.svg" alt="Bank Mendes Gans" width="139" height="14" class="opacity-70 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0 motion-reduce:transition-none" loading="lazy" decoding="async"></li>
+        <li class="shrink-0"><img src="/img/logos/kadaster.svg" alt="Kadaster" width="43" height="33" class="opacity-70 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0 motion-reduce:transition-none" loading="lazy" decoding="async"></li>
+        <li class="shrink-0"><img src="/img/logos/gpx.svg" alt="GPX" width="51" height="30" class="opacity-70 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0 motion-reduce:transition-none" loading="lazy" decoding="async"></li>
+        <li class="shrink-0"><img src="/img/logos/planon.svg" alt="Planon" width="79" height="21" class="opacity-70 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0 motion-reduce:transition-none" loading="lazy" decoding="async"></li>
+        <li class="shrink-0" aria-hidden="true"><img src="/img/logos/ing.svg" alt="" width="83" height="21" class="opacity-70 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0 motion-reduce:transition-none" loading="lazy" decoding="async"></li>
+        <li class="shrink-0" aria-hidden="true"><img src="/img/logos/belastingdienst.svg" alt="" width="62" height="35" class="opacity-70 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0 motion-reduce:transition-none" loading="lazy" decoding="async"></li>
+        <li class="shrink-0" aria-hidden="true"><img src="/img/logos/alliander.webp" alt="" width="63" height="24" class="opacity-70 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0 motion-reduce:transition-none" loading="lazy" decoding="async"></li>
+        <li class="shrink-0" aria-hidden="true"><img src="/img/logos/s2f.svg" alt="" width="107" height="18" class="opacity-70 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0 motion-reduce:transition-none" loading="lazy" decoding="async"></li>
+        <li class="shrink-0" aria-hidden="true"><img src="/img/logos/kb.svg" alt="" width="78" height="23" class="opacity-70 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0 motion-reduce:transition-none" loading="lazy" decoding="async"></li>
+        <li class="shrink-0" aria-hidden="true"><img src="/img/logos/bmg.svg" alt="" width="139" height="14" class="opacity-70 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0 motion-reduce:transition-none" loading="lazy" decoding="async"></li>
+        <li class="shrink-0" aria-hidden="true"><img src="/img/logos/kadaster.svg" alt="" width="43" height="33" class="opacity-70 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0 motion-reduce:transition-none" loading="lazy" decoding="async"></li>
+        <li class="shrink-0" aria-hidden="true"><img src="/img/logos/gpx.svg" alt="" width="51" height="30" class="opacity-70 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0 motion-reduce:transition-none" loading="lazy" decoding="async"></li>
+        <li class="shrink-0" aria-hidden="true"><img src="/img/logos/planon.svg" alt="" width="79" height="21" class="opacity-70 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0 motion-reduce:transition-none" loading="lazy" decoding="async"></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+<section id="prijs" class="bg-bg-inverse text-on-inverse" aria-labelledby="prijs-kop">
+  <div class="wrap py-16 md:py-24">
+    <div class="flex flex-col gap-4">
+      <h2 id="prijs-kop" class="type-h2">Eén dag, één investering, voor elke training.</h2>
+      <p class="text-on-inverse-muted">Alle prijzen zijn exclusief btw.</p>
+    </div>
+    <div class="mt-10 grid gap-6 md:mt-14 lg:grid-cols-2">
+      <div class="flex flex-col gap-5 rounded-2xl border border-line-inverse bg-bg-inverse-raised p-6 md:p-8">
+        <h3 class="font-semibold md:text-body-m">Elke training</h3>
+        <p class="flex flex-col gap-1"><span class="font-serif text-h2-m font-medium md:text-h2">€ 4.000</span><span class="text-body-xs text-on-inverse-muted">Per groep tot acht deelnemers</span></p>
+        <a href="/gesprek" class="btn btn-primary self-start max-sm:w-full" data-track="cta_click">Bespreek je training</a>
+        <div class="border-t border-line-inverse pt-5">
+          <h4 class="font-semibold">Wat erin zit</h4>
+          <ul class="mt-3 flex flex-col gap-2.5 text-body-xs md:text-body-s"><li class="flex gap-2.5 text-on-inverse-muted"><span class="mt-0.5 shrink-0 text-blue-300"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12.5L9 17L19.5 6"/></svg>
+</span>Extra deelnemers € 450 per persoon, tot maximaal 12</li><li class="flex gap-2.5 text-on-inverse-muted"><span class="mt-0.5 shrink-0 text-blue-300"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12.5L9 17L19.5 6"/></svg>
+</span>Intake van 30 minuten, inhoud afgestemd op je team</li><li class="flex gap-2.5 text-on-inverse-muted"><span class="mt-0.5 shrink-0 text-blue-300"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12.5L9 17L19.5 6"/></svg>
+</span>Bij je op locatie, bij Flink Software of online, reiskosten binnen Nederland inbegrepen</li><li class="flex gap-2.5 text-on-inverse-muted"><span class="mt-0.5 shrink-0 text-blue-300"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12.5L9 17L19.5 6"/></svg>
+</span>Labs, materiaal en uitwerkingen blijven bij je team</li><li class="flex gap-2.5 text-on-inverse-muted"><span class="mt-0.5 shrink-0 text-blue-300"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12.5L9 17L19.5 6"/></svg>
+</span>Bewijs van deelname met leerdoelen en uren</li><li class="flex gap-2.5 text-on-inverse-muted"><span class="mt-0.5 shrink-0 text-blue-300"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12.5L9 17L19.5 6"/></svg>
+</span>Vier weken vragen over de stof stellen, per e-mail</li><li class="flex gap-2.5 text-on-inverse-muted"><span class="mt-0.5 shrink-0 text-blue-300"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12.5L9 17L19.5 6"/></svg>
+</span>Bij Claude Code een vervolgsessie van twee uur, drie tot vier weken later</li>
+          </ul>
+        </div>
+      </div>
+      <div class="flex flex-col gap-5 rounded-2xl border border-line-inverse bg-bg-inverse-raised p-6 md:p-8">
+        <h3 class="font-semibold md:text-body-m">Verdieping en maatwerk</h3>
+        <p class="flex flex-col gap-1"><span class="font-serif text-h2-m font-medium md:text-h2">Vanaf € 1.250</span><span class="text-body-xs text-on-inverse-muted">Vaste prijs vooraf</span></p>
+        <a href="/gesprek" class="btn btn-secondary-inverse self-start max-sm:w-full" data-track="cta_click">Bespreek je situatie</a>
+        <div class="border-t border-line-inverse pt-5">
+          <h4 class="font-semibold">Wat er mogelijk is</h4>
+          <ul class="mt-3 flex flex-col gap-2.5 text-body-xs md:text-body-s"><li class="flex gap-2.5 text-on-inverse-muted"><span class="mt-0.5 shrink-0 text-blue-300"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12.5L9 17L19.5 6"/></svg>
+</span>Verdiepingsdag na een training: € 4.000</li><li class="flex gap-2.5 text-on-inverse-muted"><span class="mt-0.5 shrink-0 text-blue-300"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12.5L9 17L19.5 6"/></svg>
+</span>Kubernetes op je eigen applicatie en platform: een voorbereidingsdag voor € 1.250</li><li class="flex gap-2.5 text-on-inverse-muted"><span class="mt-0.5 shrink-0 text-blue-300"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12.5L9 17L19.5 6"/></svg>
+</span>Pre-scan van je repository voor de training secure coding: € 1.500</li><li class="flex gap-2.5 text-on-inverse-muted"><span class="mt-0.5 shrink-0 text-blue-300"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12.5L9 17L19.5 6"/></svg>
+</span>Claude Code-adoptie vanaf € 9.950: de training, inrichting van je repositories en pipeline, en een maand begeleiding met vaste sessies</li><li class="flex gap-2.5 text-on-inverse-muted"><span class="mt-0.5 shrink-0 text-blue-300"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12.5L9 17L19.5 6"/></svg>
+</span>Meerdere teams of grotere groepen</li><li class="flex gap-2.5 text-on-inverse-muted"><span class="mt-0.5 shrink-0 text-blue-300"><svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12.5L9 17L19.5 6"/></svg>
+</span>In combinatie met een security audit of een modernisering</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="vragen" class="wrap py-16 md:py-24" aria-labelledby="vragen-kop">
+  <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,46rem)] lg:gap-16">
+    <h2 id="vragen-kop" class="type-h2">Veelgestelde vragen.</h2>
+    <div class="flex flex-col gap-10">
+      <div><h3 class="border-b border-line pb-3 text-body-xs text-muted">Praktisch</h3>
+        <ul class="divide-y divide-line border-b border-line">
+          <li>
+            <details class="faq group">
+              <summary class="flex items-start justify-between gap-6 py-5 font-semibold md:text-body-m">
+                <span>Waar en wanneer vinden de trainingen plaats?</span>
+                <span class="faq-icon mt-0.5 shrink-0"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5V19"/><path d="M5 12H19"/></svg>
+</span>
+              </summary>
+              <div class="flex flex-col gap-3 pb-6 text-muted md:text-body-m"><p>Op een datum die we samen kiezen. We plannen op korte termijn: meestal is de intake binnen een week en de training zo’n vier weken later. Je kiest één dag, bij je op locatie, bij Flink Software of online, of twee dagdelen online. Het zijn incompany trainingen voor één team of organisatie. Open inschrijving met vaste datums hebben we nu niet.</p>
+</div>
+            </details>
+          </li>
+          <li>
+            <details class="faq group">
+              <summary class="flex items-start justify-between gap-6 py-5 font-semibold md:text-body-m">
+                <span>Hoe stemmen jullie de training af op ons team?</span>
+                <span class="faq-icon mt-0.5 shrink-0"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5V19"/><path d="M5 12H19"/></svg>
+</span>
+              </summary>
+              <div class="flex flex-col gap-3 pb-6 text-muted md:text-body-m"><p>Met een online intake van 30 minuten met de deelnemers. We vragen wat ze al doen, met welke stack ze werken en waar ze vastlopen. Daar kiezen we de voorbeelden, de accenten en het tempo bij, binnen het programma van de dag. Wil je bij Kubernetes labs op je eigen applicatie, of bij secure coding een pre-scan van je eigen code, dan is dat maatwerk met een eigen prijs.</p>
+</div>
+            </details>
+          </li>
+          <li>
+            <details class="faq group">
+              <summary class="flex items-start justify-between gap-6 py-5 font-semibold md:text-body-m">
+                <span>Wat hebben deelnemers nodig?</span>
+                <span class="faq-icon mt-0.5 shrink-0"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5V19"/><path d="M5 12H19"/></svg>
+</span>
+              </summary>
+              <div class="flex flex-col gap-3 pb-6 text-muted md:text-body-m"><p>Een laptop met een terminal en rechten om software te installeren. Voor Kubernetes draait het oefencluster lokaal op de laptop, zodat je geen cloudaccount nodig hebt. Voor Claude Code heeft elke deelnemer een licentie van je organisatie nodig, via Team, Enterprise of de API. Kies je bij secure coding voor het deel over AI, dan gebruik je de AI-assistent waarvoor je organisatie licenties heeft. Een week vooraf krijgen deelnemers de instructies en een controle of alles werkt.</p>
+</div>
+            </details>
+          </li>
+          <li>
+            <details class="faq group">
+              <summary class="flex items-start justify-between gap-6 py-5 font-semibold md:text-body-m">
+                <span>Werken we met onze eigen code?</span>
+                <span class="faq-icon mt-0.5 shrink-0"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5V19"/><path d="M5 12H19"/></svg>
+</span>
+              </summary>
+              <div class="flex flex-col gap-3 pb-6 text-muted md:text-body-m"><p>Bij Claude Code wel. Je team werkt in de eigen repository, op taken uit de eigen backlog, met de licenties van je organisatie. De code blijft in je eigen omgeving. Bij Kubernetes kan het met een voorbereidingsdag, waarin we de labs afstemmen op je applicatie en platform. Bij secure coding kunnen we vooraf een pre-scan van je repository doen en de bevindingen als lesmateriaal gebruiken. Voor die pre-scan gelden dezelfde afspraken als voor onze security audit. Waar nodig of gewenst tekenen we vooraf een NDA.</p>
+</div>
+            </details>
+          </li>
+        </ul>
+      </div>
+      <div><h3 class="border-b border-line pb-3 text-body-xs text-muted">Inhoud</h3>
+        <ul class="divide-y divide-line border-b border-line">
+          <li>
+            <details class="faq group">
+              <summary class="flex items-start justify-between gap-6 py-5 font-semibold md:text-body-m">
+                <span>Is één dag genoeg?</span>
+                <span class="faq-icon mt-0.5 shrink-0"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5V19"/><path d="M5 12H19"/></svg>
+</span>
+              </summary>
+              <div class="flex flex-col gap-3 pb-6 text-muted md:text-body-m"><p>Voor een goede start wel. Elke training is zo ingedeeld dat je team de dag erna zelf verder kan. Niet alles past in een dag, en dat zeggen we er per training bij. De onderwerpen die verder gaan dan de eerste dag, vind je in de verdiepingsdag.</p>
+</div>
+            </details>
+          </li>
+          <li>
+            <details class="faq group">
+              <summary class="flex items-start justify-between gap-6 py-5 font-semibold md:text-body-m">
+                <span>Zijn dit officiële trainingen met een examen of certificaat?</span>
+                <span class="faq-icon mt-0.5 shrink-0"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5V19"/><path d="M5 12H19"/></svg>
+</span>
+              </summary>
+              <div class="flex flex-col gap-3 pb-6 text-muted md:text-body-m"><p>Nee. Het zijn praktijktrainingen van Flink Software, onafhankelijk van de makers van de tools. De Kubernetes-training is geen voorbereiding op de certificeringsexamens CKA en CKAD, en de Claude Code-training is geen training van Anthropic. Er is geen examen. Elke deelnemer krijgt een bewijs van deelname, met de leerdoelen en het aantal uren.</p>
+</div>
+            </details>
+          </li>
+          <li>
+            <details class="faq group">
+              <summary class="flex items-start justify-between gap-6 py-5 font-semibold md:text-body-m">
+                <span>Werkt de training secure coding met AI?</span>
+                <span class="faq-icon mt-0.5 shrink-0"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5V19"/><path d="M5 12H19"/></svg>
+</span>
+              </summary>
+              <div class="flex flex-col gap-3 pb-6 text-muted md:text-body-m"><p>Als je organisatie dat wil. Standaard werkt je team zonder AI, en is er meer tijd voor het lab. Wil je AI erbij, dan voegen we reviewen met AI en het beoordelen van code van AI toe, met de AI-assistent waarvoor je organisatie licenties heeft. De prijs blijft gelijk. Geef je keuze door in de kennismaking of de intake.</p>
+</div>
+            </details>
+          </li>
+          <li>
+            <details class="faq group">
+              <summary class="flex items-start justify-between gap-6 py-5 font-semibold md:text-body-m">
+                <span>Vervangt de training secure coding een pentest of een audit?</span>
+                <span class="faq-icon mt-0.5 shrink-0"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5V19"/><path d="M5 12H19"/></svg>
+</span>
+              </summary>
+              <div class="flex flex-col gap-3 pb-6 text-muted md:text-body-m"><p>Nee. In de training leert je team zelf veilige code schrijven en kwetsbaarheden vinden, in de dagelijkse code review. Een pentest test je draaiende systeem van buitenaf. Bij een security audit onderzoeken wij je code en krijg je een rapport met bewijs per bevinding. Ze vullen elkaar aan. De audit laat zien waar je staat, de training helpt voorkomen dat er nieuwe fouten bijkomen.</p>
+</div>
+            </details>
+          </li>
+          <li>
+            <details class="faq group">
+              <summary class="flex items-start justify-between gap-6 py-5 font-semibold md:text-body-m">
+                <span>Waar gaat onze code heen als we met Claude Code werken?</span>
+                <span class="faq-icon mt-0.5 shrink-0"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5V19"/><path d="M5 12H19"/></svg>
+</span>
+              </summary>
+              <div class="flex flex-col gap-3 pb-6 text-muted md:text-body-m"><p>Claude Code stuurt de code waarmee je werkt naar het AI-model om die te verwerken. Dat draait bij Anthropic, of bij de cloudleverancier via wie je organisatie Claude afneemt. Wat er daarna mee gebeurt, hangt af van je contract en je instellingen. In de training lopen we langs waar je die afspraken en instellingen vindt, en waarom code van je organisatie niet onder een persoonlijk account hoort. Wat past bij het beleid van je organisatie, beslis je zelf.</p>
+</div>
+            </details>
+          </li>
+          <li>
+            <details class="faq group">
+              <summary class="flex items-start justify-between gap-6 py-5 font-semibold md:text-body-m">
+                <span>Werkt de Claude Code-training ook voor teams met een andere AI-codeertool?</span>
+                <span class="faq-icon mt-0.5 shrink-0"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5V19"/><path d="M5 12H19"/></svg>
+</span>
+              </summary>
+              <div class="flex flex-col gap-3 pb-6 text-muted md:text-body-m"><p>De principes zijn overdraagbaar. Context geven, eerst plannen, regels afdwingen en elke wijziging lezen werkt bij elke tool. De labs en voorbeelden zijn in Claude Code. Werkt je team met een andere tool, zeg dat dan in de intake.</p>
+</div>
+            </details>
+          </li>
+        </ul>
+      </div>
+      <div><h3 class="border-b border-line pb-3 text-body-xs text-muted">Wat je eraan hebt</h3>
+        <ul class="divide-y divide-line border-b border-line">
+          <li>
+            <details class="faq group">
+              <summary class="flex items-start justify-between gap-6 py-5 font-semibold md:text-body-m">
+                <span>Is onze software veilig na de training?</span>
+                <span class="faq-icon mt-0.5 shrink-0"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5V19"/><path d="M5 12H19"/></svg>
+</span>
+              </summary>
+              <div class="flex flex-col gap-3 pb-6 text-muted md:text-body-m"><p>Het doel is dat je team daarna meer fouten voorkomt, en de rest eerder vindt. Een training maakt je software niet vanzelf veilig, en geen enkele review vindt gegarandeerd alles. Beveiliging blijft doorlopend werk. Wil je weten waar je nu staat, dan past een security audit.</p>
+</div>
+            </details>
+          </li>
+          <li>
+            <details class="faq group">
+              <summary class="flex items-start justify-between gap-6 py-5 font-semibold md:text-body-m">
+                <span>Helpt een training bij de Cyberbeveiligingswet of ISO 27001?</span>
+                <span class="faq-icon mt-0.5 shrink-0"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5V19"/><path d="M5 12H19"/></svg>
+</span>
+              </summary>
+              <div class="flex flex-col gap-3 pb-6 text-muted md:text-body-m"><p>Een training kan helpen, maar is op zichzelf geen bewijs dat je voldoet. De zorgplicht uit die wet en de norm ISO 27001 vragen om veilig ontwikkelen en om kennis bij je mensen. Een bepaalde training schrijven ze niet voor. Scholing die je kunt aantonen en een vastgelegd reviewproces helpen je bij de onderbouwing. Welk bewijs een auditor of toezichthouder van je vraagt, bepaalt die zelf.</p>
+</div>
+            </details>
+          </li>
+          <li>
+            <details class="faq group">
+              <summary class="flex items-start justify-between gap-6 py-5 font-semibold md:text-body-m">
+                <span>Wat als de training niet aansluit op ons niveau?</span>
+                <span class="faq-icon mt-0.5 shrink-0"><svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5V19"/><path d="M5 12H19"/></svg>
+</span>
+              </summary>
+              <div class="flex flex-col gap-3 pb-6 text-muted md:text-body-m"><p>Daarvoor is de intake met de deelnemers. Zien we daar dat een training niet past, dan hoor je dat direct en zoeken we samen naar wat wel past.</p>
+</div>
+            </details>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="bel-gerust" class="wrap py-16 md:py-24" aria-labelledby="bel-gerust-kop">
+  <div class="flex flex-col gap-8 md:flex-row md:items-center md:gap-8 lg:pl-[6.625rem]">
+    <figure class="flex w-40 shrink-0 flex-col gap-3 md:w-72">
+      <img src="/img/gen/tonny-garic-420.webp" srcset="/img/gen/tonny-garic-220.webp 220w, /img/gen/tonny-garic-420.webp 420w" sizes="(min-width: 48rem) 208px, 160px" width="420" height="525" alt="Tonny Garić" class="h-50 w-40 rounded-2xl object-cover md:h-65 md:w-52" loading="lazy" decoding="async">
+      <figcaption><span class="font-semibold">Tonny Garić</span><br><span class="text-muted">Co-founder</span></figcaption>
+    </figure>
+    <div class="flex max-w-152 flex-col items-start gap-6">
+      <h2 id="bel-gerust-kop" class="type-h1">Welke training past bij je team?</h2>
+      <p class="lede text-muted">In één gesprek hoor je welke training past en wanneer die kan plaatsvinden.</p>
+      <a href="/gesprek" class="btn btn-primary w-full sm:w-auto" data-track="cta_click">Bespreek je training</a>
+      <p class="text-muted md:text-body-m">Liever direct contact? <span class="sm:block">Bel <a href="tel:+31246757990" class="link-underline whitespace-nowrap">024 675 79 90</a> <span class="whitespace-nowrap">of mail <a href="mailto:info@flinksoftware.com" class="link-underline">info@flinksoftware.com</a>.</span></span></p>
+    </div>
+  </div>
+</section>
+
+
+    </main>
+    <footer class="bg-bg-muted text-ink">
+  <div class="wrap pt-12 pb-12 md:pt-16 md:pb-16">
+    <nav aria-label="Footer" class="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 lg:grid-cols-5 lg:gap-8">
+      <div>
+        <h2 class="font-semibold">Diensten</h2>
+        <ul class="mt-4 space-y-2 lg:mt-2">
+          <li><a href="/security-code-audit" class="link-underline decoration-transparent hover:decoration-current">Security</a></li>
+          <li><a href="/moderniseren" class="link-underline decoration-transparent hover:decoration-current">Moderniseren</a></li>
+          <li><a href="/inhuren" class="link-underline decoration-transparent hover:decoration-current">Inhuren</a></li>
+          <li><a href="/trainingen" class="link-underline decoration-transparent hover:decoration-current">Trainingen</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="font-semibold">Producten</h2>
+        <ul class="mt-4 space-y-2 lg:mt-2">
+          <li><a href="https://offerdesk.nl/?utm_source=flinksoftware.com&amp;utm_medium=referral&amp;utm_content=footer" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 link-underline decoration-transparent hover:decoration-current">OfferDesk<span class="sr-only"> (opent in een nieuw tabblad)</span><svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8 7H17V16"/></svg>
+
+</a></li>
+          <li><a href="https://fornelo.nl/?utm_source=flinksoftware.com&amp;utm_medium=referral&amp;utm_content=footer" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 link-underline decoration-transparent hover:decoration-current">Fornelo<span class="sr-only"> (opent in een nieuw tabblad)</span><svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8 7H17V16"/></svg>
+
+</a></li>
+        </ul>
+      </div>
+      <div class="col-span-2 md:col-span-1">
+        <h2 class="font-semibold">Contact</h2>
+        <ul class="mt-4 space-y-2 lg:mt-2">
+          <li><a href="mailto:info@flinksoftware.com" class="link-underline decoration-transparent hover:decoration-current">info@flinksoftware.com</a></li>
+          <li><a href="tel:+31246757990" class="link-underline decoration-transparent hover:decoration-current">024 675 79 90</a></li>
+          <li><a href="https://www.linkedin.com/company/flinksoftware/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 link-underline decoration-transparent hover:decoration-current">LinkedIn<span class="sr-only"> (opent in een nieuw tabblad)</span><svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8 7H17V16"/></svg>
+
+</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="font-semibold">Kantoor</h2>
+        <address class="mt-4 not-italic lg:mt-2">
+          <a href="/bezoek" class="link-underline decoration-transparent hover:decoration-current">Hollandiaweg 3<br>6541 BL Nijmegen</a>
+        </address>
+      </div>
+      <div>
+        <h2 class="font-semibold">Juridisch</h2>
+        <ul class="mt-4 space-y-2 lg:mt-2">
+          <li><a href="/algemene-voorwaarden" class="link-underline decoration-transparent hover:decoration-current">Algemene voorwaarden</a></li>
+          <li><a href="/privacyverklaring" class="link-underline decoration-transparent hover:decoration-current">Privacyverklaring</a></li>
+          <li><a href="/cvd" class="link-underline decoration-transparent hover:decoration-current">CVD-beleid</a></li>
+          <li><a href="/ai" class="link-underline decoration-transparent hover:decoration-current">AI-verklaring</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="mt-10 text-primary md:mt-12">
+      <svg class="h-auto w-full" viewBox="0 0 698 100" fill="currentColor" aria-hidden="true" focusable="false"><path d="m50 15.2v11.3h-29.1v17.9h22.3v11.1h-22.3v29.5h-14v-69.8zm22.9273-4.2v74h-14v-74zm19.9321 12c-2.4667 0-4.5334-.7667-6.2-2.3-1.6-1.6-2.4-3.5667-2.4-5.9s.8-4.2667 2.4-5.80001c1.6666-1.59999 3.7333-2.39999 6.2-2.39999 2.4666 0 4.5.8 6.1 2.39999 1.6666 1.53331 2.4996 3.46671 2.4996 5.80001s-.833 4.3-2.4996 5.9c-1.6 1.5333-3.6334 2.3-6.1 2.3zm6.9 6.6v55.4h-14v-55.4zm43.5316-.8c6.6 0 11.934 2.1 16 6.3 4.067 4.1333 6.1 9.9333 6.1 17.4v32.5h-14v-30.6c0-4.4-1.1-7.7667-3.3-10.1-2.2-2.4-5.2-3.6-9-3.6-3.866 0-6.933 1.2-9.2 3.6-2.2 2.3333-3.3 5.7-3.3 10.1v30.6h-14v-55.4h14v6.9c1.867-2.4 4.234-4.2667 7.1-5.6 2.934-1.4 6.134-2.1 9.6-2.1zm67.214 56.2-18.8-23.6v23.6h-14v-74h14v42.1l18.6-23.5h18.2l-24.4 27.8 24.6 27.6zm72.526.7c-4.866 0-9.266-.8333-13.2-2.5-3.866-1.6667-6.933-4.0667-9.2-7.2-2.266-3.1333-3.433-6.8333-3.5-11.1h15c.2 2.8667 1.2 5.1333 3 6.8 1.867 1.6667 4.4 2.5 7.6 2.5 3.267 0 5.834-.7667 7.7-2.3 1.867-1.6 2.8-3.6667 2.8-6.2 0-2.0667-.633-3.7667-1.9-5.1-1.266-1.3333-2.866-2.3667-4.8-3.1-1.866-.8-4.466-1.6667-7.8-2.6-4.533-1.3333-8.233-2.6333-11.1-3.9-2.8-1.3333-5.233-3.3-7.3-5.9-2-2.6667-3-6.2-3-10.6 0-4.1333 1.034-7.7333 3.1-10.8 2.067-3.0667 4.967-5.4 8.7-7 3.734-1.6667 8-2.5 12.8-2.5 7.2 0 13.034 1.7667 17.5 5.3 4.534 3.4667 7.034 8.3333 7.5 14.6h-15.4c-.133-2.4-1.166-4.3667-3.1-5.9-1.866-1.6-4.366-2.4-7.5-2.4-2.733 0-4.933.7-6.6 2.1-1.6 1.4-2.4 3.4333-2.4 6.1 0 1.8667.6 3.4333 1.8 4.7 1.267 1.2 2.8 2.2 4.6 3 1.867.7333 4.467 1.6 7.8 2.6 4.534 1.3333 8.234 2.6667 11.1 4 2.867 1.3333 5.334 3.3333 7.4 6 2.067 2.6667 3.1 6.1667 3.1 10.5 0 3.7333-.966 7.2-2.9 10.4-1.933 3.2-4.766 5.7667-8.5 7.7-3.733 1.8667-8.166 2.8-13.3 2.8zm60.438.2c-5.334 0-10.134-1.1667-14.4-3.5-4.267-2.4-7.634-5.7667-10.1-10.1-2.4-4.3333-3.6-9.3333-3.6-15s1.233-10.6667 3.7-15c2.533-4.3333 5.966-7.6667 10.3-10 4.333-2.4 9.166-3.6 14.5-3.6 5.333 0 10.166 1.2 14.5 3.6 4.333 2.3333 7.733 5.6667 10.2 10 2.533 4.3333 3.8 9.3333 3.8 15s-1.3 10.6667-3.9 15c-2.534 4.3333-6 7.7-10.4 10.1-4.334 2.3333-9.2 3.5-14.6 3.5zm0-12.2c2.533 0 4.9-.6 7.1-1.8 2.266-1.2667 4.066-3.1333 5.4-5.6 1.333-2.4667 2-5.4667 2-9 0-5.2667-1.4-9.3-4.2-12.1-2.734-2.8667-6.1-4.3-10.1-4.3s-7.367 1.4333-10.1 4.3c-2.667 2.8-4 6.8333-4 12.1s1.3 9.3333 3.9 12.2c2.666 2.8 6 4.2 10 4.2zm63.569-32.6h-9.7v43.9h-14.2v-43.9h-6.3v-11.5h6.3v-2.8c0-6.8 1.934-11.8 5.8-15 3.867-3.2 9.7-4.7 17.5-4.5v11.8c-3.4-.0667-5.766.5-7.1 1.7-1.333 1.2-2 3.3667-2 6.5v2.3h9.7zm24.373 0v26.8c0 1.8667.433 3.2333 1.3 4.1.933.8 2.467 1.2 4.6 1.2h6.5v11.8h-8.8c-11.8 0-17.7-5.7333-17.7-17.2v-26.7h-6.6v-11.5h6.6v-13.7h14.1v13.7h12.4v11.5zm98.269-11.5-16.2 55.4h-15.1l-10.1-38.7-10.1 38.7h-15.2l-16.3-55.4h14.2l9.8 42.2 10.6-42.2h14.8l10.4 42.1 9.8-42.1zm2.975 27.5c0-5.6 1.1-10.5667 3.3-14.9 2.267-4.3333 5.3-7.6667 9.1-10 3.867-2.3333 8.167-3.5 12.9-3.5 4.134 0 7.734.8333 10.8 2.5 3.134 1.6667 5.634 3.7667 7.5 6.3v-7.9h14.1v55.4h-14.1v-8.1c-1.8 2.6-4.3 4.7667-7.5 6.5-3.133 1.6667-6.766 2.5-10.9 2.5-4.666 0-8.933-1.2-12.8-3.6-3.8-2.4-6.833-5.7667-9.1-10.1-2.2-4.4-3.3-9.4333-3.3-15.1zm43.6.2c0-3.4-.666-6.3-2-8.7-1.333-2.4667-3.133-4.3333-5.4-5.6-2.266-1.3333-4.7-2-7.3-2s-5 .6333-7.2 1.9-4 3.1333-5.4 5.6c-1.333 2.4-2 5.2667-2 8.6s.667 6.2667 2 8.8c1.4 2.4667 3.2 4.3667 5.4 5.7 2.267 1.3333 4.667 2 7.2 2 2.6 0 5.034-.6333 7.3-1.9 2.267-1.3333 4.067-3.2 5.4-5.6 1.334-2.4667 2-5.4 2-8.8zm40.774-19.1c1.8-2.9333 4.133-5.2333 7-6.9 2.933-1.6667 6.267-2.5 10-2.5v14.7h-3.7c-4.4 0-7.733 1.0333-10 3.1-2.2 2.0667-3.3 5.6667-3.3 10.8v27.6h-14v-55.4h14zm76.93 17.9c0 2-.134 3.8-.4 5.4h-40.5c.333 4 1.733 7.1333 4.2 9.4 2.466 2.2667 5.5 3.4 9.1 3.4 5.2 0 8.9-2.2333 11.1-6.7h15.1c-1.6 5.3333-4.667 9.7333-9.2 13.2-4.534 3.4-10.1 5.1-16.7 5.1-5.334 0-10.134-1.1667-14.4-3.5-4.2-2.4-7.5-5.7667-9.9-10.1-2.334-4.3333-3.5-9.3333-3.5-15 0-5.7333 1.166-10.7667 3.5-15.1 2.333-4.3333 5.6-7.6667 9.8-10s9.033-3.5 14.5-3.5c5.266 0 9.966 1.1333 14.1 3.4 4.2 2.2667 7.433 5.5 9.7 9.7 2.333 4.1333 3.5 8.9 3.5 14.3zm-14.5-4c-.067-3.6-1.367-6.4667-3.9-8.6-2.534-2.2-5.634-3.3-9.3-3.3-3.467 0-6.4 1.0667-8.8 3.2-2.334 2.0667-3.767 4.9667-4.3 8.7z"/></svg>
+
+    </div>
+    <div class="mt-10 flex flex-col gap-1 text-body-xs text-muted md:mt-12 md:flex-row md:gap-8">
+      <p>© 2026 Flink Software B.V.</p>
+      <p>KVK 94025711</p>
+      <p>Btw-id NL866609209B01</p>
+      <p>DUNS 965542492</p>
+    </div>
+  </div>
+</footer>
+
+  </body>
+</html>
