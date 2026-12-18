@@ -1,0 +1,1213 @@
+<!doctype html><html lang="nl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>De Sec in DevSecOps online lezen | Flink Software</title>
+    <meta name="description" content="Lees de whitepaper De Sec in DevSecOps online: 4 security metrics naast de DORA-metrics, vijf stappen, een checklist en een meetblad.">
+    <link rel="canonical" href="https://flinksoftware.com/resources/de-sec-in-devsecops/lezen">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="theme-color" content="#04172e">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Flink Software">
+    <meta property="og:locale" content="nl_NL">
+    <meta property="og:url" content="https://flinksoftware.com/resources/de-sec-in-devsecops/lezen">
+    <meta property="og:title" content="De Sec in DevSecOps online lezen | Flink Software">
+    <meta property="og:description" content="Lees de whitepaper De Sec in DevSecOps online: 4 security metrics naast de DORA-metrics, vijf stappen, een checklist en een meetblad.">
+    <meta property="og:image" content="https://flinksoftware.com/img/og/og-de-sec-in-devsecops.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Whitepaper De Sec in DevSecOps. Meet hoe veilig je oplevert, niet alleen hoe snel.">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="preload" href="/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/app.css">
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-JJHWMCQYCE", { allow_google_signals: false, allow_ad_personalization_signals: false });
+      (function () {
+        var loaded = false;
+        function load() {
+          if (loaded) return;
+          loaded = true;
+          var script = document.createElement("script");
+          script.async = true;
+          script.src = "https://www.googletagmanager.com/gtag/js?id=G-JJHWMCQYCE";
+          document.head.appendChild(script);
+        }
+        ["scroll", "pointerdown", "keydown"].forEach(function (type) {
+          window.addEventListener(type, load, { once: true, passive: true });
+        });
+        setTimeout(load, 3000);
+      })();
+      // Click measurement: cta_click on links with data-track, contact_click on every phone and e-mail link.
+      (function () {
+        function measure(event) {
+          if (event.type === "auxclick" && event.button !== 1) return;
+          var link = event.target.closest ? event.target.closest("a") : null;
+          if (!link || typeof gtag !== "function") return;
+          var href = link.getAttribute("href") || "";
+          var area = link.closest("section[id], header, footer");
+          var where = area ? area.id || area.tagName.toLowerCase() : "page";
+          if (href.indexOf("tel:") === 0 || href.indexOf("mailto:") === 0) {
+            gtag("event", "contact_click", { method: href.indexOf("tel:") === 0 ? "phone" : "email", click_location: where });
+          } else if (link.dataset.track) {
+            gtag("event", link.dataset.track, {
+              click_text: link.textContent.replace(/\s+/g, " ").trim(),
+              click_location: where,
+              link_url: href,
+            });
+          }
+        }
+        document.addEventListener("click", measure);
+        document.addEventListener("auxclick", measure);
+      })();
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://flinksoftware.com/#organization",
+      "name": "Flink Software B.V.",
+      "alternateName": "Flink Software",
+      "url": "https://flinksoftware.com/",
+      "logo": "https://flinksoftware.com/img/flink-software.svg",
+      "image": "https://flinksoftware.com/img/og/og-standaard.jpg",
+      "description": "Flink Software bouwt, beveiligt en moderniseert bedrijfskritische software. Senior engineers uit Nijmegen, voor organisaties in heel Nederland.",
+      "email": "info@flinksoftware.com",
+      "telephone": "+31246757990",
+      "vatID": "NL866609209B01",
+      "duns": "965542492",
+      "identifier": { "@type": "PropertyValue", "propertyID": "KVK", "value": "94025711" },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Hollandiaweg 3",
+        "postalCode": "6541 BL",
+        "addressLocality": "Nijmegen",
+        "addressRegion": "Gelderland",
+        "addressCountry": "NL"
+      },
+      "areaServed": { "@type": "Country", "name": "Nederland" },
+      "founder": [
+        { "@type": "Person", "name": "Adis Ćorović" },
+        { "@type": "Person", "name": "Tonny Garić" }
+      ],
+      "sameAs": ["https://www.linkedin.com/company/flinksoftware/"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://flinksoftware.com/#website",
+      "name": "Flink Software",
+      "url": "https://flinksoftware.com/",
+      "inLanguage": "nl",
+      "publisher": { "@id": "https://flinksoftware.com/#organization" }
+    }
+  ]
+}
+</script>
+
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <a href="#inhoud" class="sr-only z-50 rounded-full bg-ink px-5 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Naar de inhoud</a>
+    <header class="relative z-40 bg-bg">
+  <nav class="wrap flex h-16 items-center justify-between gap-6 lg:h-22" aria-label="Hoofdmenu">
+    <a href="/" class="-m-1 rounded-sm p-1 text-primary">
+      <svg class="h-5 w-auto max-[379px]:h-[1.0625rem] lg:h-7" viewBox="0 0 698 100" fill="currentColor" role="img" aria-label="Flink Software, naar de homepage" focusable="false"><path d="m50 15.2v11.3h-29.1v17.9h22.3v11.1h-22.3v29.5h-14v-69.8zm22.9273-4.2v74h-14v-74zm19.9321 12c-2.4667 0-4.5334-.7667-6.2-2.3-1.6-1.6-2.4-3.5667-2.4-5.9s.8-4.2667 2.4-5.80001c1.6666-1.59999 3.7333-2.39999 6.2-2.39999 2.4666 0 4.5.8 6.1 2.39999 1.6666 1.53331 2.4996 3.46671 2.4996 5.80001s-.833 4.3-2.4996 5.9c-1.6 1.5333-3.6334 2.3-6.1 2.3zm6.9 6.6v55.4h-14v-55.4zm43.5316-.8c6.6 0 11.934 2.1 16 6.3 4.067 4.1333 6.1 9.9333 6.1 17.4v32.5h-14v-30.6c0-4.4-1.1-7.7667-3.3-10.1-2.2-2.4-5.2-3.6-9-3.6-3.866 0-6.933 1.2-9.2 3.6-2.2 2.3333-3.3 5.7-3.3 10.1v30.6h-14v-55.4h14v6.9c1.867-2.4 4.234-4.2667 7.1-5.6 2.934-1.4 6.134-2.1 9.6-2.1zm67.214 56.2-18.8-23.6v23.6h-14v-74h14v42.1l18.6-23.5h18.2l-24.4 27.8 24.6 27.6zm72.526.7c-4.866 0-9.266-.8333-13.2-2.5-3.866-1.6667-6.933-4.0667-9.2-7.2-2.266-3.1333-3.433-6.8333-3.5-11.1h15c.2 2.8667 1.2 5.1333 3 6.8 1.867 1.6667 4.4 2.5 7.6 2.5 3.267 0 5.834-.7667 7.7-2.3 1.867-1.6 2.8-3.6667 2.8-6.2 0-2.0667-.633-3.7667-1.9-5.1-1.266-1.3333-2.866-2.3667-4.8-3.1-1.866-.8-4.466-1.6667-7.8-2.6-4.533-1.3333-8.233-2.6333-11.1-3.9-2.8-1.3333-5.233-3.3-7.3-5.9-2-2.6667-3-6.2-3-10.6 0-4.1333 1.034-7.7333 3.1-10.8 2.067-3.0667 4.967-5.4 8.7-7 3.734-1.6667 8-2.5 12.8-2.5 7.2 0 13.034 1.7667 17.5 5.3 4.534 3.4667 7.034 8.3333 7.5 14.6h-15.4c-.133-2.4-1.166-4.3667-3.1-5.9-1.866-1.6-4.366-2.4-7.5-2.4-2.733 0-4.933.7-6.6 2.1-1.6 1.4-2.4 3.4333-2.4 6.1 0 1.8667.6 3.4333 1.8 4.7 1.267 1.2 2.8 2.2 4.6 3 1.867.7333 4.467 1.6 7.8 2.6 4.534 1.3333 8.234 2.6667 11.1 4 2.867 1.3333 5.334 3.3333 7.4 6 2.067 2.6667 3.1 6.1667 3.1 10.5 0 3.7333-.966 7.2-2.9 10.4-1.933 3.2-4.766 5.7667-8.5 7.7-3.733 1.8667-8.166 2.8-13.3 2.8zm60.438.2c-5.334 0-10.134-1.1667-14.4-3.5-4.267-2.4-7.634-5.7667-10.1-10.1-2.4-4.3333-3.6-9.3333-3.6-15s1.233-10.6667 3.7-15c2.533-4.3333 5.966-7.6667 10.3-10 4.333-2.4 9.166-3.6 14.5-3.6 5.333 0 10.166 1.2 14.5 3.6 4.333 2.3333 7.733 5.6667 10.2 10 2.533 4.3333 3.8 9.3333 3.8 15s-1.3 10.6667-3.9 15c-2.534 4.3333-6 7.7-10.4 10.1-4.334 2.3333-9.2 3.5-14.6 3.5zm0-12.2c2.533 0 4.9-.6 7.1-1.8 2.266-1.2667 4.066-3.1333 5.4-5.6 1.333-2.4667 2-5.4667 2-9 0-5.2667-1.4-9.3-4.2-12.1-2.734-2.8667-6.1-4.3-10.1-4.3s-7.367 1.4333-10.1 4.3c-2.667 2.8-4 6.8333-4 12.1s1.3 9.3333 3.9 12.2c2.666 2.8 6 4.2 10 4.2zm63.569-32.6h-9.7v43.9h-14.2v-43.9h-6.3v-11.5h6.3v-2.8c0-6.8 1.934-11.8 5.8-15 3.867-3.2 9.7-4.7 17.5-4.5v11.8c-3.4-.0667-5.766.5-7.1 1.7-1.333 1.2-2 3.3667-2 6.5v2.3h9.7zm24.373 0v26.8c0 1.8667.433 3.2333 1.3 4.1.933.8 2.467 1.2 4.6 1.2h6.5v11.8h-8.8c-11.8 0-17.7-5.7333-17.7-17.2v-26.7h-6.6v-11.5h6.6v-13.7h14.1v13.7h12.4v11.5zm98.269-11.5-16.2 55.4h-15.1l-10.1-38.7-10.1 38.7h-15.2l-16.3-55.4h14.2l9.8 42.2 10.6-42.2h14.8l10.4 42.1 9.8-42.1zm2.975 27.5c0-5.6 1.1-10.5667 3.3-14.9 2.267-4.3333 5.3-7.6667 9.1-10 3.867-2.3333 8.167-3.5 12.9-3.5 4.134 0 7.734.8333 10.8 2.5 3.134 1.6667 5.634 3.7667 7.5 6.3v-7.9h14.1v55.4h-14.1v-8.1c-1.8 2.6-4.3 4.7667-7.5 6.5-3.133 1.6667-6.766 2.5-10.9 2.5-4.666 0-8.933-1.2-12.8-3.6-3.8-2.4-6.833-5.7667-9.1-10.1-2.2-4.4-3.3-9.4333-3.3-15.1zm43.6.2c0-3.4-.666-6.3-2-8.7-1.333-2.4667-3.133-4.3333-5.4-5.6-2.266-1.3333-4.7-2-7.3-2s-5 .6333-7.2 1.9-4 3.1333-5.4 5.6c-1.333 2.4-2 5.2667-2 8.6s.667 6.2667 2 8.8c1.4 2.4667 3.2 4.3667 5.4 5.7 2.267 1.3333 4.667 2 7.2 2 2.6 0 5.034-.6333 7.3-1.9 2.267-1.3333 4.067-3.2 5.4-5.6 1.334-2.4667 2-5.4 2-8.8zm40.774-19.1c1.8-2.9333 4.133-5.2333 7-6.9 2.933-1.6667 6.267-2.5 10-2.5v14.7h-3.7c-4.4 0-7.733 1.0333-10 3.1-2.2 2.0667-3.3 5.6667-3.3 10.8v27.6h-14v-55.4h14zm76.93 17.9c0 2-.134 3.8-.4 5.4h-40.5c.333 4 1.733 7.1333 4.2 9.4 2.466 2.2667 5.5 3.4 9.1 3.4 5.2 0 8.9-2.2333 11.1-6.7h15.1c-1.6 5.3333-4.667 9.7333-9.2 13.2-4.534 3.4-10.1 5.1-16.7 5.1-5.334 0-10.134-1.1667-14.4-3.5-4.2-2.4-7.5-5.7667-9.9-10.1-2.334-4.3333-3.5-9.3333-3.5-15 0-5.7333 1.166-10.7667 3.5-15.1 2.333-4.3333 5.6-7.6667 9.8-10s9.033-3.5 14.5-3.5c5.266 0 9.966 1.1333 14.1 3.4 4.2 2.2667 7.433 5.5 9.7 9.7 2.333 4.1333 3.5 8.9 3.5 14.3zm-14.5-4c-.067-3.6-1.367-6.4667-3.9-8.6-2.534-2.2-5.634-3.3-9.3-3.3-3.467 0-6.4 1.0667-8.8 3.2-2.334 2.0667-3.767 4.9667-4.3 8.7z"/></svg>
+
+    </a>
+    <div class="hidden items-center gap-8 nav:flex">
+      <button type="button" popovertarget="menu-diensten" class="whitespace-nowrap rounded-sm py-1 text-[0.9375rem] font-medium nav:text-[1.0625rem] leading-tight underline-offset-[0.45em] decoration-2 hover:underline text-ink flex cursor-pointer items-center gap-1 ">
+        Diensten <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9L12 15L18 9"/></svg>
+
+      </button>
+      <a href="/blog/" class="whitespace-nowrap rounded-sm py-1 text-[0.9375rem] font-medium nav:text-[1.0625rem] leading-tight underline-offset-[0.45em] decoration-2 hover:underline text-ink ">Blog</a>
+      <a href="/resources/" class="whitespace-nowrap rounded-sm py-1 text-[0.9375rem] font-medium nav:text-[1.0625rem] leading-tight underline-offset-[0.45em] decoration-2 hover:underline text-ink underline text-link" aria-current="page">Resources</a>
+      <a href="/over-ons" class="whitespace-nowrap rounded-sm py-1 text-[0.9375rem] font-medium nav:text-[1.0625rem] leading-tight underline-offset-[0.45em] decoration-2 hover:underline text-ink ">Over ons</a>
+    </div>
+    <div class="flex items-center gap-3 sm:gap-5 nav:gap-7">
+      <a href="/security-code-audit" class="btn-ai whitespace-nowrap max-[359px]:hidden max-sm:min-h-10 max-sm:gap-2 max-sm:px-3.5 max-sm:text-[0.875rem] max-[379px]:px-3 max-[379px]:text-[0.8125rem] nav:min-h-12 nav:pl-7 nav:pr-6 nav:text-[1.0625rem]"><span class="sm:hidden">Security Audit</span><span class="max-sm:hidden">Security Code Audit met AI</span> <svg class="size-4 max-[399px]:hidden sm:size-[18px] nav:size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g class="scan-corners"><path d="M4 8.5V5.5C4 4.5 4.5 4 5.5 4H8.5"/><path d="M15.5 4H18.5C19.5 4 20 4.5 20 5.5V8.5"/><path d="M20 15.5V18.5C20 19.5 19.5 20 18.5 20H15.5"/><path d="M8.5 20H5.5C4.5 20 4 19.5 4 18.5V15.5"/></g><path class="scan-dot" d="M10.5 10.5H13.5V13.5H10.5V10.5Z" fill="currentColor"/></svg>
+</a>
+      <a href="/contact" class="max-nav:hidden whitespace-nowrap rounded-sm py-1 text-[0.9375rem] font-medium nav:text-[1.0625rem] leading-tight underline-offset-[0.45em] decoration-2 hover:underline text-ink ">Contact</a>
+      <button type="button" popovertarget="menu-mobiel" class="-m-2 flex size-11 cursor-pointer items-center justify-center rounded-full nav:hidden" aria-label="Menu">
+        <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7H20"/><path d="M4 12H20"/><path d="M4 17H20"/></svg>
+
+      </button>
+    </div>
+  </nav>
+
+  <div id="menu-diensten" popover class="menu-popover absolute top-[5.75rem] left-1/2 w-[min(78rem,calc(100vw-3rem))] -translate-x-1/2">
+    <ul class="grid grid-cols-4 gap-2 rounded-2xl bg-card p-3 text-ink shadow-menu ring-1 ring-line">
+      <li>
+        <a href="/security-code-audit" class="group flex h-full flex-col gap-2 rounded-xl p-5 hover:bg-bg-subtle aria-[current=page]:bg-bg-subtle">
+          <span class="text-pillar-security"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.8L4.5 5.6V11.5C4.5 16.1 7.6 19.8 12 21.2C16.4 19.8 19.5 16.1 19.5 11.5V5.6L12 2.8Z"/><path d="M8.6 12.2L11 14.6L15.6 9.8"/></svg>
+</span>
+          <span class="font-semibold decoration-2 underline-offset-[0.3em] group-aria-[current=page]:text-link group-aria-[current=page]:underline">Security</span>
+          <span class="text-muted">Kwetsbaarheden vinden voordat een aanvaller dat doet.</span>
+        </a>
+      </li>
+      <li>
+        <a href="/moderniseren" class="group flex h-full flex-col gap-2 rounded-xl p-5 hover:bg-bg-subtle aria-[current=page]:bg-bg-subtle">
+          <span class="text-pillar-moderniseren"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3L21 7.5L12 12L3 7.5L12 3Z"/><path d="M3 12L12 16.5L21 12"/><path d="M3 16.5L12 21L21 16.5"/></svg>
+</span>
+          <span class="font-semibold decoration-2 underline-offset-[0.3em] group-aria-[current=page]:text-link group-aria-[current=page]:underline">Moderniseren</span>
+          <span class="text-muted">Legacy naar een moderne stack, stap voor stap.</span>
+        </a>
+      </li>
+      <li>
+        <a href="/inhuren" class="group flex h-full flex-col gap-2 rounded-xl p-5 hover:bg-bg-subtle aria-[current=page]:bg-bg-subtle">
+          <span class="text-pillar-inhuren"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.5 8C12.5 9.933 10.933 11.5 9 11.5C7.067 11.5 5.5 9.933 5.5 8C5.5 6.067 7.067 4.5 9 4.5C10.933 4.5 12.5 6.067 12.5 8Z"/><path d="M2.5 20C3.3 16.4 5.9 14.5 9 14.5C12.1 14.5 14.7 16.4 15.5 20"/><path d="M19.5 9C19.5 10.3807 18.3807 11.5 17 11.5C15.6193 11.5 14.5 10.3807 14.5 9C14.5 7.61929 15.6193 6.5 17 6.5C18.3807 6.5 19.5 7.61929 19.5 9Z"/><path d="M16.2 14.6C18.9 14.4 20.9 16.1 21.5 19"/></svg>
+</span>
+          <span class="font-semibold decoration-2 underline-offset-[0.3em] group-aria-[current=page]:text-link group-aria-[current=page]:underline">Inhuren</span>
+          <span class="text-muted">Java DevOps Engineers en Solution Architecten in je team.</span>
+        </a>
+      </li>
+      <li>
+        <a href="/trainingen" class="group flex h-full flex-col gap-2 rounded-xl p-5 hover:bg-bg-subtle aria-[current=page]:bg-bg-subtle">
+          <span class="text-pillar-trainingen"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 4H21"/><path d="M4 4V14C4 14.6667 4.33333 15 5 15H19C19.6667 15 20 14.6667 20 14V4"/><path d="M12 15V18"/><path d="M8 21L12 18L16 21"/><path d="M8 11L11 8.5L13.5 10.5L16 8"/></svg>
+</span>
+          <span class="font-semibold decoration-2 underline-offset-[0.3em] group-aria-[current=page]:text-link group-aria-[current=page]:underline">Trainingen</span>
+          <span class="text-muted">Kubernetes, secure coding of Claude Code in één dag.</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <div id="menu-mobiel" popover class="menu-popover absolute inset-x-0 top-0 w-full [--scan-frame:initial]">
+    <div class="min-h-dvh bg-bg text-ink">
+      <div class="wrap flex h-16 items-center justify-between border-b border-line">
+        <a href="/" class="-m-1 rounded-sm p-1 text-primary"><svg class="h-5 w-auto" viewBox="0 0 698 100" fill="currentColor" role="img" aria-label="Flink Software, naar de homepage" focusable="false"><path d="m50 15.2v11.3h-29.1v17.9h22.3v11.1h-22.3v29.5h-14v-69.8zm22.9273-4.2v74h-14v-74zm19.9321 12c-2.4667 0-4.5334-.7667-6.2-2.3-1.6-1.6-2.4-3.5667-2.4-5.9s.8-4.2667 2.4-5.80001c1.6666-1.59999 3.7333-2.39999 6.2-2.39999 2.4666 0 4.5.8 6.1 2.39999 1.6666 1.53331 2.4996 3.46671 2.4996 5.80001s-.833 4.3-2.4996 5.9c-1.6 1.5333-3.6334 2.3-6.1 2.3zm6.9 6.6v55.4h-14v-55.4zm43.5316-.8c6.6 0 11.934 2.1 16 6.3 4.067 4.1333 6.1 9.9333 6.1 17.4v32.5h-14v-30.6c0-4.4-1.1-7.7667-3.3-10.1-2.2-2.4-5.2-3.6-9-3.6-3.866 0-6.933 1.2-9.2 3.6-2.2 2.3333-3.3 5.7-3.3 10.1v30.6h-14v-55.4h14v6.9c1.867-2.4 4.234-4.2667 7.1-5.6 2.934-1.4 6.134-2.1 9.6-2.1zm67.214 56.2-18.8-23.6v23.6h-14v-74h14v42.1l18.6-23.5h18.2l-24.4 27.8 24.6 27.6zm72.526.7c-4.866 0-9.266-.8333-13.2-2.5-3.866-1.6667-6.933-4.0667-9.2-7.2-2.266-3.1333-3.433-6.8333-3.5-11.1h15c.2 2.8667 1.2 5.1333 3 6.8 1.867 1.6667 4.4 2.5 7.6 2.5 3.267 0 5.834-.7667 7.7-2.3 1.867-1.6 2.8-3.6667 2.8-6.2 0-2.0667-.633-3.7667-1.9-5.1-1.266-1.3333-2.866-2.3667-4.8-3.1-1.866-.8-4.466-1.6667-7.8-2.6-4.533-1.3333-8.233-2.6333-11.1-3.9-2.8-1.3333-5.233-3.3-7.3-5.9-2-2.6667-3-6.2-3-10.6 0-4.1333 1.034-7.7333 3.1-10.8 2.067-3.0667 4.967-5.4 8.7-7 3.734-1.6667 8-2.5 12.8-2.5 7.2 0 13.034 1.7667 17.5 5.3 4.534 3.4667 7.034 8.3333 7.5 14.6h-15.4c-.133-2.4-1.166-4.3667-3.1-5.9-1.866-1.6-4.366-2.4-7.5-2.4-2.733 0-4.933.7-6.6 2.1-1.6 1.4-2.4 3.4333-2.4 6.1 0 1.8667.6 3.4333 1.8 4.7 1.267 1.2 2.8 2.2 4.6 3 1.867.7333 4.467 1.6 7.8 2.6 4.534 1.3333 8.234 2.6667 11.1 4 2.867 1.3333 5.334 3.3333 7.4 6 2.067 2.6667 3.1 6.1667 3.1 10.5 0 3.7333-.966 7.2-2.9 10.4-1.933 3.2-4.766 5.7667-8.5 7.7-3.733 1.8667-8.166 2.8-13.3 2.8zm60.438.2c-5.334 0-10.134-1.1667-14.4-3.5-4.267-2.4-7.634-5.7667-10.1-10.1-2.4-4.3333-3.6-9.3333-3.6-15s1.233-10.6667 3.7-15c2.533-4.3333 5.966-7.6667 10.3-10 4.333-2.4 9.166-3.6 14.5-3.6 5.333 0 10.166 1.2 14.5 3.6 4.333 2.3333 7.733 5.6667 10.2 10 2.533 4.3333 3.8 9.3333 3.8 15s-1.3 10.6667-3.9 15c-2.534 4.3333-6 7.7-10.4 10.1-4.334 2.3333-9.2 3.5-14.6 3.5zm0-12.2c2.533 0 4.9-.6 7.1-1.8 2.266-1.2667 4.066-3.1333 5.4-5.6 1.333-2.4667 2-5.4667 2-9 0-5.2667-1.4-9.3-4.2-12.1-2.734-2.8667-6.1-4.3-10.1-4.3s-7.367 1.4333-10.1 4.3c-2.667 2.8-4 6.8333-4 12.1s1.3 9.3333 3.9 12.2c2.666 2.8 6 4.2 10 4.2zm63.569-32.6h-9.7v43.9h-14.2v-43.9h-6.3v-11.5h6.3v-2.8c0-6.8 1.934-11.8 5.8-15 3.867-3.2 9.7-4.7 17.5-4.5v11.8c-3.4-.0667-5.766.5-7.1 1.7-1.333 1.2-2 3.3667-2 6.5v2.3h9.7zm24.373 0v26.8c0 1.8667.433 3.2333 1.3 4.1.933.8 2.467 1.2 4.6 1.2h6.5v11.8h-8.8c-11.8 0-17.7-5.7333-17.7-17.2v-26.7h-6.6v-11.5h6.6v-13.7h14.1v13.7h12.4v11.5zm98.269-11.5-16.2 55.4h-15.1l-10.1-38.7-10.1 38.7h-15.2l-16.3-55.4h14.2l9.8 42.2 10.6-42.2h14.8l10.4 42.1 9.8-42.1zm2.975 27.5c0-5.6 1.1-10.5667 3.3-14.9 2.267-4.3333 5.3-7.6667 9.1-10 3.867-2.3333 8.167-3.5 12.9-3.5 4.134 0 7.734.8333 10.8 2.5 3.134 1.6667 5.634 3.7667 7.5 6.3v-7.9h14.1v55.4h-14.1v-8.1c-1.8 2.6-4.3 4.7667-7.5 6.5-3.133 1.6667-6.766 2.5-10.9 2.5-4.666 0-8.933-1.2-12.8-3.6-3.8-2.4-6.833-5.7667-9.1-10.1-2.2-4.4-3.3-9.4333-3.3-15.1zm43.6.2c0-3.4-.666-6.3-2-8.7-1.333-2.4667-3.133-4.3333-5.4-5.6-2.266-1.3333-4.7-2-7.3-2s-5 .6333-7.2 1.9-4 3.1333-5.4 5.6c-1.333 2.4-2 5.2667-2 8.6s.667 6.2667 2 8.8c1.4 2.4667 3.2 4.3667 5.4 5.7 2.267 1.3333 4.667 2 7.2 2 2.6 0 5.034-.6333 7.3-1.9 2.267-1.3333 4.067-3.2 5.4-5.6 1.334-2.4667 2-5.4 2-8.8zm40.774-19.1c1.8-2.9333 4.133-5.2333 7-6.9 2.933-1.6667 6.267-2.5 10-2.5v14.7h-3.7c-4.4 0-7.733 1.0333-10 3.1-2.2 2.0667-3.3 5.6667-3.3 10.8v27.6h-14v-55.4h14zm76.93 17.9c0 2-.134 3.8-.4 5.4h-40.5c.333 4 1.733 7.1333 4.2 9.4 2.466 2.2667 5.5 3.4 9.1 3.4 5.2 0 8.9-2.2333 11.1-6.7h15.1c-1.6 5.3333-4.667 9.7333-9.2 13.2-4.534 3.4-10.1 5.1-16.7 5.1-5.334 0-10.134-1.1667-14.4-3.5-4.2-2.4-7.5-5.7667-9.9-10.1-2.334-4.3333-3.5-9.3333-3.5-15 0-5.7333 1.166-10.7667 3.5-15.1 2.333-4.3333 5.6-7.6667 9.8-10s9.033-3.5 14.5-3.5c5.266 0 9.966 1.1333 14.1 3.4 4.2 2.2667 7.433 5.5 9.7 9.7 2.333 4.1333 3.5 8.9 3.5 14.3zm-14.5-4c-.067-3.6-1.367-6.4667-3.9-8.6-2.534-2.2-5.634-3.3-9.3-3.3-3.467 0-6.4 1.0667-8.8 3.2-2.334 2.0667-3.767 4.9667-4.3 8.7z"/></svg>
+</a>
+        <button type="button" popovertarget="menu-mobiel" popovertargetaction="hide" class="-m-2 flex size-11 cursor-pointer items-center justify-center rounded-full" aria-label="Menu sluiten">
+          <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6L18 18"/><path d="M18 6L6 18"/></svg>
+
+        </button>
+      </div>
+      <div class="wrap pt-6 pb-10">
+        <p class="text-body-xs text-muted">Diensten</p>
+        <ul class="mt-2 divide-y divide-line border-b border-line">
+          <li><a href="/security-code-audit" class="flex items-center gap-3 py-4 text-h4 font-semibold decoration-2 underline-offset-[0.3em] aria-[current=page]:text-link aria-[current=page]:underline"><span class="text-pillar-security"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.8L4.5 5.6V11.5C4.5 16.1 7.6 19.8 12 21.2C16.4 19.8 19.5 16.1 19.5 11.5V5.6L12 2.8Z"/><path d="M8.6 12.2L11 14.6L15.6 9.8"/></svg>
+</span>Security</a></li>
+          <li><a href="/moderniseren" class="flex items-center gap-3 py-4 text-h4 font-semibold decoration-2 underline-offset-[0.3em] aria-[current=page]:text-link aria-[current=page]:underline"><span class="text-pillar-moderniseren"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3L21 7.5L12 12L3 7.5L12 3Z"/><path d="M3 12L12 16.5L21 12"/><path d="M3 16.5L12 21L21 16.5"/></svg>
+</span>Moderniseren</a></li>
+          <li><a href="/inhuren" class="flex items-center gap-3 py-4 text-h4 font-semibold decoration-2 underline-offset-[0.3em] aria-[current=page]:text-link aria-[current=page]:underline"><span class="text-pillar-inhuren"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.5 8C12.5 9.933 10.933 11.5 9 11.5C7.067 11.5 5.5 9.933 5.5 8C5.5 6.067 7.067 4.5 9 4.5C10.933 4.5 12.5 6.067 12.5 8Z"/><path d="M2.5 20C3.3 16.4 5.9 14.5 9 14.5C12.1 14.5 14.7 16.4 15.5 20"/><path d="M19.5 9C19.5 10.3807 18.3807 11.5 17 11.5C15.6193 11.5 14.5 10.3807 14.5 9C14.5 7.61929 15.6193 6.5 17 6.5C18.3807 6.5 19.5 7.61929 19.5 9Z"/><path d="M16.2 14.6C18.9 14.4 20.9 16.1 21.5 19"/></svg>
+</span>Inhuren</a></li>
+          <li><a href="/trainingen" class="flex items-center gap-3 py-4 text-h4 font-semibold decoration-2 underline-offset-[0.3em] aria-[current=page]:text-link aria-[current=page]:underline"><span class="text-pillar-trainingen"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 4H21"/><path d="M4 4V14C4 14.6667 4.33333 15 5 15H19C19.6667 15 20 14.6667 20 14V4"/><path d="M12 15V18"/><path d="M8 21L12 18L16 21"/><path d="M8 11L11 8.5L13.5 10.5L16 8"/></svg>
+</span>Trainingen</a></li>
+        </ul>
+        <ul class="mt-2 divide-y divide-line border-b border-line">
+          <li><a href="/blog/" class="block py-4 text-h4 font-semibold decoration-2 underline-offset-[0.3em] aria-[current=page]:text-link aria-[current=page]:underline">Blog</a></li>
+          <li><a href="/resources/" class="block py-4 text-h4 font-semibold decoration-2 underline-offset-[0.3em] aria-[current=page]:text-link aria-[current=page]:underline" aria-current="page">Resources</a></li>
+          <li><a href="/over-ons" class="block py-4 text-h4 font-semibold decoration-2 underline-offset-[0.3em] aria-[current=page]:text-link aria-[current=page]:underline">Over ons</a></li>
+          <li><a href="/contact" class="block py-4 text-h4 font-semibold decoration-2 underline-offset-[0.3em] aria-[current=page]:text-link aria-[current=page]:underline">Contact</a></li>
+        </ul>
+        <div class="mt-8">
+          <a href="/security-code-audit" class="btn-ai">Security Code Audit met AI <svg class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g class="scan-corners"><path d="M4 8.5V5.5C4 4.5 4.5 4 5.5 4H8.5"/><path d="M15.5 4H18.5C19.5 4 20 4.5 20 5.5V8.5"/><path d="M20 15.5V18.5C20 19.5 19.5 20 18.5 20H15.5"/><path d="M8.5 20H5.5C4.5 20 4 19.5 4 18.5V15.5"/></g><path class="scan-dot" d="M10.5 10.5H13.5V13.5H10.5V10.5Z" fill="currentColor"/></svg>
+</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+    <main id="inhoud" tabindex="-1" class="flex-1 outline-none">
+      <div class="read-scope wrap py-12 md:py-20">
+  <div class="read-progress" aria-hidden="true"></div>
+  <div class="grid gap-10 lg:grid-cols-[17.5rem_minmax(0,44.625rem)] lg:justify-center lg:gap-24">
+    <nav class="sticky top-24 self-start max-lg:hidden" aria-label="Inhoud"><h2 class="text-body-xs text-muted">Op deze pagina</h2>
+<ol class="toc mt-3 flex flex-col gap-2 border-l border-line pl-4 text-body-xs md:text-body-s">
+<li><a href="#managementsamenvatting" class="toc-link">1 Managementsamenvatting</a></li>
+<li><a href="#waarom-nu" class="toc-link">2 Waarom nu</a></li>
+<li><a href="#de-vijf-dora-metrics" class="toc-link">3 De vijf DORA-metrics</a></li>
+<li><a href="#vier-security-metrics-naast-de-vijf-dora-metrics" class="toc-link">4 Vier security metrics naast de vijf DORA-metrics</a></li>
+<li><a href="#van-devops-naar-devsecops-in-vijf-stappen" class="toc-link">5 Van DevOps naar DevSecOps in vijf stappen</a></li>
+<li><a href="#security-in-je-ci-cd-pipeline-het-ontwerp" class="toc-link">6 Security in je CI/CD-pipeline: het ontwerp</a></li>
+<li><a href="#ai-en-je-team" class="toc-link">7 AI en je team</a></li>
+<li><a href="#checklist" class="toc-link">8 Checklist</a></li>
+<li><a href="#meetblad" class="toc-link">9 Meetblad</a></li>
+<li><a href="#over-flink-software" class="toc-link">10 Over Flink Software</a></li>
+<li><a href="#bronnen" class="toc-link">Bronnen</a></li>
+</ol>
+
+    </nav>
+    <article class="flex min-w-0 flex-col gap-6">
+      <nav aria-label="Kruimelpad"><a href="/resources/" class="link">Resources</a></nav>
+      <h1 class="type-h1">De Sec&nbsp;in DevSecOps</h1>
+      <p class="text-muted">Whitepaper door Adis Ćorović en Tonny Garić.</p>
+      <p class="lede text-muted">Meet hoe veilig je oplevert, niet alleen hoe snel. 4 security metrics naast de DORA-metrics.</p>
+      <p><a href="/resources/de-sec-in-devsecops/de-sec-in-devsecops-flink-software.pdf" download="de-sec-in-devsecops-flink-software.pdf" class="btn btn-primary w-full sm:w-auto">Download PDF<span class="sr-only"> van De Sec in DevSecOps</span></a></p>
+      <details class="rounded-lg bg-bg-muted lg:hidden">
+        <summary class="cursor-pointer px-4 py-3">Op deze pagina</summary>
+        <nav class="px-4 pb-4" aria-label="Inhoud">
+          <ol class="toc flex flex-col gap-2 border-l border-line pl-4 text-body-s">
+<li><a href="#managementsamenvatting" class="toc-link">1 Managementsamenvatting</a></li>
+<li><a href="#waarom-nu" class="toc-link">2 Waarom nu</a></li>
+<li><a href="#de-vijf-dora-metrics" class="toc-link">3 De vijf DORA-metrics</a></li>
+<li><a href="#vier-security-metrics-naast-de-vijf-dora-metrics" class="toc-link">4 Vier security metrics naast de vijf DORA-metrics</a></li>
+<li><a href="#van-devops-naar-devsecops-in-vijf-stappen" class="toc-link">5 Van DevOps naar DevSecOps in vijf stappen</a></li>
+<li><a href="#security-in-je-ci-cd-pipeline-het-ontwerp" class="toc-link">6 Security in je CI/CD-pipeline: het ontwerp</a></li>
+<li><a href="#ai-en-je-team" class="toc-link">7 AI en je team</a></li>
+<li><a href="#checklist" class="toc-link">8 Checklist</a></li>
+<li><a href="#meetblad" class="toc-link">9 Meetblad</a></li>
+<li><a href="#over-flink-software" class="toc-link">10 Over Flink Software</a></li>
+<li><a href="#bronnen" class="toc-link">Bronnen</a></li></ol>
+        </nav>
+      </details>
+      <div class="prose-flink read-body whitepaper border-t border-line pt-2">
+        <h2 id="managementsamenvatting" aria-label="1 Managementsamenvatting"><span class="nr">1</span> Managementsamenvatting<a class="anker" href="#managementsamenvatting" aria-label="Link naar dit hoofdstuk: 1 Managementsamenvatting">#</a></h2>
+
+<p class="inl">Je team meet met de DORA-metrics (DevOps Research and Assessment) hoe snel en hoe stabiel het oplevert. Dat is waardevol, maar het zegt niets over hoe veilig je oplevert. Een team kan hoog scoren en toch elke week een bekende kwetsbaarheid naar productie brengen. AI verhoogt het tempo, en daarmee ook dat risico.</p>
+
+<p>Meet daarom naast de vijf DORA-metrics vier dingen voor security.</p>
+
+<ul>
+  <li><strong>Time to remediate:</strong> hoe snel een Critical- of High-kwetsbaarheid in productie dicht is.</li>
+  <li><strong>Aantal kwetsbaarheden in productie:</strong> hoeveel Critical- en High-kwetsbaarheden er nu in productie draaien.</li>
+  <li><strong>Security gate rate:</strong> hoe vaak je pipeline stopt op een securitycheck, en hoe vaak zo’n stop wordt omzeild.</li>
+  <li><strong>Libyear:</strong> hoe ver je dependencies achterlopen, in jaren.</li>
+</ul>
+
+<div class="ruimte"></div>
+
+<h3 id="wat-het-je-organisatie-oplevert" aria-label="Wat het je organisatie oplevert">Wat het je organisatie oplevert<a class="anker" href="#wat-het-je-organisatie-oplevert" aria-label="Link naar dit hoofdstuk: Wat het je organisatie oplevert">#</a></h3>
+
+<p>Als je directie, een klant of een auditor vraagt hoe het met je security staat, heb je cijfers in plaats van een gevoel. Je ziet of security je oplevering vertraagt. En je kunt risico’s eerder zien, voordat ze een incident worden.</p>
+
+<div class="ruimte"></div>
+
+<h3 id="wat-het-vraagt" aria-label="Wat het vraagt">Wat het vraagt<a class="anker" href="#wat-het-vraagt" aria-label="Link naar dit hoofdstuk: Wat het vraagt">#</a></h3>
+
+<p>Geen tweede meetsysteem. Een deel van de cijfers komt uit je tooling, de rest schat je eerst. Je bouwt het in vijf stappen op, en na elke stap werkt er iets.</p>
+
+<aside class="kader">
+  <p><strong>Wat je deze maand kunt doen</strong></p>
+
+  <p>Kies één bedrijfskritische applicatie en vul het meetblad in hoofdstuk 9 in. Dan weet je waar je staat.</p>
+</aside>
+
+<p>Ben je CTO, CISO of IT-manager? Lees dan hoofdstuk 1, 2, 4 en 9. Ben je tech lead, architect of engineer? Lees dan hoofdstuk 4 tot en met 9.</p>
+
+<div class="pb"></div>
+
+<h2 id="waarom-nu" aria-label="2 Waarom nu"><span class="nr">2</span> Waarom nu<a class="anker" href="#waarom-nu" aria-label="Link naar dit hoofdstuk: 2 Waarom nu">#</a></h2>
+
+<div class="ruimte r4"></div>
+
+<p class="kerncijfer"><span class="getal">87%</span> <span class="tekst">van de organisaties heeft minstens één kwetsbaarheid in productie die aan te vallen is. Van alle diensten die Datadog onderzocht, heeft 40% zo’n kwetsbaarheid.<sup class="bron"><a href="#bron-5">5</a></sup></span></p>
+
+<p>Tegelijk leveren teams sneller op dan ooit, ook doordat AI-assistenten meeschrijven. Dat is goed nieuws, zolang het fundament klopt.</p>
+
+<p class="marge m70"><span class="getal">71%</span> van de onderzochte code heeft weinig beveiligings&shy;maatregelen (SIG)</p>
+
+<ul>
+  <li><strong>DORA</strong> schrijft in zijn terugblik op 2025 dat AI de throughput vergroot, “vaak ten koste van stabiliteit” als het fundament niet op orde is.<sup class="bron"><a href="#bron-3">3</a></sup></li>
+  <li><strong>Software Improvement Group</strong> liet AI 16 projecten bouwen uit architectuurbeschrijvingen. Die code bevatte ongeveer twee keer zoveel securityovertredingen als code van mensen. SIG noemt de opzet zelf beperkt. Van alle code die SIG onderzocht, heeft 71% een laag niveau van beveiligingsmaatregelen.<sup class="bron"><a href="#bron-4">4</a></sup></li>
+  <li><strong>Datadog:</strong> neem je de context mee, dan blijft van de Critical-kwetsbaarheden in dependencies maar 18% Critical.<sup class="bron"><a href="#bron-5">5</a></sup></li>
+</ul>
+
+<figure class="grafiek">
+<img src="/img/gen/whitepaper/figuur-grafiek-1374.webp" srcset="/img/gen/whitepaper/figuur-grafiek-720.webp 720w, /img/gen/whitepaper/figuur-grafiek-1374.webp 1374w" sizes="(min-width: 48rem) 714px, 100vw" width="1374" height="164" alt="" loading="lazy" decoding="async" />
+<p class="titel">Critical-kwetsbaarheden in dependencies, opnieuw gewogen</p>
+<p class="rij"><span class="label">Volgens CVSS</span><span class="spoor"><span class="balk licht" style="width: 100%"></span></span><span class="waarde">100%</span></p>
+<p class="rij"><span class="label">Na weging met context</span><span class="spoor"><span class="balk" style="width: 18.1%"></span></span><span class="waarde">18%</span></p>
+<figcaption>Context: draait het in productie, hangt het aan internet, bestaat er een exploit. Bron: Datadog, State of DevSecOps 2026.<sup class="bron"><a href="#bron-5">5</a></sup></figcaption>
+</figure>
+
+<aside class="kader">
+  <p><strong>Werk je met Java?</strong></p>
+
+  <p>Volgens Datadog heeft 59% van de Java-diensten een bekende, uitbuitbare kwetsbaarheid in een library van derden. Dat is het hoogste aandeel van alle talen in het onderzoek; bij .NET is het 47%.<sup class="bron"><a href="#bron-5">5</a></sup></p>
+</aside>
+
+<div class="pb"></div>
+
+<h3 id="de-aanleiding-in-nederland" aria-label="De aanleiding in Nederland">De aanleiding in Nederland<a class="anker" href="#de-aanleiding-in-nederland" aria-label="Link naar dit hoofdstuk: De aanleiding in Nederland">#</a></h3>
+
+<p>Sinds 15 augustus 2026 geldt de Cyberbeveiligingswet (NIS2). Organisaties die eronder vallen, moeten ook de beveiliging van hun keten regelen. Daardoor kunnen ze hun softwareleveranciers vragen hoe die veilig <span class="nb">bouwen.<sup class="bron"><a href="#bron-23">23</a></sup></span> Voor fabrikanten van producten met digitale elementen geldt sinds 11 september 2026 de meldplicht uit de Cyber Resilience Act; de overige eisen volgen op 11 december 2027.<sup class="bron"><a href="#bron-24">24</a></sup></p>
+
+<figure class="tijdlijn">
+<ol>
+<li><span class="datum">15 augustus 2026</span> <span class="wat">Cyberbeveiligingswet (NIS2)</span> <span class="toelichting">In werking. Organisaties die eronder vallen, regelen ook de beveiliging van hun keten.</span></li>
+<li><span class="datum">11 september 2026</span> <span class="wat">Cyber Resilience Act: meldplicht</span> <span class="toelichting">Fabrikanten melden actief misbruikte kwetsbaarheden en ernstige incidenten.</span></li>
+<li><span class="datum">11 december 2027</span> <span class="wat">Cyber Resilience Act: overige eisen</span> <span class="toelichting">De overige eisen voor producten met digitale elementen gaan gelden.</span></li>
+</ol>
+<figcaption>Figuur 1. Drie datums voor softwareleveranciers.</figcaption>
+</figure>
+
+<p>Metrics en een audit maken je werkwijze zichtbaar. Ze bewijzen niet dat je aan een wet voldoet. Of een wet voor jou geldt, hangt af van je situatie.</p>
+
+<div class="ruimte"></div>
+
+<h3 id="wat-betekent-dat-voor-jou" aria-label="Wat betekent dat voor jou?">Wat betekent dat voor jou?<a class="anker" href="#wat-betekent-dat-voor-jou" aria-label="Link naar dit hoofdstuk: Wat betekent dat voor jou?">#</a></h3>
+
+<p>Sneller opleveren zonder securitycheck in de pipeline betekent ook sneller kwetsbaarheden opleveren. En te veel checks die niet prioriteren, leveren vooral ruis op. Het antwoord is niet “meer tools”, maar meten wat ertoe doet.</p>
+
+<div class="pb"></div>
+
+<h2 id="de-vijf-dora-metrics" aria-label="3 De vijf DORA-metrics"><span class="nr">3</span> De vijf DORA-metrics<a class="anker" href="#de-vijf-dora-metrics" aria-label="Link naar dit hoofdstuk: 3 De vijf DORA-metrics">#</a></h2>
+
+<p class="inl">DORA meet de prestaties van softwareoplevering met vijf metrics, in twee groepen.<sup class="bron"><a href="#bron-1">1</a></sup></p>
+
+<h3 id="throughput-hoe-snel-gaan-wijzigingen-door-je-systeem" aria-label="Throughput: hoe snel gaan wijzigingen door je systeem?">Throughput: hoe snel gaan wijzigingen door je systeem?<a class="anker" href="#throughput-hoe-snel-gaan-wijzigingen-door-je-systeem" aria-label="Link naar dit hoofdstuk: Throughput: hoe snel gaan wijzigingen door je systeem?">#</a></h3>
+
+<div class="tabel" tabindex="0"><table class="k160">
+  <thead>
+    <tr>
+      <th>Metric</th>
+      <th>Wat het meet</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Change lead time</td>
+      <td>De tijd van een commit tot die wijziging in productie draait</td>
+    </tr>
+    <tr>
+      <td>Deployment frequency</td>
+      <td>Hoe vaak je naar productie uitrolt</td>
+    </tr>
+    <tr>
+      <td>Failed deployment recovery time</td>
+      <td>Hoe lang het duurt om te herstellen van een uitrol die misgaat</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<div class="ruimte"></div>
+
+<h3 id="instability-hoe-goed-gaan-je-uitrollen" aria-label="Instability: hoe goed gaan je uitrollen?">Instability: hoe goed gaan je uitrollen?<a class="anker" href="#instability-hoe-goed-gaan-je-uitrollen" aria-label="Link naar dit hoofdstuk: Instability: hoe goed gaan je uitrollen?">#</a></h3>
+
+<div class="tabel" tabindex="0"><table class="k160">
+  <thead>
+    <tr>
+      <th>Metric</th>
+      <th>Wat het meet</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Change fail rate</td>
+      <td>Het aandeel uitrollen dat direct ingrijpen vraagt, zoals een rollback of hotfix</td>
+    </tr>
+    <tr>
+      <td>Deployment rework rate</td>
+      <td>Het aandeel uitrollen dat niet gepland was en nodig was door een incident in productie</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p class="cap">De vijfde metric, deployment rework rate, kwam er in 2024 bij. Daarvoor sprak iedereen over de “four keys”.<sup class="bron"><a href="#bron-2">2</a></sup></p>
+
+<div class="ruimte"></div>
+
+<h3 id="drie-van-de-valkuilen-die-dora-noemt" aria-label="Drie van de valkuilen die DORA noemt">Drie van de valkuilen die DORA noemt<a class="anker" href="#drie-van-de-valkuilen-die-dora-noemt" aria-label="Link naar dit hoofdstuk: Drie van de valkuilen die DORA noemt">#</a></h3>
+
+<ul class="ls8">
+  <li><strong>Een metric als doel stellen.</strong> “Elk team rolt eind dit jaar meerdere keren per dag uit” nodigt uit tot sjoemelen met de cijfers. Dat is de wet van Goodhart.</li>
+  <li><strong>Eén metric die alles zegt.</strong> De metrics werken juist omdat ze elkaar in evenwicht houden.</li>
+  <li><strong>Teams met elkaar vergelijken.</strong> DORA bedoelt de metrics per applicatie of dienst. Vergelijk een team met zichzelf in de tijd, niet met een ander team of een heel andere applicatie.</li>
+</ul>
+
+<p>Diezelfde valkuilen gelden straks ook voor security metrics. Houd ze in je achterhoofd.</p>
+
+<div class="pb"></div>
+
+<h2 id="vier-security-metrics-naast-de-vijf-dora-metrics" aria-label="4 Vier security metrics naast de vijf DORA-metrics"><span class="nr">4</span> Vier security metrics naast de vijf DORA-metrics<a class="anker" href="#vier-security-metrics-naast-de-vijf-dora-metrics" aria-label="Link naar dit hoofdstuk: 4 Vier security metrics naast de vijf DORA-metrics">#</a></h2>
+
+<p class="inl">De vijf DORA-metrics meten geen security.</p>
+
+<p>DORA negeert security niet. Naast de metrics beschrijft DORA capabilities: werkwijzen waarmee een team zijn uitkomsten verbetert, zoals version control, continuous integration, test automation en working in small batches.<sup class="bron"><a href="#bron-26">26</a></sup> Eén daarvan is pervasive security: security vroeg en doorlopend inbouwen in je werk. Maar DORA meet daar de werkwijze, zoals hoe vaak een feature vroeg een securityreview krijgt. De uitkomst meet het niet. Hoe snel je een kwetsbaarheid dichtmaakt en wat er nu open in productie staat, zie je in geen van de vijf.<sup class="bron"><a href="#bron-18">18</a></sup></p>
+
+<p>Daarom zetten we vier security metrics naast de vijf van DORA. Ze volgen dezelfde logica: per applicatie, in de tijd, en liefst automatisch uit tooling die je al hebt.</p>
+
+<figure class="vijf-vier">
+<img src="/img/gen/whitepaper/figuur-vijf-vier-1359.webp" srcset="/img/gen/whitepaper/figuur-vijf-vier-720.webp 720w, /img/gen/whitepaper/figuur-vijf-vier-1359.webp 1359w" sizes="(min-width: 48rem) 714px, 100vw" width="1359" height="765" alt="" loading="lazy" decoding="async" />
+<div class="panelen">
+<div class="paneel dora">
+<p class="paneelkop">DORA-METRICS</p>
+<p class="getal">5</p>
+<p class="groep">Throughput</p>
+<ul><li>Change lead time</li><li>Deployment frequency</li><li>Failed deployment recovery time</li></ul>
+<p class="groep">Instability</p>
+<ul><li>Change fail rate</li><li>Deployment rework rate</li></ul>
+</div>
+<p class="plus" aria-hidden="true">+</p>
+<div class="paneel sec">
+<p class="paneelkop">SECURITY METRICS</p>
+<p class="getal">4</p>
+<dl>
+<dt>Time to remediate</dt><dd>Hoe snel een ernstige kwetsbaarheid dicht is</dd>
+<dt>Aantal kwetsbaarheden in productie</dt><dd>Hoeveel Critical- en High-kwetsbaarheden er nu in productie draaien</dd>
+<dt>Security gate rate</dt><dd>Hoe vaak security je pipeline stopt, en of het team dat accepteert</dd>
+<dt>Libyear</dt><dd>Hoeveel onderhoud je voor je uit schuift</dd>
+</dl>
+</div>
+</div>
+<figcaption>Figuur 2. Links de vijf metrics van DORA (dora.dev, CC BY 4.0), rechts de vier security metrics die Flink Software ernaast zet. Time to remediate en libyear zijn gangbare begrippen. Aantal kwetsbaarheden in productie en security gate rate bouwen op bestaande ideeën. Verderop in dit hoofdstuk staat hoe je ze telt.</figcaption>
+</figure>
+
+<div class="pb"></div>
+
+<h3 id="time-to-remediate" aria-label="1 Time to remediate"><span class="nr">1</span> Time to remediate<a class="anker" href="#time-to-remediate" aria-label="Link naar dit hoofdstuk: 1 Time to remediate">#</a></h3>
+
+<ul>
+  <li><strong>Wat telt:</strong> gesloten Critical- en High-bevindingen, per ernst. Kwetsbaarheden die actief worden misbruikt (de KEV-lijst van CISA)<sup class="bron"><a href="#bron-22">22</a></sup> tel je apart.</li>
+  <li><strong>De klok:</strong> start bij de eerste detectie door je tooling. Stopt als de fix of een rollback naar een veilige versie in productie draait en een nieuwe scan dat bevestigt.</li>
+  <li><strong>Wat je rapporteert:</strong> de mediaan en het 90e percentiel, en de leeftijd van de oudste open bevinding. Een gemiddelde alleen misleidt: één oude bevinding trekt het scheef, en wat nog open staat telt niet mee.</li>
+  <li><strong>Databron:</strong> de meldingen van je scanner (met aanmaak- en sluitdatum) en het moment van uitrol.</li>
+  <li><strong>Valkuil:</strong> een bevinding met een waiver is niet opgelost. Tel die apart.</li>
+  <li><strong>Niet verwarren:</strong> MTTR betekende bij DORA vroeger mean time to recover. Hier gaat het om remediate: hoe snel een kwetsbaarheid dicht is.</li>
+</ul>
+
+<div class="ruimte"></div>
+
+<h3 id="aantal-kwetsbaarheden-in-productie" aria-label="2 Aantal kwetsbaarheden in productie"><span class="nr">2</span> Aantal kwetsbaarheden in productie<a class="anker" href="#aantal-kwetsbaarheden-in-productie" aria-label="Link naar dit hoofdstuk: 2 Aantal kwetsbaarheden in productie">#</a></h3>
+
+<ul>
+  <li><strong>Wat telt:</strong> alle bekende kwetsbaarheden (CVE’s) met ernst Critical of High in de images die nu in productie draaien (bijvoorbeeld de digests van je laatste uitrol), per combinatie van CVE en image. Twee groepen tel je daarnaast apart:</li>
+  <li><strong>Trede A:</strong> de kwetsbaarheid staat op de <a target="_blank" rel="noopener" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">KEV-lijst</a>. Die wordt aantoonbaar misbruikt.</li>
+  <li><strong>Trede B:</strong> de kwetsbaarheid zit in een dienst die vanaf internet bereikbaar is (internet-facing).</li>
+  <li><strong>Meetmoment:</strong> vast, bijvoorbeeld elke week.</li>
+  <li><strong>Databron:</strong> een scan van die images in je production registry of van hun bewaarde SBOM’s, de KEV-lijst en een lijst van diensten die aan internet hangen.</li>
+  <li><strong>Valkuil:</strong> een waiver zonder reden. Geef elke waiver een reden en laat hem niet langer gelden dan een image in productie mag draaien voordat je het opnieuw bouwt en uitrolt, bijvoorbeeld 30 dagen. Daarna beoordeel je hem opnieuw. Is er eerder een fix, dan voer je die direct door. Tel de waivers mee.</li>
+</ul>
+
+<div class="pb"></div>
+
+<h3 id="security-gate-rate" aria-label="3 Security gate rate"><span class="nr">3</span> Security gate rate<a class="anker" href="#security-gate-rate" aria-label="Link naar dit hoofdstuk: 3 Security gate rate">#</a></h3>
+
+<ul>
+  <li><strong>Wat telt:</strong> het aandeel pipeline-runs dat stopt op een securitycheck, per check. En daarnaast de overrule-rate: het aandeel stops dat binnen zeven dagen is omzeild zonder dat de code veranderde.</li>
+  <li><strong>Meetmoment:</strong> per maand.</li>
+  <li><strong>Databron:</strong> je CI-systeem, dat per job de uitkomst bijhoudt.</li>
+  <li><strong>Valkuil:</strong> dit is een indicator voor frictie, geen doel. Je krijgt hem makkelijk omlaag door de security gate losser te zetten. Lees hem daarom altijd samen met de overrule-rate. Fouten van de tool zelf, zoals een time-out, tellen niet mee.</li>
+</ul>
+
+<div class="ruimte"></div>
+
+<h3 id="libyear" aria-label="4 Libyear"><span class="nr">4</span> Libyear<a class="anker" href="#libyear" aria-label="Link naar dit hoofdstuk: 4 Libyear">#</a></h3>
+
+<ul>
+  <li><strong>Wat telt:</strong> voor je directe dependencies de som van de achterstand op de nieuwste stabiele versie, in jaren.<sup class="bron"><a href="#bron-12">12</a></sup> Daarnaast het aantal componenten dat geen updates meer krijgt (<span class="nb">end-of-life</span>), zoals een runtime of framework.</li>
+  <li><strong>Meetmoment:</strong> per maand.</li>
+  <li><strong>Databron:</strong> een libyear-tool of buildplugin, en een lijst met <span class="nb">end-of-life-datums</span>.</li>
+  <li><strong>Valkuil:</strong> bij Spring Boot bepaalt de BOM de meeste versies. Kijk dan vooral naar de versie van Spring Boot zelf.</li>
+  <li><strong>Waarom deze:</strong> onderzoekers van de Radboud Universiteit en SIG lieten in 2015 zien dat systemen met verouderde dependencies ruim vier keer zo vaak kwetsbare dependencies hebben. Zij telden achterstand in releases; libyear telt in jaren, maar meet hetzelfde principe.<sup class="bron"><a href="#bron-19">19</a></sup></li>
+</ul>
+
+<aside class="kader ruim">
+  <p><strong>En altijd erbij: dekking</strong></p>
+
+  <p>Een nul zegt niets als je niet meet. Zet daarom bij elk cijfer de dekking: welk deel van je diensten heeft de checks en een bewaarde SBOM? “Nul open kwetsbaarheden, dekking 40%” is een heel ander bericht dan “nul, dekking 100%”.</p>
+</aside>
+
+<div class="pb"></div>
+
+<h3 id="zo-lees-je-ze-samen-met-de-dora-metrics" aria-label="Zo lees je ze samen met de DORA-metrics">Zo lees je ze samen met de DORA-metrics<a class="anker" href="#zo-lees-je-ze-samen-met-de-dora-metrics" aria-label="Link naar dit hoofdstuk: Zo lees je ze samen met de DORA-metrics">#</a></h3>
+
+<figure class="dashboard">
+<img src="/img/gen/whitepaper/figuur-dashboard-1359.webp" srcset="/img/gen/whitepaper/figuur-dashboard-720.webp 720w, /img/gen/whitepaper/figuur-dashboard-1359.webp 1359w" sizes="(min-width: 48rem) 714px, 100vw" width="1359" height="646" alt="" loading="lazy" decoding="async" />
+<div class="paneel">
+<p class="paneelkop"><span>Applicatie Orders · laatste kwartaal</span> <span class="label">VOORBEELD</span></p>
+<p class="groep">DORA-METRICS</p>
+<ul class="tegels vijf">
+<li><span class="naam">Change lead time</span> <span class="waarde">1,5 dag</span> <span class="was">was 2 dagen</span></li>
+<li><span class="naam">Deployment frequency</span> <span class="waarde">4× per week</span> <span class="was">was 3×</span></li>
+<li><span class="naam">Failed deployment recovery time</span> <span class="waarde">45 min</span> <span class="was">was 1 uur</span></li>
+<li><span class="naam">Change fail rate</span> <span class="waarde">8%</span> <span class="was">was 10%</span></li>
+<li><span class="naam">Deployment rework rate</span> <span class="waarde">5%</span> <span class="was">gelijk</span></li>
+</ul>
+<p class="groep">SECURITY METRICS</p>
+<ul class="tegels vier">
+<li><span class="naam">Time to remediate (Critical)</span> <span class="waarde">4 dagen</span> <span class="was">mediaan · p90 6 dagen</span></li>
+<li><span class="naam">Aantal kwetsbaarheden in productie</span> <span class="waarde">3</span> <span class="was">trede A: 0 · was 7</span></li>
+<li><span class="naam">Security gate rate</span> <span class="waarde">4%</span> <span class="was">overrule-rate 5%</span></li>
+<li><span class="naam">Libyear</span> <span class="waarde">12,4 jaar</span> <span class="was">was 15,1 · 1 <span class="nb">end-of-life</span></span></li>
+</ul>
+</div>
+<figcaption>Figuur 3. Voorbeeld met verzonnen cijfers. De security metrics verbeteren, terwijl de DORA-metrics gelijk blijven of beter worden.</figcaption>
+</figure>
+
+<div class="tabel" tabindex="0"><table class="k200">
+  <thead>
+    <tr>
+      <th>Wat je ziet</th>
+      <th>Wat het betekent</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Je time to remediate gaat omlaag, je change lead time blijft gelijk</td>
+      <td>Je securityaanpak werkt, zonder dat je trager wordt.</td>
+    </tr>
+    <tr>
+      <td>Je security gate rate stijgt en je deployment frequency zakt</td>
+      <td>Er staat een security gate in de weg. Kijk welke check zoveel stopt en of dat terecht is.</td>
+    </tr>
+    <tr>
+      <td>Je overrule-rate stijgt</td>
+      <td>Het team vertrouwt de security gate niet meer. Stel hem bij voordat hij wordt genegeerd.</td>
+    </tr>
+    <tr>
+      <td>Je deployment rework rate gaat omhoog na een securityfix</td>
+      <td>Fixes landen niet goed. Kijk naar je tests.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<blockquote class="citaat">
+<p>Een termijn die het team zelf afspreekt, wordt gehaald. Een termijn die van buiten wordt opgelegd, wordt omzeild.</p>
+<footer>Adis Ćorović, Flink Software</footer>
+</blockquote>
+
+<div class="pb"></div>
+
+<h3 id="termijnen-een-afspraak-geen-norm" aria-label="Termijnen: een afspraak, geen norm">Termijnen: een afspraak, geen norm<a class="anker" href="#termijnen-een-afspraak-geen-norm" aria-label="Link naar dit hoofdstuk: Termijnen: een afspraak, geen norm">#</a></h3>
+
+<p>Wij noemen geen streefwaarden. Een termijn werkt alleen als het team hem zelf afspreekt. Wil je een referentie? Het NCSC noemt geen vaste termijn, maar adviseert te prioriteren op risico: onder meer of een systeem aan internet hangt en of een kwetsbaarheid al wordt misbruikt.<sup class="bron"><a href="#bron-20">20</a></sup> De BIO, de norm voor de overheid, vraagt bij een hoge kans op misbruik én hoge schade om maatregelen binnen een week.<sup class="bron"><a href="#bron-21">21</a></sup></p>
+
+<aside class="kader ruim">
+  <p><strong>Verantwoording</strong></p>
+
+  <p>We kozen de vier security metrics zo dat ze de logica van DORA volgen: per applicatie, in de tijd en waar het kan uit tooling die een team al heeft. Time to remediate (onder meer in de AWS DevOps Guidance)<sup class="bron"><a href="#bron-11">11</a></sup> en de leeftijd van dependencies (Cox e.a., 2015)<sup class="bron"><a href="#bron-19">19</a></sup> zijn gangbaar. Eerder stelde Jit security metrics in DORA-stijl voor, zoals een security-MTTR (2023). Het Software Engineering Institute waarschuwde al in 2021 dat alleen sturen op tempo en stabiliteit ten koste kan gaan van security.<sup class="bron"><a href="#bron-25">25</a></sup> Wat wij toevoegen, is de koppeling aan de vijf DORA-metrics en het meetblad. De metrics bouwen op gangbare praktijk. Een benchmark zoals DORA die voor de eigen metrics publiceert, kennen wij voor deze security metrics niet. Daarom noemen we geen streefwaarden.</p>
+</aside>
+
+<div class="ruimte r16"></div>
+
+<h3 id="waar-je-ze-meet-in-de-devsecops-loop" aria-label="Waar je ze meet in de DevSecOps-loop">Waar je ze meet in de DevSecOps-loop<a class="anker" href="#waar-je-ze-meet-in-de-devsecops-loop" aria-label="Link naar dit hoofdstuk: Waar je ze meet in de DevSecOps-loop">#</a></h3>
+
+<figure class="loop">
+<img src="/img/gen/whitepaper/figuur-loop-1368.webp" srcset="/img/gen/whitepaper/figuur-loop-720.webp 720w, /img/gen/whitepaper/figuur-loop-1368.webp 1368w" sizes="(min-width: 48rem) 714px, 100vw" width="1368" height="498" alt="De DevSecOps-loop als liggende acht, met de stappen Plan, Code, Build en Test aan de Dev-kant en Release, Deploy, Operate en Monitor aan de Ops-kant. Een ring van pijlen eromheen staat voor Sec." loading="lazy" decoding="async" />
+<div class="vlak">
+
+<span class="fase dev">Dev</span> <span class="fase ops">Ops</span> <span class="fase sec">Sec</span>
+<p class="punt" style="left: 0; top: 2pt"><strong>Libyear en <span class="nb">end-of-life</span></strong> bij Code en Build</p>
+<p class="punt" style="left: 0; top: 142pt"><strong>Security gate rate</strong> bij Build en Test</p>
+<p class="punt" style="left: 377pt; top: 2pt"><strong>Aantal kwetsbaarheden in productie</strong> bij Operate</p>
+<p class="punt" style="left: 377pt; top: 132pt"><strong>Time to remediate</strong> van detectie tot de fix in productie</p>
+
+</div>
+<figcaption>Figuur 4. Waar je de vier security metrics meet in de DevSecOps-loop.</figcaption>
+</figure>
+
+<div class="pb"></div>
+
+<h2 id="van-devops-naar-devsecops-in-vijf-stappen" aria-label="5 Van DevOps naar DevSecOps in vijf stappen"><span class="nr">5</span> Van DevOps naar DevSecOps in vijf stappen<a class="anker" href="#van-devops-naar-devsecops-in-vijf-stappen" aria-label="Link naar dit hoofdstuk: 5 Van DevOps naar DevSecOps in vijf stappen">#</a></h2>
+
+<p class="inl">DevSecOps betekent niet dat je er een securityafdeling naast zet. Het betekent dat security een vast onderdeel wordt van hoe je bouwt en oplevert, net als testen. Dat is security by design: security hoort vanaf het ontwerp bij je software, niet pas achteraf.</p>
+
+<p>Je hoeft dat niet in één keer te doen. Na elke stap heb je iets wat werkt. Samen zijn de stappen een uitwerking van de DORA-capability pervasive security. Waar een stap ook op een andere capability leunt, staat dat erbij. Die koppeling is van ons; DORA beschrijft de capabilities los van deze stappen.</p>
+
+<ol class="schema">
+<li><span class="nummer">1</span> <span class="wat"><strong>Nulmeting</strong> DORA-metrics en security metrics meten, één grondige security code review</span> <span class="effect"><strong>Effect op DORA-metrics</strong> Niets: je meet alleen</span></li>
+<li><span class="nummer">2</span> <span class="wat"><strong>De basis in je pipeline</strong> Secrets, dependencies, SBOM en je pipeline zelf</span> <span class="effect"><strong>Effect op DORA-metrics</strong> Change lead time plus de duur van de checks</span></li>
+<li><span class="nummer">3</span> <span class="wat"><strong>De code zelf</strong> Static analysis, review met security in gedachten, AI-code</span> <span class="effect"><strong>Effect op DORA-metrics</strong> Een te strenge security gate verlaagt je deployment frequency</span></li>
+<li><span class="nummer">4</span> <span class="wat"><strong>Configuratie en containers</strong> Images, infrastructure as code, prioriteren met context</span> <span class="effect"><strong>Effect op DORA-metrics</strong> Context houdt het aantal meldingen beheersbaar</span></li>
+<li><span class="nummer">5</span> <span class="wat"><strong>Periodiek dieper</strong> Security code audit, threat modeling, leren van incidenten</span> <span class="effect"><strong>Effect op DORA-metrics</strong> Fixes gaan door je gewone pipeline</span></li>
+</ol>
+
+<aside class="kader">
+  <p><strong>Bewust weggelaten</strong></p>
+
+  <p>Dynamisch testen (DAST), ondertekende artefacten en herkomstbewijs (SLSA, Sigstore), policy as code en beveiliging tijdens runtime zijn zinvol, maar pas als de vijf stappen staan. Lever je software aan anderen? Zorg dan dat mensen een kwetsbaarheid bij je kunnen melden, bijvoorbeeld met een security.txt en een CVD-beleid. Voor fabrikanten onder de CRA wordt een meldpunt en een CVD-beleid vanaf 11 december 2027 verplicht (bijlage I, deel II).<sup class="bron"><a href="#bron-24">24</a></sup></p>
+</aside>
+
+<div class="pb"></div>
+
+<h3 id="stap-1" class="stap" aria-label="Stap 1 Nulmeting"><span class="label">Stap 1</span> Nulmeting<a class="anker" href="#stap-1" aria-label="Link naar dit hoofdstuk: Stap 1 Nulmeting">#</a></h3>
+
+<p>Weet waar je staat voordat je iets verandert.</p>
+
+<ul>
+  <li>Haal je huidige DORA-metrics op per applicatie. Geen tool? Begin met de DORA Quick Check of met een schatting in een teamgesprek.</li>
+  <li>Meet de vier security metrics zo goed als het gaat. Een eerste schatting is beter dan niets.</li>
+  <li>Laat één keer goed naar je code kijken: een security code review van je belangrijkste applicatie laat zien waar het echte risico zit. Dat geeft richting aan de volgende stappen.</li>
+</ul>
+
+<p class="cap"><span class="regel">Je bent hier als je niet weet hoeveel bekende kwetsbaarheden er nu in productie draaien.</span><span class="regel">Effect op je DORA-metrics: niets. Je meet alleen.</span></p>
+
+<div class="ruimte r2"></div>
+
+<h3 id="stap-2" class="stap" aria-label="Stap 2 De basis in je pipeline"><span class="label">Stap 2</span> De basis in je pipeline<a class="anker" href="#stap-2" aria-label="Link naar dit hoofdstuk: Stap 2 De basis in je pipeline">#</a></h3>
+
+<p>De goedkoopste checks met de meeste winst. Ze zijn snel en geven weinig ruis.</p>
+
+<p class="marge m169"><span class="getal">4%</span> van de organisaties zet alle actions vast op een commit-SHA (Datadog)</p>
+
+<ul>
+  <li><strong>Secrets:</strong> scan elke commit op wachtwoorden, tokens en sleutels, en houd ze het liefst al tegen bij de push of eerder (push protection of een pre-commit-hook). Vind je er toch een? Dan is het revoke en rotate. Verwijderen alleen is niet genoeg: hij staat al in de history.</li>
+  <li><strong>Dependencies:</strong> check bij elke pull request op bekende kwetsbaarheden in libraries (software composition analysis). Laat updates automatisch voorstellen. Wat actief wordt misbruikt, blokkeert altijd.</li>
+  <li><strong>SBOM:</strong> maak bij elke build op main een software bill of materials (een lijst van alle componenten in je software). Als er morgen een nieuwe Log4Shell is, weet je snel of je geraakt bent, mits je de SBOM’s bewaart en kunt doorzoeken.</li>
+  <li><strong>Je pipeline zelf:</strong> zet externe GitHub Actions vast op een volledige commit-SHA in plaats van een versie-tag. GitHub kan dat afdwingen.<sup class="bron"><a href="#bron-9">9</a></sup> Geef je workflows alleen de rechten die ze nodig hebben en wees voorzichtig met pull_request_target.</li>
+  <li><strong>Bescherm main:</strong> geen directe push, een verplichte review en verplichte checks, en vier ogen op wijzigingen aan je workflows.</li>
+</ul>
+
+<p class="cap"><span class="regel">Effect op je DORA-metrics: change lead time stijgt vooral met de duur van de checks. Houd die onder een paar minuten.</span><span class="regel">Sluit aan bij de DORA-capabilities: continuous integration, version control en code maintainability.</span></p>
+
+<div class="pb"></div>
+
+<aside class="kader">
+  <p><strong>Waarom dit ertoe doet</strong></p>
+
+  <p>In maart 2025 werd de action tj-actions/changed-files, gebruikt in meer dan 23.000 repositories, gecompromitteerd: hij zette secrets in de workflowlogs, die bij openbare repositories voor iedereen leesbaar waren (CVE-2025-30066).<sup class="bron"><a href="#bron-6">6</a>,<a href="#bron-14">14</a>,<a href="#bron-15">15</a></sup></p>
+
+  <p>In maart 2026 ging het mis bij de securityscanner Trivy: een aanvaller overschreef vrijwel alle versietags van trivy-action met code die tokens en cloudsleutels stal (CVE-2026-33634).<sup class="bron"><a href="#bron-7">7</a>,<a href="#bron-8">8</a></sup> Het was dus een securitytool die de pipeline binnenkwam.</p>
+
+  <p>Wie op de commit-SHA van een eerdere, veilige versie had vastgezet, werd via die tags niet geraakt. Maar ook dat hielp niet altijd: een oudere versie van trivy-action haalde zelf weer een andere action op via een tag. De les: kijk ook naar wat een action zelf gebruikt.</p>
+
+  <p>Volgens Datadog zet maar 4% van de organisaties alle actions uit de marketplace vast op een commit-SHA, en 71% doet het bij geen enkele.<sup class="bron"><a href="#bron-5">5</a></sup></p>
+</aside>
+
+<div class="ruimte"></div>
+
+<h3 id="stap-3" class="stap" aria-label="Stap 3 De code zelf"><span class="label">Stap 3</span> De code zelf<a class="anker" href="#stap-3" aria-label="Link naar dit hoofdstuk: Stap 3 De code zelf">#</a></h3>
+
+<p>Nu kijk je naar de code die je team schrijft.</p>
+
+<ul>
+  <li><strong>Static analysis (SAST):</strong> laat een tool bij elke pull request zoeken naar bekende patronen, zoals SQL-injectie of onveilige deserialisatie. Stop de pipeline alleen op Critical en High; de rest wordt een melding.</li>
+  <li><strong>Begin met een baseline:</strong> blokkeer alleen nieuwe bevindingen. Zo valt een bestaande codebase niet stil op alles wat er al jaren in zit.</li>
+  <li><strong>Review met security in gedachten:</strong> geef reviewers een korte checklist. Toegang, invoer, secrets, logging. Vijf minuten extra per review loont.</li>
+  <li><strong>AI-code:</strong> lees en test code van een AI-assistent altijd zelf, en wees extra kritisch op toegangscontrole en invoer. Meer hierover in hoofdstuk 7.</li>
+  <li><strong>Mensen:</strong> wijs per team een security champion aan: iemand die security net iets beter kent en het gesprek op gang houdt. Geen poortwachter, wel een aanspreekpunt.</li>
+</ul>
+
+<p class="cap"><span class="regel">Effect op je DORA-metrics: een te strenge security gate verlaagt je deployment frequency. Kijk naar je security gate rate.</span><span class="regel">Sluit aan bij de DORA-capability: test automation.</span></p>
+
+<div class="pb"></div>
+
+<h3 id="stap-4" class="stap" aria-label="Stap 4 Configuratie en containers"><span class="label">Stap 4</span> Configuratie en containers<a class="anker" href="#stap-4" aria-label="Link naar dit hoofdstuk: Stap 4 Configuratie en containers">#</a></h3>
+
+<p>Code is niet het enige wat je oplevert.</p>
+
+<ul>
+  <li><strong>Containers:</strong> scan je images op kwetsbaarheden en kies kleine base images. Minder in je image is minder om te patchen.</li>
+  <li><strong>Infrastructure as code:</strong> check Terraform, Helm-charts en Kubernetes-manifesten op onveilige instellingen, zoals containers die als root draaien of poorten die openstaan.</li>
+  <li><strong>Prioriteer met context:</strong> een kwetsbaarheid in een library die je niet aanroept, of in een dienst die niet aan internet hangt, is minder urgent. Zo voorkom je dat je team verdrinkt in meldingen.</li>
+  <li><strong>Uitzonderingen met een einddatum:</strong> elke waiver of risicoacceptatie krijgt een reden, een eigenaar en een einddatum. Die ligt nooit verder weg dan de maximale leeftijd van een image in productie, bijvoorbeeld 30 dagen. Daarna beoordeel je hem opnieuw. Is er eerder een fix, dan voer je die direct door.</li>
+</ul>
+
+<p class="cap">Sluit aan bij de DORA-capabilities: flexible infrastructure en deployment automation.</p>
+
+<div class="ruimte"></div>
+
+<h3 id="stap-5" class="stap" aria-label="Stap 5 Periodiek dieper"><span class="label">Stap 5</span> Periodiek dieper<a class="anker" href="#stap-5" aria-label="Link naar dit hoofdstuk: Stap 5 Periodiek dieper">#</a></h3>
+
+<p>Automatische checks vinden bekende patronen. Ze vinden geen fouten in je bedrijfslogica, een autorisatiecheck die ontbreekt of een architectuur die te veel vertrouwt.</p>
+
+<ul>
+  <li><strong>Periodieke security code audit:</strong> laat een engineer die je code niet zelf schreef er regelmatig naar kijken, bijvoorbeeld elk kwartaal of na een grote release.</li>
+  <li><strong>Threat modeling:</strong> bespreek bij een nieuwe functie of koppeling kort wat er mis kan gaan. Een whiteboard en een uur zijn vaak genoeg.</li>
+  <li><strong>Leer van incidenten:</strong> neem elk securityincident mee in je retro, net als een storing.</li>
+  <li><strong>Kijk naar wat afloopt:</strong> laat een periodieke pipeline melden welke runtimes en frameworks geen updates meer krijgen.</li>
+</ul>
+
+<p class="cap"><span class="regel">Effect op je DORA-metrics: fixes uit een audit gaan door je gewone pipeline. Een goede pipeline maakt ze klein en veilig.</span><span class="regel">Sluit aan bij de DORA-capability: learning culture.</span></p>
+
+<div class="pb"></div>
+
+<h2 id="security-in-je-ci-cd-pipeline-het-ontwerp" aria-label="6 Security in je CI/CD-pipeline: het ontwerp"><span class="nr">6</span> Security in je CI/CD-pipeline: het ontwerp<a class="anker" href="#security-in-je-ci-cd-pipeline-het-ontwerp" aria-label="Link naar dit hoofdstuk: 6 Security in je CI/CD-pipeline: het ontwerp">#</a></h2>
+
+<p class="inl">Je hoeft geen nieuwe pipeline te bouwen. Je zet de checks op het moment waarop ze het goedkoopst zijn.</p>
+
+<p>Hoe eerder in de keten, hoe sneller de feedback en hoe kleiner de fix. Het voorbeeld gaat uit van een Java-project in GitHub Actions; de principes gelden voor elke CI/CD-tool, ook als de instellingen daar anders heten.</p>
+
+<div class="ruimte"></div>
+
+<h3 id="vier-momenten-in-je-pipeline" aria-label="Vier momenten in je pipeline">Vier momenten in je pipeline<a class="anker" href="#vier-momenten-in-je-pipeline" aria-label="Link naar dit hoofdstuk: Vier momenten in je pipeline">#</a></h3>
+
+<figure class="stages">
+<img src="/img/gen/whitepaper/figuur-stages-1372.webp" srcset="/img/gen/whitepaper/figuur-stages-720.webp 720w, /img/gen/whitepaper/figuur-stages-1372.webp 1372w" sizes="(min-width: 48rem) 714px, 100vw" width="1372" height="706" alt="" loading="lazy" decoding="async" />
+<ol>
+<li><span class="label">Stage 1</span> <strong>Elke push</strong>
+<dl><div><dt>Secret scanning</dt><dd>Stopt bij: Elk gevonden secret. Gevonden? Revoke en rotate, niet alleen verwijderen.</dd></div></dl></li>
+<li><span class="label">Stage 2</span> <strong>Elke pull request</strong>
+<dl><div><dt>Dependencies checken</dt><dd>Stopt bij: Nieuwe Critical of High, en altijd bij actief misbruik</dd></div><div><dt>Static analysis</dt><dd>Stopt bij: Nieuwe Critical of High</dd></div><div><dt>Build en tests</dt><dd>Stopt bij: Een falende test</dd></div></dl></li>
+<li><span class="label">Stage 3</span> <strong>Elke build op main</strong>
+<dl><div><dt>Build en tests, opnieuw</dt><dd>Stopt bij: Een falende test</dd></div><div><dt>SBOM maken en bewaren</dt><dd>Stopt bij: Niets; alleen vastleggen</dd></div></dl></li>
+<li><span class="label">Stage 4</span> <strong>Elke image en IaC</strong>
+<dl><div><dt>Container scannen</dt><dd>Stopt bij: Critical met een beschikbare fix</dd></div><div><dt>Infrastructure as code checken</dt><dd>Stopt bij: Critical, of alleen melden</dd></div></dl></li>
+</ol>
+<figcaption>Figuur 5. Vier momenten, met per moment de checks en waarop de build stopt.</figcaption>
+</figure>
+
+<p class="altijd"><strong>Altijd, in elke job:</strong> actions vastgezet op een commit-SHA, alleen de rechten die de job nodig heeft, en geen tokens die na de checkout blijven hangen. Met de GitHub-instelling “Require actions to be pinned to a full-length commit SHA” maak je van het vastzetten een regel.</p>
+
+<p>De pipeline is zelf ook een doelwit. Wie hem overneemt, kan bij je secrets en kan meeleveren wat hij wil. OWASP heeft daar een eigen lijst voor: de Top 10 CI/CD Security Risks.<sup class="bron"><a href="#bron-28">28</a></sup> De drie regels hierboven sluiten daarbij aan: actions vastzetten op een commit-SHA (Ungoverned Usage of 3rd Party Services), jobs alleen de rechten geven die ze nodig hebben (Insufficient PBAC, Pipeline-Based Access Controls) en geen tokens laten rondslingeren (Insufficient Credential Hygiene). De lijst is breder dan dit hoofdstuk. Loop hem een keer na voor je eigen pipeline.</p>
+
+<div class="pb"></div>
+
+<h3 id="drie-typen-pipelines" aria-label="Drie typen pipelines">Drie typen pipelines<a class="anker" href="#drie-typen-pipelines" aria-label="Link naar dit hoofdstuk: Drie typen pipelines">#</a></h3>
+
+<div class="tabel" tabindex="0"><table class="k4">
+  <thead>
+    <tr>
+      <th>Type</th>
+      <th>Wanneer</th>
+      <th>Wat erin zit</th>
+      <th>Stopt de build?</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Pull request</td>
+      <td>Bij elke wijziging</td>
+      <td>Secrets, dependencies, static analysis, tests</td>
+      <td>Ja, op nieuwe Critical en High</td>
+    </tr>
+    <tr>
+      <td>Main en release</td>
+      <td>Na een merge en bij elke uitrol</td>
+      <td>Build, tests, SBOM, containerscan, check van infrastructure as code</td>
+      <td>Ja, op Critical met een fix</td>
+    </tr>
+    <tr>
+      <td>Periodiek</td>
+      <td>Bijvoorbeeld elke nacht of week</td>
+      <td>Opnieuw scannen wat al draait, en de bewaarde SBOM’s tegen nieuwe CVE’s houden: er worden ook kwetsbaarheden bekend als je code niet verandert</td>
+      <td>Nee, het maakt een melding</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p class="cap">De periodieke pipeline voedt je metric aantal kwetsbaarheden in productie. Die verandert ook als je niets uitrolt.</p>
+
+<aside class="kader" id="open-source-tools">
+  <p><strong>Open-source tools om mee te beginnen</strong></p>
+
+  <p class="los">Voorbeelden, geen advies om te wisselen: doet je eigen tool dezelfde check, houd die dan. Zet ook deze tools vast op een versie of commit-SHA.</p>
+
+  <ul>
+    <li><strong>Secret scanning:</strong> Gitleaks</li>
+    <li><strong>Dependencies:</strong> OSV-Scanner of OWASP Dependency-Check</li>
+    <li><strong>Static analysis:</strong> SpotBugs met Find Security Bugs</li>
+    <li><strong>Container en infrastructure as code:</strong> Trivy</li>
+    <li><strong>SBOM:</strong> CycloneDX Maven Plugin</li>
+  </ul>
+</aside>
+
+<div class="ruimte"></div>
+
+<h3 id="drie-keuzes-die-we-bewust-maken" aria-label="Drie keuzes die we bewust maken">Drie keuzes die we bewust maken<a class="anker" href="#drie-keuzes-die-we-bewust-maken" aria-label="Link naar dit hoofdstuk: Drie keuzes die we bewust maken">#</a></h3>
+
+<ol>
+  <li><strong>Vastzetten op een commit-SHA.</strong> Een versietag kan worden verplaatst; een SHA niet. Een tool als Dependabot kan de SHA’s voor je bijwerken.</li>
+  <li><strong>Een wachttijd voor nieuwe versies.</strong> Laat updates van dependencies een paar dagen rijpen voordat je ze overneemt. Volgens Datadog kan een wachttijd van een week al voorkomen dat de meeste kwaadaardige dependencies binnenkomen.<sup class="bron"><a href="#bron-5">5</a></sup> De wachttijd geldt alleen voor gewone versie-updates: securityupdates neem je direct.<sup class="bron"><a href="#bron-10">10</a></sup> Dat schuurt met libyear: een wachttijd van dagen is prima, een achterstand van jaren niet.</li>
+  <li><strong>Alleen stoppen op wat ertoe doet.</strong> De rest komt als melding in de pull request. Zo blijft het team de checks vertrouwen.</li>
+</ol>
+
+<div class="pb"></div>
+
+<h3 id="zo-ziet-het-eruit-in-de-praktijk" aria-label="Zo ziet het eruit in de praktijk">Zo ziet het eruit in de praktijk<a class="anker" href="#zo-ziet-het-eruit-in-de-praktijk" aria-label="Link naar dit hoofdstuk: Zo ziet het eruit in de praktijk">#</a></h3>
+
+<figure class="pipeline-run">
+<img src="/img/gen/whitepaper/figuur-pipeline-run-1359.webp" srcset="/img/gen/whitepaper/figuur-pipeline-run-720.webp 720w, /img/gen/whitepaper/figuur-pipeline-run-1359.webp 1359w" sizes="(min-width: 48rem) 714px, 100vw" width="1359" height="639" alt="" loading="lazy" decoding="async" />
+<div class="paneel">
+<p class="paneelkop"><span>Pipeline-run op main · Spring Boot 4.0.0</span> <span class="label">VOORBEELD</span></p>
+<ol>
+<li><span class="status ok">OK</span> <span class="job">Build en tests</span> <span class="duur">1 min 52 s</span></li>
+<li><span class="status ok">OK</span> <span class="job">SBOM maken en bewaren</span> <span class="duur">18 s</span></li>
+<li><span class="status ok">OK</span> <span class="job">Infrastructure as code checken</span> <span class="duur">9 s</span></li>
+<li><span class="status faalt">FAALT</span> <span class="job">Container scannen</span> <span class="duur">41 s</span>
+<p class="bevinding"><span class="ernst">Critical</span> <code>CVE-2026-40976 in spring-boot 4.0.0</code><br />Fix beschikbaar: 4.0.6. De uitrol stopt tot de update erin zit.</p></li>
+</ol>
+<p class="na"><span class="status ok">OK</span> Na de update: alle checks groen, uitrol gaat door.</p>
+</div>
+<figcaption>Figuur 6. Voorbeeld: een Spring Boot-applicatie in GitHub Actions, 13 december 2026.</figcaption>
+</figure>
+
+<p>In dit voorbeeld faalde de containerscan op een Spring Boot-applicatie met versie 4.0.0, op een Critical-kwetsbaarheid in Spring Boot zelf (CVE-2026-40976, opgelost in 4.0.6). Na een update was de build groen. De dependencycheck in de pull request zag het niet: die kijkt alleen naar dependencies die in de pull request veranderen, en Spring Boot 4.0.0 zat er al in voordat de kwetsbaarheid bekend werd.<sup class="bron"><a href="#bron-29">29</a></sup> Daarom scan je ook bij elke build en periodiek. De pipeline stopt op wat ertoe doet, en de oplossing is een gewone update.</p>
+
+<p>En er zit nog een les in. De applicatie is alleen echt kwetsbaar als vier voorwaarden tegelijk gelden, onder andere dat Actuator aanwezig is zonder de health-module. De scanner ziet alleen het versienummer. Daarom prioriteer je met context, en daarom kijkt er af en toe een engineer mee.<sup class="bron"><a href="#bron-13">13</a></sup></p>
+
+<h3 id="rollback-elke-release-kan-terug" aria-label="Rollback: elke release kan terug">Rollback: elke release kan terug<a class="anker" href="#rollback-elke-release-kan-terug" aria-label="Link naar dit hoofdstuk: Rollback: elke release kan terug">#</a></h3>
+
+<p>Zorg dat je van elke release een rollback kunt doen. Gaat een uitrol mis, of blijkt een versie kwetsbaar, dan zet je een eerdere versie terug die het probleem niet heeft, terwijl de fix onderweg is. Dat houdt failed deployment recovery time en time to remediate kort. Denk ook aan je database: een migratie die niet terug kan, blokkeert de rollback. En oefen de rollback, zodat die werkt als je hem nodig hebt.</p>
+
+<aside class="verwijzing" aria-label="Checklist voor de OWASP Top 10 CI/CD Security Risks">
+<img src="/img/gen/checklist/pagina-1-720.webp" srcset="/img/gen/checklist/pagina-1-180.webp 180w, /img/gen/checklist/pagina-1-360.webp 360w, /img/gen/checklist/pagina-1-720.webp 720w" sizes="(min-width: 48rem) 7.5rem, 5.5rem" width="720" height="1018" alt="" class="miniatuur" loading="lazy" decoding="async" />
+<div>
+<p class="titel">Checklist voor de OWASP Top 10 <span class="nb">CI/CD</span> Security Risks</p>
+<p>Loop met je team na hoe veilig je pipeline zelf is.</p>
+<p><a class="knop btn btn-primary" href="/resources/checklist-owasp-top-10-ci-cd/">Bekijk de checklist</a></p>
+<p class="url">flinksoftware.com/resources/checklist-owasp-top-10-ci-cd</p>
+</div>
+</aside>
+
+<div class="pb"></div>
+
+<h2 id="ai-en-je-team" aria-label="7 AI en je team"><span class="nr">7</span> AI en je team<a class="anker" href="#ai-en-je-team" aria-label="Link naar dit hoofdstuk: 7 AI en je team">#</a></h2>
+
+<h3 id="ai-als-schrijver" aria-label="AI als schrijver">AI als schrijver<a class="anker" href="#ai-als-schrijver" aria-label="Link naar dit hoofdstuk: AI als schrijver">#</a></h3>
+
+<p>AI-assistenten schrijven een steeds groter deel van de code. In het experiment van SIG bevatte die code meer securityproblemen.<sup class="bron"><a href="#bron-4">4</a></sup> Dat is geen reden om te stoppen, wel een reden om te reviewen: behandel AI-code als code van een nieuwe collega.</p>
+
+<h3 id="ai-als-scanner" aria-label="AI als scanner">AI als scanner<a class="anker" href="#ai-als-scanner" aria-label="Link naar dit hoofdstuk: AI als scanner">#</a></h3>
+
+<p>Er komen steeds meer AI-scanners voor code, zoals Claude Security van Anthropic<sup class="bron"><a href="#bron-16">16</a></sup> en Codex Security van OpenAI.<sup class="bron"><a href="#bron-17">17</a></sup> Ze vinden snel veel en stellen een patch voor. Maar of een bevinding in jouw context echt een risico is, en of de fix in jouw systeem klopt, blijft het oordeel van een engineer die je systeem begrijpt. Een mens beslist.</p>
+
+<h3 id="wat-dora-erover-zegt" aria-label="Wat DORA erover zegt">Wat DORA erover zegt<a class="anker" href="#wat-dora-erover-zegt" aria-label="Link naar dit hoofdstuk: Wat DORA erover zegt">#</a></h3>
+
+<p>DORA beschrijft sinds 2025 zeven capabilities die bepalen of AI een team echt helpt: clear and communicated AI stance, healthy data ecosystems, AI-accessible internal data, strong version control practices, working in small batches, user-centric focus en quality internal platforms.<sup class="bron"><a href="#bron-27">27</a></sup> DORA koppelt security vooral aan veilige toegang tot interne data en aan een goed intern platform. Voor dit hoofdstuk zijn er nog twee belangrijk: een duidelijk AI-beleid is de afspraak hieronder over welke tools mogen, en werken in kleine stappen houdt AI-code reviewbaar.</p>
+
+<h3 id="afspraken-die-werken" aria-label="Afspraken die werken">Afspraken die werken<a class="anker" href="#afspraken-die-werken" aria-label="Link naar dit hoofdstuk: Afspraken die werken">#</a></h3>
+
+<ul>
+  <li><strong>AI om te vinden, mensen om te beoordelen.</strong> Laat een engineer elke bevinding en elke fix beoordelen.</li>
+  <li><strong>Spreek af welke AI-tools mogen,</strong> met welke code, en waar die code wordt verwerkt. Gebruik zakelijke versies, geen persoonlijke abonnementen.</li>
+  <li><strong>Gedeelde verantwoordelijkheid.</strong> Security is niet van “de securitypersoon”. Het team dat de code bouwt, is eigenaar van de kwetsbaarheden erin.</li>
+  <li><strong>Geen poortwachter.</strong> Als security alleen “nee” zegt aan het eind, gaat het team eromheen werken. Zet de checks vooraan, in de pull request, waar een fix vaak minuten kost in plaats van dagen.</li>
+  <li><strong>Training met je eigen code.</strong> Een dag secure coding met je eigen code als voorbeeld blijft volgens ons beter hangen dan een algemene e-learning.</li>
+  <li><strong>Vier wat goed gaat.</strong> Een snellere time to remediate is net zo goed nieuws als een hogere deployment frequency.</li>
+</ul>
+
+<div class="pb"></div>
+
+<h2 id="checklist" aria-label="8 Checklist"><span class="nr">8</span> Checklist<a class="anker" href="#checklist" aria-label="Link naar dit hoofdstuk: 8 Checklist">#</a></h2>
+
+<div class="ruimte r4"></div>
+
+<p>Vink af wat je al hebt. Wat overblijft, is je plan voor de komende maanden.</p>
+
+<div class="ruimte"></div>
+
+<h3 class="groep">Stap 1. Nulmeting</h3>
+
+<ul class="checklist">
+  <li><label class="vink-regel"><input type="checkbox" class="vink"><span>DORA-metrics per applicatie bekend (of geschat)</span></label></li>
+  <li><label class="vink-regel"><input type="checkbox" class="vink"><span>Vier security metrics geschat, met de dekking erbij</span></label></li>
+  <li><label class="vink-regel"><input type="checkbox" class="vink"><span>Belangrijkste applicatie één keer grondig op security gereviewd</span></label></li>
+</ul>
+
+<div class="ruimte"></div>
+
+<h3 class="groep">Stap 2. Basis in de pipeline</h3>
+
+<ul class="checklist">
+  <li><label class="vink-regel"><input type="checkbox" class="vink"><span>Secret scanning bij elke push</span></label></li>
+  <li><label class="vink-regel"><input type="checkbox" class="vink"><span>Dependencies checken bij elke pull request, met automatische updates</span></label></li>
+  <li><label class="vink-regel"><input type="checkbox" class="vink"><span>SBOM bij elke build op main</span></label></li>
+  <li><label class="vink-regel"><input type="checkbox" class="vink"><span>Actions vastgezet op SHA, minimale rechten voor workflows</span></label></li>
+  <li><label class="vink-regel"><input type="checkbox" class="vink"><span>Main beschermd: review en checks verplicht</span></label></li>
+</ul>
+
+<div class="ruimte"></div>
+
+<h3 class="groep">Stap 3. De code</h3>
+
+<ul class="checklist">
+  <li><label class="vink-regel"><input type="checkbox" class="vink"><span>Static analysis bij elke pull request, stopt alleen op nieuwe Critical en High</span></label></li>
+  <li><label class="vink-regel"><input type="checkbox" class="vink"><span>Securitychecklist voor reviewers</span></label></li>
+  <li><label class="vink-regel"><input type="checkbox" class="vink"><span>Afspraken over AI-assistenten</span></label></li>
+</ul>
+
+<div class="ruimte"></div>
+
+<h3 class="groep">Stap 4. Configuratie en containers</h3>
+
+<ul class="checklist">
+  <li><label class="vink-regel"><input type="checkbox" class="vink"><span>Container-images gescand</span></label></li>
+  <li><label class="vink-regel"><input type="checkbox" class="vink"><span>Infrastructure as code gecheckt</span></label></li>
+  <li><label class="vink-regel"><input type="checkbox" class="vink"><span>Prioriteren op bereikbaarheid en blootstelling</span></label></li>
+  <li><label class="vink-regel"><input type="checkbox" class="vink"><span>Elke uitzondering heeft een reden, een eigenaar en een einddatum</span></label></li>
+</ul>
+
+<div class="ruimte"></div>
+
+<h3 class="groep">Stap 5. Periodiek dieper</h3>
+
+<ul class="checklist">
+  <li><label class="vink-regel"><input type="checkbox" class="vink"><span>Periodieke security code audit gepland</span></label></li>
+  <li><label class="vink-regel"><input type="checkbox" class="vink"><span>Threat modeling bij nieuwe functies of koppelingen</span></label></li>
+  <li><label class="vink-regel"><input type="checkbox" class="vink"><span>Securityincidenten in de retro</span></label></li>
+  <li><label class="vink-regel"><input type="checkbox" class="vink"><span>Periodieke melding van <span class="nb">end-of-life-componenten</span></span></label></li>
+</ul>
+
+<div class="pb"></div>
+
+<h2 id="meetblad" aria-label="9 Meetblad"><span class="nr">9</span> Meetblad<a class="anker" href="#meetblad" aria-label="Link naar dit hoofdstuk: 9 Meetblad">#</a></h2>
+
+<div class="ruimte r4"></div>
+
+<p>Vul het per applicatie in en bespreek het elk kwartaal met je team. Noteer time to remediate apart voor Critical en High, en zet bij elk cijfer de dekking.</p>
+
+<div class="tabel" tabindex="0"><table class="meetblad gegevens">
+<tbody>
+<tr><th scope="row">Applicatie</th><td></td></tr>
+<tr><th scope="row">Team</th><td></td></tr>
+<tr><th scope="row">Datum nulmeting</th><td></td></tr>
+</tbody>
+</table></div>
+
+<div class="ruimte"></div>
+
+<h3 id="dora-metrics" aria-label="DORA-metrics">DORA-metrics<a class="anker" href="#dora-metrics" aria-label="Link naar dit hoofdstuk: DORA-metrics">#</a></h3>
+
+<div class="tabel" tabindex="0"><table class="meetblad">
+<thead><tr><th scope="col">Metric</th><th scope="col">Nu</th><th scope="col">Over 3 maanden</th><th scope="col">Over 6 maanden</th></tr></thead>
+<tbody>
+<tr><td>Change lead time</td><td></td><td></td><td></td></tr>
+<tr><td>Deployment frequency</td><td></td><td></td><td></td></tr>
+<tr><td>Failed deployment recovery time</td><td></td><td></td><td></td></tr>
+<tr><td>Change fail rate</td><td></td><td></td><td></td></tr>
+<tr><td>Deployment rework rate</td><td></td><td></td><td></td></tr>
+</tbody>
+</table></div>
+
+<div class="ruimte"></div>
+
+<h3 id="security-metrics" aria-label="Security metrics">Security metrics<a class="anker" href="#security-metrics" aria-label="Link naar dit hoofdstuk: Security metrics">#</a></h3>
+
+<div class="tabel" tabindex="0"><table class="meetblad">
+<thead><tr><th scope="col">Metric</th><th scope="col">Nu</th><th scope="col">Over 3 maanden</th><th scope="col">Over 6 maanden</th></tr></thead>
+<tbody>
+<tr><td>Time to remediate</td><td></td><td></td><td></td></tr>
+<tr><td>Aantal kwetsbaarheden in productie (trede A / trede B)</td><td></td><td></td><td></td></tr>
+<tr><td>Security gate rate / overrule-rate</td><td></td><td></td><td></td></tr>
+<tr><td>Libyear / <span class="nb">end-of-life</span></td><td></td><td></td><td></td></tr>
+<tr><td>Altijd erbij: dekking</td><td></td><td></td><td></td></tr>
+</tbody>
+</table></div>
+
+<div class="pb"></div>
+
+<h3 id="wat-zeggen-jouw-cijfers" aria-label="Wat zeggen jouw cijfers?">Wat zeggen jouw cijfers?<a class="anker" href="#wat-zeggen-jouw-cijfers" aria-label="Link naar dit hoofdstuk: Wat zeggen jouw cijfers?">#</a></h3>
+
+<p>Bespreek het ingevulde meetblad eerst met je team.</p>
+
+<aside class="kader">
+  <p><strong>Drie vragen voor je team</strong></p>
+
+  <ol class="vragen">
+    <li>Welk getal verrast ons, en weten we waar het vandaan komt?</li>
+    <li>Welk getal willen we over drie maanden anders zien, en wat moet daarvoor stoppen?</li>
+    <li>Wie doet de volgende meting, en wanneer? Zet die meteen in de agenda.</li>
+  </ol>
+</aside>
+
+<div class="ruimte r8"></div>
+
+<h3 id="daarna-met-een-engineer-van-buiten" aria-label="Daarna met een engineer van buiten">Daarna met een engineer van buiten<a class="anker" href="#daarna-met-een-engineer-van-buiten" aria-label="Link naar dit hoofdstuk: Daarna met een engineer van buiten">#</a></h3>
+
+<p>Wil je er iemand van buiten naar laten kijken? In een gesprek met Adis of Tonny, de co-founders van Flink Software, bespreken we je cijfers en welke stap voor jouw team het meest oplevert. Je hoeft alleen dit meetblad mee te nemen. Wil je eerst een NDA? Zeg het gerust. Plan een gesprek via <a href="/gesprek"><span class="url-deel">flinksoftware.com/gesprek</span></a></p>
+
+<div class="pb"></div>
+
+<h2 id="over-flink-software" aria-label="10 Over Flink Software"><span class="nr">10</span> Over Flink Software<a class="anker" href="#over-flink-software" aria-label="Link naar dit hoofdstuk: 10 Over Flink Software">#</a></h2>
+
+<p class="inl">Wij bouwen, beveiligen en schalen de software waar Nederland op draait. Onze Software Engineers en Solution Architecten brengen expertise en technisch leiderschap bij opdrachtgevers met bedrijfskritische systemen.</p>
+
+<div class="ruimte"></div>
+
+<h3 id="hoe-flink-software-kan-helpen" aria-label="Hoe Flink Software kan helpen">Hoe Flink Software kan helpen<a class="anker" href="#hoe-flink-software-kan-helpen" aria-label="Link naar dit hoofdstuk: Hoe Flink Software kan helpen">#</a></h3>
+
+<p>Stap 1 uit deze whitepaper kun je zelf doen. Wil je sneller een beeld of loop je vast, dan kunnen we op deze manieren helpen.</p>
+
+<div class="tabel" tabindex="0"><table class="k170">
+  <thead>
+    <tr>
+      <th>Je vraag</th>
+      <th>Hoe wij helpen</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Waar staan we nu?</td>
+      <td><strong>Security Code Audit.</strong> Een grondige review van je code als nulmeting. Rapport binnen vijf of tien werkdagen.</td>
+    </tr>
+    <tr>
+      <td>Hoe blijven we meten?</td>
+      <td><strong>Continuous Security Code Audit.</strong> Elk kwartaal of na een grote release een audit, twaalf maanden lang.</td>
+    </tr>
+    <tr>
+      <td>Wie lost het op?</td>
+      <td><strong>Security Code Audit &amp; Fix.</strong> We lossen de Critical- en High-bevindingen ook op, met pull requests en tests, via je eigen pipeline.</td>
+    </tr>
+    <tr>
+      <td>Hoe leert ons team veilig bouwen?</td>
+      <td><strong>Training Secure coding en code reviews.</strong> In één dag leert je team veilige code schrijven en code lezen vanuit de aanvaller. Met een pre-scan vooraf werken we met voorbeelden uit je eigen code.</td>
+    </tr>
+    <tr>
+      <td>Wie brengt ons team verder?</td>
+      <td><strong>Inhuren: expertise in je team.</strong> Onze Software Engineers brengen de kennis in en nemen de technische leiding bij het opzetten van de checks en metingen in je eigen pipeline. Ze geven je team een boost en dragen de kennis over, met als doel dat je team het daarna zelf kan.</td>
+    </tr>
+    <tr>
+      <td>Hoe komt ons securitybeleid bij de teams?</td>
+      <td><strong>Inhuren: technisch leiderschap.</strong> Onze Solution Architecten helpen securityafdelingen om beleid bij de teams in de praktijk te brengen.</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<p class="cap">Prijzen en details staan op <a href="/"><span class="url-deel">flinksoftware.com</span></a></p>
+
+<div class="pb"></div>
+
+<h2 id="bronnen" aria-label="Bronnen">Bronnen<a class="anker" href="#bronnen" aria-label="Link naar dit hoofdstuk: Bronnen">#</a></h2>
+
+<div class="ruimte r4"></div>
+
+<p>De nummers verwijzen naar de tekst. Alle bronnen zijn geraadpleegd in december 2026.</p>
+
+<ol class="bronnen">
+<li id="bron-1"><span class="nr">1.</span> DORA, DORA’s software delivery performance metrics, bijgewerkt 5 januari 2026. <a target="_blank" rel="noopener" href="https://dora.dev/guides/dora-metrics"><span class="url-deel">dora.dev/guides/dora-metrics</span></a></li>
+<li id="bron-2"><span class="nr">2.</span> DORA, A history of DORA’s software delivery metrics, 2 januari 2026. <a target="_blank" rel="noopener" href="https://dora.dev/guides/dora-metrics/history"><span class="url-deel">dora.dev/guides/dora-metrics/history</span></a></li>
+<li id="bron-3"><span class="nr">3.</span> DORA, DORA 2025: Year in review, 7 januari 2026. <a target="_blank" rel="noopener" href="https://dora.dev/insights/dora-2025-year-in-review"><span class="url-deel">dora.dev/</span><wbr><span class="url-deel">insights/</span><wbr><span class="url-deel">dora-2025-year-in-review</span></a></li>
+<li id="bron-4"><span class="nr">4.</span> Software Improvement Group, State of Software 2026, 9 juni 2026. <a target="_blank" rel="noopener" href="https://www.softwareimprovementgroup.com/publications/state-of-software-2026"><span class="url-deel">softwareimprovementgroup.com/</span><wbr><span class="url-deel">publications/</span><wbr><span class="url-deel">state-of-software-2026</span></a></li>
+<li id="bron-5"><span class="nr">5.</span> Datadog, State of DevSecOps 2026, 26 februari 2026. <a target="_blank" rel="noopener" href="https://www.datadoghq.com/state-of-devsecops"><span class="url-deel">datadoghq.com/state-of-devsecops</span></a></li>
+<li id="bron-6"><span class="nr">6.</span> CISA, Supply Chain Compromise of Third-Party tj-actions/changed-files (CVE-2025-30066) and reviewdog/action-setup@v1 (CVE-2025-30154), 18 maart 2025, bijgewerkt 26 maart 2025. <a target="_blank" rel="noopener" href="https://www.cisa.gov/news-events/alerts/2025/03/18/supply-chain-compromise-third-party-github-action-cve-2025-30066"><span class="url-deel">cisa.gov/</span><wbr><span class="url-deel">news-events/</span><wbr><span class="url-deel">alerts/</span><wbr><span class="url-deel">2025/</span><wbr><span class="url-deel">03/</span><wbr><span class="url-deel">18/</span><wbr><span class="url-deel">supply-</span><wbr><span class="url-deel">chain-</span><wbr><span class="url-deel">compromise-</span><wbr><span class="url-deel">third-</span><wbr><span class="url-deel">party-</span><wbr><span class="url-deel">github-</span><wbr><span class="url-deel">action-</span><wbr><span class="url-deel">cve-</span><wbr><span class="url-deel">2025-</span><wbr><span class="url-deel">30066</span></a></li>
+<li id="bron-7"><span class="nr">7.</span> Aqua Security, Trivy supply chain attack (bijgewerkt blog), 22 maart 2026, bijgewerkt 1 april 2026. <a target="_blank" rel="noopener" href="https://www.aquasec.com/blog/trivy-supply-chain-attack-what-you-need-to-know"><span class="url-deel">aquasec.com/</span><wbr><span class="url-deel">blog/</span><wbr><span class="url-deel">trivy-</span><wbr><span class="url-deel">supply-</span><wbr><span class="url-deel">chain-</span><wbr><span class="url-deel">attack-</span><wbr><span class="url-deel">what-</span><wbr><span class="url-deel">you-</span><wbr><span class="url-deel">need-</span><wbr><span class="url-deel">to-</span><wbr><span class="url-deel">know</span></a></li>
+<li id="bron-8"><span class="nr">8.</span> GitHub Security Advisory GHSA-69fq-xp46-6x23 (CVE-2026-33634), 21 maart 2026. <a target="_blank" rel="noopener" href="https://github.com/aquasecurity/trivy/security/advisories/GHSA-69fq-xp46-6x23"><span class="url-deel">github.com/</span><wbr><span class="url-deel">aquasecurity/</span><wbr><span class="url-deel">trivy/</span><wbr><span class="url-deel">security/</span><wbr><span class="url-deel">advisories/</span><wbr><span class="url-deel">GHSA-69fq-xp46-6x23</span></a></li>
+<li id="bron-9"><span class="nr">9.</span> GitHub Docs, Managing GitHub Actions settings for a repository. <a target="_blank" rel="noopener" href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository"><span class="url-deel">docs.github.com</span></a></li>
+<li id="bron-10"><span class="nr">10.</span> GitHub Docs, Dependabot options reference. <a target="_blank" rel="noopener" href="https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference"><span class="url-deel">docs.github.com</span></a></li>
+<li id="bron-11"><span class="nr">11.</span> AWS, DevOps Guidance: metrics for security testing. <a target="_blank" rel="noopener" href="https://docs.aws.amazon.com/wellarchitected/latest/devops-guidance/metrics-for-security-testing.html"><span class="url-deel">docs.aws.amazon.com/</span><wbr><span class="url-deel">wellarchitected/</span><wbr><span class="url-deel">latest/</span><wbr><span class="url-deel">devops-guidance</span></a></li>
+<li id="bron-12"><span class="nr">12.</span> libyear. <a target="_blank" rel="noopener" href="https://libyear.com"><span class="url-deel">libyear.com</span></a></li>
+<li id="bron-13"><span class="nr">13.</span> Spring, security advisory CVE-2026-40976, 23 april 2026. <a target="_blank" rel="noopener" href="https://spring.io/security/cve-2026-40976"><span class="url-deel">spring.io/security/cve-2026-40976</span></a></li>
+</ol>
+
+<div class="pb"></div>
+
+<h3 class="alleen-pdf">Bronnen (vervolg)</h3>
+
+<ol class="bronnen" start="14">
+<li id="bron-14"><span class="nr">14.</span> Palo Alto Networks Unit 42 (O. Gil e.a.), GitHub Actions Supply Chain Attack: A Targeted Attack on Coinbase Expanded to the Widespread tj-actions/changed-files Incident, 20 maart 2025, bijgewerkt 2 april 2025. <a target="_blank" rel="noopener" href="https://unit42.paloaltonetworks.com/github-actions-supply-chain-attack"><span class="url-deel">unit42.paloaltonetworks.com/</span><wbr><span class="url-deel">github-actions-supply-chain-attack</span></a></li>
+<li id="bron-15"><span class="nr">15.</span> BleepingComputer, B. Toulas, Supply chain attack on popular GitHub Action exposes CI/CD secrets, 17 maart 2025. <a target="_blank" rel="noopener" href="https://www.bleepingcomputer.com/news/security/supply-chain-attack-on-popular-github-action-exposes-ci-cd-secrets/"><span class="url-deel">bleepingcomputer.com</span></a></li>
+<li id="bron-16"><span class="nr">16.</span> Anthropic, Claude Security (publieke bèta), 30 april 2026. <a target="_blank" rel="noopener" href="https://claude.com/resources/articles/claude-security-public-beta"><span class="url-deel">claude.com/</span><wbr><span class="url-deel">resources/</span><wbr><span class="url-deel">articles/</span><wbr><span class="url-deel">claude-security-public-beta</span></a></li>
+<li id="bron-17"><span class="nr">17.</span> OpenAI, Codex Security now in research preview, 6 maart 2026. <a target="_blank" rel="noopener" href="https://openai.com/index/codex-security-now-in-research-preview/"><span class="url-deel">openai.com</span></a></li>
+<li id="bron-18"><span class="nr">18.</span> DORA, Capabilities: Pervasive security. <a target="_blank" rel="noopener" href="https://dora.dev/capabilities/pervasive-security"><span class="url-deel">dora.dev/capabilities/pervasive-security</span></a></li>
+<li id="bron-19"><span class="nr">19.</span> J. Cox, E. Bouwers, M. van Eekelen en J. Visser, Measuring Dependency Freshness in Software Systems, 2015. <a target="_blank" rel="noopener" href="https://ericbouwers.github.io/papers/icse15.pdf"><span class="url-deel">ericbouwers.github.io/papers/icse15.pdf</span></a></li>
+<li id="bron-20"><span class="nr">20.</span> NCSC, Verbeter je kwetsbaarhedenbeheer, januari 2025, p. 6. <a target="_blank" rel="noopener" href="https://ncsc.nl/binaries/ncsc/documenten/publicaties/2025/januari/28/verbeter-je-kwetsbaarhedenbeheer/Verbeter+je+kwetsbaarhedenbeheer_0125_NL.pdf"><span class="url-deel">ncsc.nl</span></a></li>
+<li id="bron-21"><span class="nr">21.</span> Baseline Informatiebeveiliging Overheid 2 (BIO2), versie 1.3, 9 januari 2026, maatregel 8.08.01. <a target="_blank" rel="noopener" href="https://www.bio-overheid.nl/media/dr4inbhc/20260109-baseline-informatiebeveiliging-overheid-2-bio2-v13-def.pdf"><span class="url-deel">bio-overheid.nl</span></a></li>
+<li id="bron-22"><span class="nr">22.</span> CISA, Known Exploited Vulnerabilities Catalog. <a target="_blank" rel="noopener" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog"><span class="url-deel">cisa.gov/</span><wbr><span class="url-deel">known-exploited-vulnerabilities-catalog</span></a></li>
+<li id="bron-23"><span class="nr">23.</span> Rijksoverheid, Cyberbeveiligingswet en Wet weerbaarheid kritieke entiteiten vanaf vandaag van kracht, 15 augustus 2026. <a target="_blank" rel="noopener" href="https://www.rijksoverheid.nl/actueel/nieuws/2026/08/15/cyberbeveiligingswet-en-wet-weerbaarheid-kritieke-entiteiten-vanaf-vandaag-van-kracht"><span class="url-deel">rijksoverheid.nl</span></a></li>
+<li id="bron-24"><span class="nr">24.</span> Verordening (EU) 2024/2847 (Cyber Resilience Act). <a target="_blank" rel="noopener" href="https://eur-lex.europa.eu/eli/reg/2024/2847/oj"><span class="url-deel">eur-lex.europa.eu/eli/reg/2024/2847/oj</span></a></li>
+<li id="bron-25"><span class="nr">25.</span> The New Stack, D. Koch (Jit, gesponsorde bijdrage), Defining DORA-Like Metrics for Security Engineering, 17 maart 2023. <a target="_blank" rel="noopener" href="https://thenewstack.io/defining-dora-like-metrics-for-security-engineering/"><span class="url-deel">thenewstack.io/</span><wbr><span class="url-deel">defining-</span><wbr><span class="url-deel">dora-</span><wbr><span class="url-deel">like-</span><wbr><span class="url-deel">metrics-</span><wbr><span class="url-deel">for-</span><wbr><span class="url-deel">security-</span><wbr><span class="url-deel">engineering</span></a>; Software Engineering Institute, Carnegie Mellon University, B. Nichols, The Current State of DevSecOps Metrics, 29 maart 2021. <a target="_blank" rel="noopener" href="https://sei.cmu.edu/blog/the-current-state-of-devsecops-metrics"><span class="url-deel">sei.cmu.edu/</span><wbr><span class="url-deel">blog/</span><wbr><span class="url-deel">the-current-state-of-devsecops-metrics</span></a></li>
+<li id="bron-26"><span class="nr">26.</span> DORA, Capabilities, geraadpleegd 13 december 2026. <a target="_blank" rel="noopener" href="https://dora.dev/capabilities"><span class="url-deel">dora.dev/capabilities</span></a></li>
+<li id="bron-27"><span class="nr">27.</span> DORA, DORA AI Capabilities Model (rapport), bijgewerkt 25 november 2025. <a target="_blank" rel="noopener" href="https://dora.dev/ai/capabilities-model"><span class="url-deel">dora.dev/ai/capabilities-model</span></a>; namen van de zeven capabilities volgens Google Cloud, Introducing DORA’s inaugural AI Capabilities Model, 23 september 2025. <a target="_blank" rel="noopener" href="https://cloud.google.com/blog/products/ai-machine-learning/introducing-doras-inaugural-ai-capabilities-model"><span class="url-deel">cloud.google.com/</span><wbr><span class="url-deel">blog/</span><wbr><span class="url-deel">products/</span><wbr><span class="url-deel">ai-machine-learning/</span><wbr><span class="url-deel">introducing-</span><wbr><span class="url-deel">doras-</span><wbr><span class="url-deel">inaugural-</span><wbr><span class="url-deel">ai-</span><wbr><span class="url-deel">capabilities-</span><wbr><span class="url-deel">model</span></a></li>
+<li id="bron-28"><span class="nr">28.</span> OWASP, Top 10 CI/CD Security Risks. <a target="_blank" rel="noopener" href="https://owasp.org/www-project-top-10-ci-cd-security-risks"><span class="url-deel">owasp.org/</span><wbr><span class="url-deel">www-project-top-10-ci-cd-security-risks</span></a></li>
+<li id="bron-29"><span class="nr">29.</span> GitHub Docs, About dependency review. <a target="_blank" rel="noopener" href="https://docs.github.com/en/code-security/supply-chain-security/understanding-your-software-supply-chain/about-dependency-review"><span class="url-deel">docs.github.com</span></a></li>
+</ol>
+
+      </div>
+      <section class="mt-6 border-t border-line pt-6 text-body-s text-muted ext-links" aria-labelledby="colofon-kop">
+        <h2 id="colofon-kop" class="font-semibold text-ink">Colofon</h2>
+        <div class="mt-2"><p>© 2026 Flink Software B.V. De definities van de DORA-metrics en de beschrijvingen van DORA-capabilities zijn vertaald en ingekort uit <a class="link-underline" target="_blank" rel="noopener" href="https://dora.dev/"><span class="url-deel">dora.dev</span></a> (Google LLC, CC BY 4.0, <a class="link-underline" target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/"><span class="url-deel">creativecommons.org/licenses/by/4.0</span></a>). Flink Software is niet verbonden aan DORA of Google; DORA heeft deze whitepaper niet beoordeeld. De vier security metrics komen niet van DORA; Flink Software heeft ze gekozen en uitgewerkt op basis van gangbare securitypraktijk. Genoemde namen zijn merken van hun eigenaars. Geen advies voor jouw situatie, ook niet juridisch; gebruik op eigen risico. Delen mag, ook in delen, ongewijzigd en met bronvermelding (CC BY-ND 4.0, <a class="link-underline" target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nd/4.0/"><span class="url-deel">creativecommons.org/licenses/by-nd/4.0</span></a>).</p>
+</div>
+      </section>
+      <p class="mt-6 border-t border-line pt-6"><a href="/resources/" class="link">Alle resources</a></p>
+    </article>
+  </div>
+</div>
+
+
+<section class="bg-bg-muted" aria-labelledby="meer-resources-kop">
+  <div class="wrap py-16 md:py-24">
+    <h2 id="meer-resources-kop" class="type-h2">Meer resources.</h2>
+    <div class="mt-8 md:mt-12"><ul class="grid gap-12 md:grid-cols-2 md:gap-8">
+  <li class="group relative flex flex-col gap-4">
+    <img src="/img/gen/checklist/kaart-checklist-owasp-top-10-ci-cd-1200.webp" srcset="/img/gen/checklist/kaart-checklist-owasp-top-10-ci-cd-608.webp 608w, /img/gen/checklist/kaart-checklist-owasp-top-10-ci-cd-1200.webp 1200w" sizes="(min-width: 80rem) 608px, (min-width: 48rem) 50vw, 100vw" width="1200" height="630" alt="" class="aspect-[40/21] w-full rounded-2xl object-cover" loading="lazy" decoding="async">
+    <div class="flex flex-col gap-2">
+      <p class="text-muted">Checklist</p>
+      <h3 class="font-serif text-[1.5rem] leading-[1.25] font-medium tracking-[-0.01em] md:text-[1.75rem]"><a href="/resources/checklist-owasp-top-10-ci-cd/" class="rij-link">Checklist voor de OWASP Top 10 CI/CD Security Risks</a></h3>
+    </div>
+  </li>
+  <li class="group relative flex flex-col gap-4">
+    <img src="/img/gen/checklist/kaart-checklist-security-code-reviews-1200.webp" srcset="/img/gen/checklist/kaart-checklist-security-code-reviews-608.webp 608w, /img/gen/checklist/kaart-checklist-security-code-reviews-1200.webp 1200w" sizes="(min-width: 80rem) 608px, (min-width: 48rem) 50vw, 100vw" width="1200" height="630" alt="" class="aspect-[40/21] w-full rounded-2xl object-cover" loading="lazy" decoding="async">
+    <div class="flex flex-col gap-2">
+      <p class="text-muted">Checklist</p>
+      <h3 class="font-serif text-[1.5rem] leading-[1.25] font-medium tracking-[-0.01em] md:text-[1.75rem]"><a href="/resources/checklist-security-code-reviews/" class="rij-link">Checklist voor security code reviews</a></h3>
+    </div>
+  </li>
+</ul>
+</div>
+  </div>
+</section>
+
+
+<section id="bel-gerust" class="wrap py-16 md:py-24" aria-labelledby="bel-gerust-kop">
+  <div class="flex flex-col gap-8 md:flex-row md:items-center md:gap-8 lg:pl-[6.625rem]">
+    <figure class="flex w-40 shrink-0 flex-col gap-3 md:w-72">
+      <img src="/img/gen/tonny-garic-420.webp" srcset="/img/gen/tonny-garic-220.webp 220w, /img/gen/tonny-garic-420.webp 420w" sizes="(min-width: 48rem) 208px, 160px" width="420" height="525" alt="Tonny Garić" class="h-50 w-40 rounded-2xl object-cover md:h-65 md:w-52" loading="lazy" decoding="async">
+      <figcaption><span class="font-semibold">Tonny Garić</span><br><span class="text-muted">Co-founder</span></figcaption>
+    </figure>
+    <div class="flex max-w-152 flex-col items-start gap-6">
+      <h2 id="bel-gerust-kop" class="type-h1">Benieuwd waar jouw team staat?</h2>
+      <p class="lede text-muted">In een gesprek kijken we hoe je security nu meet, en welke stap je team het meest oplevert.</p>
+      <a href="/gesprek" class="btn btn-primary w-full sm:w-auto" data-track="cta_click">Plan een gesprek</a>
+      <p class="text-muted md:text-body-m">Liever direct contact? <span class="sm:block">Bel <a href="tel:+31246757990" class="link-underline whitespace-nowrap">024 675 79 90</a> <span class="whitespace-nowrap">of mail <a href="mailto:info@flinksoftware.com" class="link-underline">info@flinksoftware.com</a></span></span></p>
+    </div>
+  </div>
+</section>
+
+
+    </main>
+    <footer class="bg-bg-muted text-ink">
+  <div class="wrap pt-12 pb-12 md:pt-16 md:pb-16">
+    <nav aria-label="Footer" class="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 lg:grid-cols-5 lg:gap-8">
+      <div>
+        <h2 class="font-semibold">Diensten</h2>
+        <ul class="mt-4 space-y-2 lg:mt-2">
+          <li><a href="/security-code-audit" class="link-underline decoration-transparent hover:decoration-current">Security</a></li>
+          <li><a href="/moderniseren" class="link-underline decoration-transparent hover:decoration-current">Moderniseren</a></li>
+          <li><a href="/inhuren" class="link-underline decoration-transparent hover:decoration-current">Inhuren</a></li>
+          <li><a href="/trainingen" class="link-underline decoration-transparent hover:decoration-current">Trainingen</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="font-semibold">Producten</h2>
+        <ul class="mt-4 space-y-2 lg:mt-2">
+          <li><a href="https://offerdesk.nl/?utm_source=flinksoftware.com&amp;utm_medium=referral&amp;utm_content=footer" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 link-underline decoration-transparent hover:decoration-current">OfferDesk<span class="sr-only"> (opent in een nieuw tabblad)</span><svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8 7H17V16"/></svg>
+
+</a></li>
+          <li><a href="https://fornelo.nl/?utm_source=flinksoftware.com&amp;utm_medium=referral&amp;utm_content=footer" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 link-underline decoration-transparent hover:decoration-current">Fornelo<span class="sr-only"> (opent in een nieuw tabblad)</span><svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8 7H17V16"/></svg>
+
+</a></li>
+        </ul>
+      </div>
+      <div class="col-span-2 md:col-span-1">
+        <h2 class="font-semibold">Contact</h2>
+        <ul class="mt-4 space-y-2 lg:mt-2">
+          <li><a href="mailto:info@flinksoftware.com" class="link-underline decoration-transparent hover:decoration-current">info@flinksoftware.com</a></li>
+          <li><a href="tel:+31246757990" class="link-underline decoration-transparent hover:decoration-current">024 675 79 90</a></li>
+          <li><a href="https://www.linkedin.com/company/flinksoftware/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 link-underline decoration-transparent hover:decoration-current">LinkedIn<span class="sr-only"> (opent in een nieuw tabblad)</span><svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8 7H17V16"/></svg>
+
+</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="font-semibold">Kantoor</h2>
+        <address class="mt-4 not-italic lg:mt-2">
+          <a href="/bezoek" class="link-underline decoration-transparent hover:decoration-current">Hollandiaweg 3<br>6541 BL Nijmegen</a>
+        </address>
+      </div>
+      <div>
+        <h2 class="font-semibold">Juridisch</h2>
+        <ul class="mt-4 space-y-2 lg:mt-2">
+          <li><a href="/algemene-voorwaarden" class="link-underline decoration-transparent hover:decoration-current">Algemene voorwaarden</a></li>
+          <li><a href="/privacyverklaring" class="link-underline decoration-transparent hover:decoration-current">Privacyverklaring</a></li>
+          <li><a href="/cvd" class="link-underline decoration-transparent hover:decoration-current">CVD-beleid</a></li>
+          <li><a href="/ai" class="link-underline decoration-transparent hover:decoration-current">AI-verklaring</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="mt-10 text-primary md:mt-12">
+      <svg class="h-auto w-full" viewBox="0 0 698 100" fill="currentColor" aria-hidden="true" focusable="false"><path d="m50 15.2v11.3h-29.1v17.9h22.3v11.1h-22.3v29.5h-14v-69.8zm22.9273-4.2v74h-14v-74zm19.9321 12c-2.4667 0-4.5334-.7667-6.2-2.3-1.6-1.6-2.4-3.5667-2.4-5.9s.8-4.2667 2.4-5.80001c1.6666-1.59999 3.7333-2.39999 6.2-2.39999 2.4666 0 4.5.8 6.1 2.39999 1.6666 1.53331 2.4996 3.46671 2.4996 5.80001s-.833 4.3-2.4996 5.9c-1.6 1.5333-3.6334 2.3-6.1 2.3zm6.9 6.6v55.4h-14v-55.4zm43.5316-.8c6.6 0 11.934 2.1 16 6.3 4.067 4.1333 6.1 9.9333 6.1 17.4v32.5h-14v-30.6c0-4.4-1.1-7.7667-3.3-10.1-2.2-2.4-5.2-3.6-9-3.6-3.866 0-6.933 1.2-9.2 3.6-2.2 2.3333-3.3 5.7-3.3 10.1v30.6h-14v-55.4h14v6.9c1.867-2.4 4.234-4.2667 7.1-5.6 2.934-1.4 6.134-2.1 9.6-2.1zm67.214 56.2-18.8-23.6v23.6h-14v-74h14v42.1l18.6-23.5h18.2l-24.4 27.8 24.6 27.6zm72.526.7c-4.866 0-9.266-.8333-13.2-2.5-3.866-1.6667-6.933-4.0667-9.2-7.2-2.266-3.1333-3.433-6.8333-3.5-11.1h15c.2 2.8667 1.2 5.1333 3 6.8 1.867 1.6667 4.4 2.5 7.6 2.5 3.267 0 5.834-.7667 7.7-2.3 1.867-1.6 2.8-3.6667 2.8-6.2 0-2.0667-.633-3.7667-1.9-5.1-1.266-1.3333-2.866-2.3667-4.8-3.1-1.866-.8-4.466-1.6667-7.8-2.6-4.533-1.3333-8.233-2.6333-11.1-3.9-2.8-1.3333-5.233-3.3-7.3-5.9-2-2.6667-3-6.2-3-10.6 0-4.1333 1.034-7.7333 3.1-10.8 2.067-3.0667 4.967-5.4 8.7-7 3.734-1.6667 8-2.5 12.8-2.5 7.2 0 13.034 1.7667 17.5 5.3 4.534 3.4667 7.034 8.3333 7.5 14.6h-15.4c-.133-2.4-1.166-4.3667-3.1-5.9-1.866-1.6-4.366-2.4-7.5-2.4-2.733 0-4.933.7-6.6 2.1-1.6 1.4-2.4 3.4333-2.4 6.1 0 1.8667.6 3.4333 1.8 4.7 1.267 1.2 2.8 2.2 4.6 3 1.867.7333 4.467 1.6 7.8 2.6 4.534 1.3333 8.234 2.6667 11.1 4 2.867 1.3333 5.334 3.3333 7.4 6 2.067 2.6667 3.1 6.1667 3.1 10.5 0 3.7333-.966 7.2-2.9 10.4-1.933 3.2-4.766 5.7667-8.5 7.7-3.733 1.8667-8.166 2.8-13.3 2.8zm60.438.2c-5.334 0-10.134-1.1667-14.4-3.5-4.267-2.4-7.634-5.7667-10.1-10.1-2.4-4.3333-3.6-9.3333-3.6-15s1.233-10.6667 3.7-15c2.533-4.3333 5.966-7.6667 10.3-10 4.333-2.4 9.166-3.6 14.5-3.6 5.333 0 10.166 1.2 14.5 3.6 4.333 2.3333 7.733 5.6667 10.2 10 2.533 4.3333 3.8 9.3333 3.8 15s-1.3 10.6667-3.9 15c-2.534 4.3333-6 7.7-10.4 10.1-4.334 2.3333-9.2 3.5-14.6 3.5zm0-12.2c2.533 0 4.9-.6 7.1-1.8 2.266-1.2667 4.066-3.1333 5.4-5.6 1.333-2.4667 2-5.4667 2-9 0-5.2667-1.4-9.3-4.2-12.1-2.734-2.8667-6.1-4.3-10.1-4.3s-7.367 1.4333-10.1 4.3c-2.667 2.8-4 6.8333-4 12.1s1.3 9.3333 3.9 12.2c2.666 2.8 6 4.2 10 4.2zm63.569-32.6h-9.7v43.9h-14.2v-43.9h-6.3v-11.5h6.3v-2.8c0-6.8 1.934-11.8 5.8-15 3.867-3.2 9.7-4.7 17.5-4.5v11.8c-3.4-.0667-5.766.5-7.1 1.7-1.333 1.2-2 3.3667-2 6.5v2.3h9.7zm24.373 0v26.8c0 1.8667.433 3.2333 1.3 4.1.933.8 2.467 1.2 4.6 1.2h6.5v11.8h-8.8c-11.8 0-17.7-5.7333-17.7-17.2v-26.7h-6.6v-11.5h6.6v-13.7h14.1v13.7h12.4v11.5zm98.269-11.5-16.2 55.4h-15.1l-10.1-38.7-10.1 38.7h-15.2l-16.3-55.4h14.2l9.8 42.2 10.6-42.2h14.8l10.4 42.1 9.8-42.1zm2.975 27.5c0-5.6 1.1-10.5667 3.3-14.9 2.267-4.3333 5.3-7.6667 9.1-10 3.867-2.3333 8.167-3.5 12.9-3.5 4.134 0 7.734.8333 10.8 2.5 3.134 1.6667 5.634 3.7667 7.5 6.3v-7.9h14.1v55.4h-14.1v-8.1c-1.8 2.6-4.3 4.7667-7.5 6.5-3.133 1.6667-6.766 2.5-10.9 2.5-4.666 0-8.933-1.2-12.8-3.6-3.8-2.4-6.833-5.7667-9.1-10.1-2.2-4.4-3.3-9.4333-3.3-15.1zm43.6.2c0-3.4-.666-6.3-2-8.7-1.333-2.4667-3.133-4.3333-5.4-5.6-2.266-1.3333-4.7-2-7.3-2s-5 .6333-7.2 1.9-4 3.1333-5.4 5.6c-1.333 2.4-2 5.2667-2 8.6s.667 6.2667 2 8.8c1.4 2.4667 3.2 4.3667 5.4 5.7 2.267 1.3333 4.667 2 7.2 2 2.6 0 5.034-.6333 7.3-1.9 2.267-1.3333 4.067-3.2 5.4-5.6 1.334-2.4667 2-5.4 2-8.8zm40.774-19.1c1.8-2.9333 4.133-5.2333 7-6.9 2.933-1.6667 6.267-2.5 10-2.5v14.7h-3.7c-4.4 0-7.733 1.0333-10 3.1-2.2 2.0667-3.3 5.6667-3.3 10.8v27.6h-14v-55.4h14zm76.93 17.9c0 2-.134 3.8-.4 5.4h-40.5c.333 4 1.733 7.1333 4.2 9.4 2.466 2.2667 5.5 3.4 9.1 3.4 5.2 0 8.9-2.2333 11.1-6.7h15.1c-1.6 5.3333-4.667 9.7333-9.2 13.2-4.534 3.4-10.1 5.1-16.7 5.1-5.334 0-10.134-1.1667-14.4-3.5-4.2-2.4-7.5-5.7667-9.9-10.1-2.334-4.3333-3.5-9.3333-3.5-15 0-5.7333 1.166-10.7667 3.5-15.1 2.333-4.3333 5.6-7.6667 9.8-10s9.033-3.5 14.5-3.5c5.266 0 9.966 1.1333 14.1 3.4 4.2 2.2667 7.433 5.5 9.7 9.7 2.333 4.1333 3.5 8.9 3.5 14.3zm-14.5-4c-.067-3.6-1.367-6.4667-3.9-8.6-2.534-2.2-5.634-3.3-9.3-3.3-3.467 0-6.4 1.0667-8.8 3.2-2.334 2.0667-3.767 4.9667-4.3 8.7z"/></svg>
+
+    </div>
+    <div class="mt-10 flex flex-col gap-1 text-body-xs text-muted md:mt-12 md:flex-row md:gap-8">
+      <p>© 2026 Flink Software B.V.</p>
+      <p>KVK 94025711</p>
+      <p>Btw-id NL866609209B01</p>
+      <p>DUNS 965542492</p>
+    </div>
+  </div>
+</footer>
+
+  </body>
+</html>

@@ -1,0 +1,654 @@
+<!doctype html><html lang="nl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tien AI-agents, tien talen, dag 1 van Advent of Code: wie schrijft de kortste code? | Flink Software</title>
+    <meta name="description" content="We lieten tien AI-agents dezelfde programmeerpuzzel oplossen, elk in een andere taal, met één doel: zo min mogelijk regels. De uitslag, alle code en wat er misging.">
+    <link rel="canonical" href="https://flinksoftware.com/blog/advent-of-code-2026-tien-ai-agents">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="theme-color" content="#04172e">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Flink Software">
+    <meta property="og:locale" content="nl_NL">
+    <meta property="og:url" content="https://flinksoftware.com/blog/advent-of-code-2026-tien-ai-agents">
+    <meta property="og:title" content="Tien AI-agents, tien talen, dag 1 van Advent of Code: wie schrijft de kortste code?">
+    <meta property="og:description" content="We lieten tien AI-agents dezelfde programmeerpuzzel oplossen, elk in een andere taal, met één doel: zo min mogelijk regels. De uitslag, alle code en wat er misging.">
+    <meta property="og:image" content="https://flinksoftware.com/img/og/og-blog.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Flink Software: Wij bouwen de software waar Nederland op draait.">
+    <meta property="article:published_time" content="2026-12-14T00:00:00+01:00">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="preload" href="/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/app.css">
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-JJHWMCQYCE", { allow_google_signals: false, allow_ad_personalization_signals: false });
+      (function () {
+        var loaded = false;
+        function load() {
+          if (loaded) return;
+          loaded = true;
+          var script = document.createElement("script");
+          script.async = true;
+          script.src = "https://www.googletagmanager.com/gtag/js?id=G-JJHWMCQYCE";
+          document.head.appendChild(script);
+        }
+        ["scroll", "pointerdown", "keydown"].forEach(function (type) {
+          window.addEventListener(type, load, { once: true, passive: true });
+        });
+        setTimeout(load, 3000);
+      })();
+      // Click measurement: cta_click on links with data-track, contact_click on every phone and e-mail link.
+      (function () {
+        function measure(event) {
+          if (event.type === "auxclick" && event.button !== 1) return;
+          var link = event.target.closest ? event.target.closest("a") : null;
+          if (!link || typeof gtag !== "function") return;
+          var href = link.getAttribute("href") || "";
+          var area = link.closest("section[id], header, footer");
+          var where = area ? area.id || area.tagName.toLowerCase() : "page";
+          if (href.indexOf("tel:") === 0 || href.indexOf("mailto:") === 0) {
+            gtag("event", "contact_click", { method: href.indexOf("tel:") === 0 ? "phone" : "email", click_location: where });
+          } else if (link.dataset.track) {
+            gtag("event", link.dataset.track, {
+              click_text: link.textContent.replace(/\s+/g, " ").trim(),
+              click_location: where,
+              link_url: href,
+            });
+          }
+        }
+        document.addEventListener("click", measure);
+        document.addEventListener("auxclick", measure);
+      })();
+    </script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://flinksoftware.com/#organization",
+      "name": "Flink Software B.V.",
+      "alternateName": "Flink Software",
+      "url": "https://flinksoftware.com/",
+      "logo": "https://flinksoftware.com/img/flink-software.svg",
+      "image": "https://flinksoftware.com/img/og/og-standaard.jpg",
+      "description": "Flink Software bouwt, beveiligt en moderniseert bedrijfskritische software. Senior engineers uit Nijmegen, voor organisaties in heel Nederland.",
+      "email": "info@flinksoftware.com",
+      "telephone": "+31246757990",
+      "vatID": "NL866609209B01",
+      "duns": "965542492",
+      "identifier": { "@type": "PropertyValue", "propertyID": "KVK", "value": "94025711" },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Hollandiaweg 3",
+        "postalCode": "6541 BL",
+        "addressLocality": "Nijmegen",
+        "addressRegion": "Gelderland",
+        "addressCountry": "NL"
+      },
+      "areaServed": { "@type": "Country", "name": "Nederland" },
+      "founder": [
+        { "@type": "Person", "name": "Adis Ćorović" },
+        { "@type": "Person", "name": "Tonny Garić" }
+      ],
+      "sameAs": ["https://www.linkedin.com/company/flinksoftware/"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://flinksoftware.com/#website",
+      "name": "Flink Software",
+      "url": "https://flinksoftware.com/",
+      "inLanguage": "nl",
+      "publisher": { "@id": "https://flinksoftware.com/#organization" }
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Tien AI-agents, tien talen, dag 1 van Advent of Code: wie schrijft de kortste code?",
+      "description": "We lieten tien AI-agents dezelfde programmeerpuzzel oplossen, elk in een andere taal, met één doel: zo min mogelijk regels. De uitslag, alle code en wat er misging.",
+      "datePublished": "2026-12-14T00:00:00+01:00",
+      "author": { "@type": "Person", "name": "Tonny Garić" },
+      "publisher": { "@id": "https://flinksoftware.com/#organization" },
+      "image": "https://flinksoftware.com/img/og/og-blog.jpg",
+      "inLanguage": "nl",
+      "mainEntityOfPage": "https://flinksoftware.com/blog/advent-of-code-2026-tien-ai-agents"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Blog", "item": "https://flinksoftware.com/blog/" },
+        { "@type": "ListItem", "position": 2, "name": "Tien AI-agents, tien talen, dag 1 van Advent of Code: wie schrijft de kortste code?", "item": "https://flinksoftware.com/blog/advent-of-code-2026-tien-ai-agents" }
+      ]
+    }
+  ]
+}
+</script>
+
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <a href="#inhoud" class="sr-only z-50 rounded-full bg-ink px-5 py-3 font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3">Naar de inhoud</a>
+    <header class="relative z-40 bg-bg">
+  <nav class="wrap flex h-16 items-center justify-between gap-6 lg:h-22" aria-label="Hoofdmenu">
+    <a href="/" class="-m-1 rounded-sm p-1 text-primary">
+      <svg class="h-5 w-auto max-[379px]:h-[1.0625rem] lg:h-7" viewBox="0 0 698 100" fill="currentColor" role="img" aria-label="Flink Software, naar de homepage" focusable="false"><path d="m50 15.2v11.3h-29.1v17.9h22.3v11.1h-22.3v29.5h-14v-69.8zm22.9273-4.2v74h-14v-74zm19.9321 12c-2.4667 0-4.5334-.7667-6.2-2.3-1.6-1.6-2.4-3.5667-2.4-5.9s.8-4.2667 2.4-5.80001c1.6666-1.59999 3.7333-2.39999 6.2-2.39999 2.4666 0 4.5.8 6.1 2.39999 1.6666 1.53331 2.4996 3.46671 2.4996 5.80001s-.833 4.3-2.4996 5.9c-1.6 1.5333-3.6334 2.3-6.1 2.3zm6.9 6.6v55.4h-14v-55.4zm43.5316-.8c6.6 0 11.934 2.1 16 6.3 4.067 4.1333 6.1 9.9333 6.1 17.4v32.5h-14v-30.6c0-4.4-1.1-7.7667-3.3-10.1-2.2-2.4-5.2-3.6-9-3.6-3.866 0-6.933 1.2-9.2 3.6-2.2 2.3333-3.3 5.7-3.3 10.1v30.6h-14v-55.4h14v6.9c1.867-2.4 4.234-4.2667 7.1-5.6 2.934-1.4 6.134-2.1 9.6-2.1zm67.214 56.2-18.8-23.6v23.6h-14v-74h14v42.1l18.6-23.5h18.2l-24.4 27.8 24.6 27.6zm72.526.7c-4.866 0-9.266-.8333-13.2-2.5-3.866-1.6667-6.933-4.0667-9.2-7.2-2.266-3.1333-3.433-6.8333-3.5-11.1h15c.2 2.8667 1.2 5.1333 3 6.8 1.867 1.6667 4.4 2.5 7.6 2.5 3.267 0 5.834-.7667 7.7-2.3 1.867-1.6 2.8-3.6667 2.8-6.2 0-2.0667-.633-3.7667-1.9-5.1-1.266-1.3333-2.866-2.3667-4.8-3.1-1.866-.8-4.466-1.6667-7.8-2.6-4.533-1.3333-8.233-2.6333-11.1-3.9-2.8-1.3333-5.233-3.3-7.3-5.9-2-2.6667-3-6.2-3-10.6 0-4.1333 1.034-7.7333 3.1-10.8 2.067-3.0667 4.967-5.4 8.7-7 3.734-1.6667 8-2.5 12.8-2.5 7.2 0 13.034 1.7667 17.5 5.3 4.534 3.4667 7.034 8.3333 7.5 14.6h-15.4c-.133-2.4-1.166-4.3667-3.1-5.9-1.866-1.6-4.366-2.4-7.5-2.4-2.733 0-4.933.7-6.6 2.1-1.6 1.4-2.4 3.4333-2.4 6.1 0 1.8667.6 3.4333 1.8 4.7 1.267 1.2 2.8 2.2 4.6 3 1.867.7333 4.467 1.6 7.8 2.6 4.534 1.3333 8.234 2.6667 11.1 4 2.867 1.3333 5.334 3.3333 7.4 6 2.067 2.6667 3.1 6.1667 3.1 10.5 0 3.7333-.966 7.2-2.9 10.4-1.933 3.2-4.766 5.7667-8.5 7.7-3.733 1.8667-8.166 2.8-13.3 2.8zm60.438.2c-5.334 0-10.134-1.1667-14.4-3.5-4.267-2.4-7.634-5.7667-10.1-10.1-2.4-4.3333-3.6-9.3333-3.6-15s1.233-10.6667 3.7-15c2.533-4.3333 5.966-7.6667 10.3-10 4.333-2.4 9.166-3.6 14.5-3.6 5.333 0 10.166 1.2 14.5 3.6 4.333 2.3333 7.733 5.6667 10.2 10 2.533 4.3333 3.8 9.3333 3.8 15s-1.3 10.6667-3.9 15c-2.534 4.3333-6 7.7-10.4 10.1-4.334 2.3333-9.2 3.5-14.6 3.5zm0-12.2c2.533 0 4.9-.6 7.1-1.8 2.266-1.2667 4.066-3.1333 5.4-5.6 1.333-2.4667 2-5.4667 2-9 0-5.2667-1.4-9.3-4.2-12.1-2.734-2.8667-6.1-4.3-10.1-4.3s-7.367 1.4333-10.1 4.3c-2.667 2.8-4 6.8333-4 12.1s1.3 9.3333 3.9 12.2c2.666 2.8 6 4.2 10 4.2zm63.569-32.6h-9.7v43.9h-14.2v-43.9h-6.3v-11.5h6.3v-2.8c0-6.8 1.934-11.8 5.8-15 3.867-3.2 9.7-4.7 17.5-4.5v11.8c-3.4-.0667-5.766.5-7.1 1.7-1.333 1.2-2 3.3667-2 6.5v2.3h9.7zm24.373 0v26.8c0 1.8667.433 3.2333 1.3 4.1.933.8 2.467 1.2 4.6 1.2h6.5v11.8h-8.8c-11.8 0-17.7-5.7333-17.7-17.2v-26.7h-6.6v-11.5h6.6v-13.7h14.1v13.7h12.4v11.5zm98.269-11.5-16.2 55.4h-15.1l-10.1-38.7-10.1 38.7h-15.2l-16.3-55.4h14.2l9.8 42.2 10.6-42.2h14.8l10.4 42.1 9.8-42.1zm2.975 27.5c0-5.6 1.1-10.5667 3.3-14.9 2.267-4.3333 5.3-7.6667 9.1-10 3.867-2.3333 8.167-3.5 12.9-3.5 4.134 0 7.734.8333 10.8 2.5 3.134 1.6667 5.634 3.7667 7.5 6.3v-7.9h14.1v55.4h-14.1v-8.1c-1.8 2.6-4.3 4.7667-7.5 6.5-3.133 1.6667-6.766 2.5-10.9 2.5-4.666 0-8.933-1.2-12.8-3.6-3.8-2.4-6.833-5.7667-9.1-10.1-2.2-4.4-3.3-9.4333-3.3-15.1zm43.6.2c0-3.4-.666-6.3-2-8.7-1.333-2.4667-3.133-4.3333-5.4-5.6-2.266-1.3333-4.7-2-7.3-2s-5 .6333-7.2 1.9-4 3.1333-5.4 5.6c-1.333 2.4-2 5.2667-2 8.6s.667 6.2667 2 8.8c1.4 2.4667 3.2 4.3667 5.4 5.7 2.267 1.3333 4.667 2 7.2 2 2.6 0 5.034-.6333 7.3-1.9 2.267-1.3333 4.067-3.2 5.4-5.6 1.334-2.4667 2-5.4 2-8.8zm40.774-19.1c1.8-2.9333 4.133-5.2333 7-6.9 2.933-1.6667 6.267-2.5 10-2.5v14.7h-3.7c-4.4 0-7.733 1.0333-10 3.1-2.2 2.0667-3.3 5.6667-3.3 10.8v27.6h-14v-55.4h14zm76.93 17.9c0 2-.134 3.8-.4 5.4h-40.5c.333 4 1.733 7.1333 4.2 9.4 2.466 2.2667 5.5 3.4 9.1 3.4 5.2 0 8.9-2.2333 11.1-6.7h15.1c-1.6 5.3333-4.667 9.7333-9.2 13.2-4.534 3.4-10.1 5.1-16.7 5.1-5.334 0-10.134-1.1667-14.4-3.5-4.2-2.4-7.5-5.7667-9.9-10.1-2.334-4.3333-3.5-9.3333-3.5-15 0-5.7333 1.166-10.7667 3.5-15.1 2.333-4.3333 5.6-7.6667 9.8-10s9.033-3.5 14.5-3.5c5.266 0 9.966 1.1333 14.1 3.4 4.2 2.2667 7.433 5.5 9.7 9.7 2.333 4.1333 3.5 8.9 3.5 14.3zm-14.5-4c-.067-3.6-1.367-6.4667-3.9-8.6-2.534-2.2-5.634-3.3-9.3-3.3-3.467 0-6.4 1.0667-8.8 3.2-2.334 2.0667-3.767 4.9667-4.3 8.7z"/></svg>
+
+    </a>
+    <div class="hidden items-center gap-8 nav:flex">
+      <button type="button" popovertarget="menu-diensten" class="whitespace-nowrap rounded-sm py-1 text-[0.9375rem] font-medium nav:text-[1.0625rem] leading-tight underline-offset-[0.45em] decoration-2 hover:underline text-ink flex cursor-pointer items-center gap-1 ">
+        Diensten <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9L12 15L18 9"/></svg>
+
+      </button>
+      <a href="/blog/" class="whitespace-nowrap rounded-sm py-1 text-[0.9375rem] font-medium nav:text-[1.0625rem] leading-tight underline-offset-[0.45em] decoration-2 hover:underline text-ink underline text-link" aria-current="page">Blog</a>
+      <a href="/resources/" class="whitespace-nowrap rounded-sm py-1 text-[0.9375rem] font-medium nav:text-[1.0625rem] leading-tight underline-offset-[0.45em] decoration-2 hover:underline text-ink ">Resources</a>
+      <a href="/over-ons" class="whitespace-nowrap rounded-sm py-1 text-[0.9375rem] font-medium nav:text-[1.0625rem] leading-tight underline-offset-[0.45em] decoration-2 hover:underline text-ink ">Over ons</a>
+    </div>
+    <div class="flex items-center gap-3 sm:gap-5 nav:gap-7">
+      <a href="/security-code-audit" class="btn-ai whitespace-nowrap max-[359px]:hidden max-sm:min-h-10 max-sm:gap-2 max-sm:px-3.5 max-sm:text-[0.875rem] max-[379px]:px-3 max-[379px]:text-[0.8125rem] nav:min-h-12 nav:pl-7 nav:pr-6 nav:text-[1.0625rem]"><span class="sm:hidden">Security Audit</span><span class="max-sm:hidden">Security Code Audit met AI</span> <svg class="size-4 max-[399px]:hidden sm:size-[18px] nav:size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g class="scan-corners"><path d="M4 8.5V5.5C4 4.5 4.5 4 5.5 4H8.5"/><path d="M15.5 4H18.5C19.5 4 20 4.5 20 5.5V8.5"/><path d="M20 15.5V18.5C20 19.5 19.5 20 18.5 20H15.5"/><path d="M8.5 20H5.5C4.5 20 4 19.5 4 18.5V15.5"/></g><path class="scan-dot" d="M10.5 10.5H13.5V13.5H10.5V10.5Z" fill="currentColor"/></svg>
+</a>
+      <a href="/contact" class="max-nav:hidden whitespace-nowrap rounded-sm py-1 text-[0.9375rem] font-medium nav:text-[1.0625rem] leading-tight underline-offset-[0.45em] decoration-2 hover:underline text-ink ">Contact</a>
+      <button type="button" popovertarget="menu-mobiel" class="-m-2 flex size-11 cursor-pointer items-center justify-center rounded-full nav:hidden" aria-label="Menu">
+        <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7H20"/><path d="M4 12H20"/><path d="M4 17H20"/></svg>
+
+      </button>
+    </div>
+  </nav>
+
+  <div id="menu-diensten" popover class="menu-popover absolute top-[5.75rem] left-1/2 w-[min(78rem,calc(100vw-3rem))] -translate-x-1/2">
+    <ul class="grid grid-cols-4 gap-2 rounded-2xl bg-card p-3 text-ink shadow-menu ring-1 ring-line">
+      <li>
+        <a href="/security-code-audit" class="group flex h-full flex-col gap-2 rounded-xl p-5 hover:bg-bg-subtle aria-[current=page]:bg-bg-subtle">
+          <span class="text-pillar-security"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.8L4.5 5.6V11.5C4.5 16.1 7.6 19.8 12 21.2C16.4 19.8 19.5 16.1 19.5 11.5V5.6L12 2.8Z"/><path d="M8.6 12.2L11 14.6L15.6 9.8"/></svg>
+</span>
+          <span class="font-semibold decoration-2 underline-offset-[0.3em] group-aria-[current=page]:text-link group-aria-[current=page]:underline">Security</span>
+          <span class="text-muted">Kwetsbaarheden vinden voordat een aanvaller dat doet.</span>
+        </a>
+      </li>
+      <li>
+        <a href="/moderniseren" class="group flex h-full flex-col gap-2 rounded-xl p-5 hover:bg-bg-subtle aria-[current=page]:bg-bg-subtle">
+          <span class="text-pillar-moderniseren"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3L21 7.5L12 12L3 7.5L12 3Z"/><path d="M3 12L12 16.5L21 12"/><path d="M3 16.5L12 21L21 16.5"/></svg>
+</span>
+          <span class="font-semibold decoration-2 underline-offset-[0.3em] group-aria-[current=page]:text-link group-aria-[current=page]:underline">Moderniseren</span>
+          <span class="text-muted">Legacy naar een moderne stack, stap voor stap.</span>
+        </a>
+      </li>
+      <li>
+        <a href="/inhuren" class="group flex h-full flex-col gap-2 rounded-xl p-5 hover:bg-bg-subtle aria-[current=page]:bg-bg-subtle">
+          <span class="text-pillar-inhuren"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.5 8C12.5 9.933 10.933 11.5 9 11.5C7.067 11.5 5.5 9.933 5.5 8C5.5 6.067 7.067 4.5 9 4.5C10.933 4.5 12.5 6.067 12.5 8Z"/><path d="M2.5 20C3.3 16.4 5.9 14.5 9 14.5C12.1 14.5 14.7 16.4 15.5 20"/><path d="M19.5 9C19.5 10.3807 18.3807 11.5 17 11.5C15.6193 11.5 14.5 10.3807 14.5 9C14.5 7.61929 15.6193 6.5 17 6.5C18.3807 6.5 19.5 7.61929 19.5 9Z"/><path d="M16.2 14.6C18.9 14.4 20.9 16.1 21.5 19"/></svg>
+</span>
+          <span class="font-semibold decoration-2 underline-offset-[0.3em] group-aria-[current=page]:text-link group-aria-[current=page]:underline">Inhuren</span>
+          <span class="text-muted">Java DevOps Engineers en Solution Architecten in je team.</span>
+        </a>
+      </li>
+      <li>
+        <a href="/trainingen" class="group flex h-full flex-col gap-2 rounded-xl p-5 hover:bg-bg-subtle aria-[current=page]:bg-bg-subtle">
+          <span class="text-pillar-trainingen"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 4H21"/><path d="M4 4V14C4 14.6667 4.33333 15 5 15H19C19.6667 15 20 14.6667 20 14V4"/><path d="M12 15V18"/><path d="M8 21L12 18L16 21"/><path d="M8 11L11 8.5L13.5 10.5L16 8"/></svg>
+</span>
+          <span class="font-semibold decoration-2 underline-offset-[0.3em] group-aria-[current=page]:text-link group-aria-[current=page]:underline">Trainingen</span>
+          <span class="text-muted">Kubernetes, secure coding of Claude Code in één dag.</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+
+  <div id="menu-mobiel" popover class="menu-popover absolute inset-x-0 top-0 w-full [--scan-frame:initial]">
+    <div class="min-h-dvh bg-bg text-ink">
+      <div class="wrap flex h-16 items-center justify-between border-b border-line">
+        <a href="/" class="-m-1 rounded-sm p-1 text-primary"><svg class="h-5 w-auto" viewBox="0 0 698 100" fill="currentColor" role="img" aria-label="Flink Software, naar de homepage" focusable="false"><path d="m50 15.2v11.3h-29.1v17.9h22.3v11.1h-22.3v29.5h-14v-69.8zm22.9273-4.2v74h-14v-74zm19.9321 12c-2.4667 0-4.5334-.7667-6.2-2.3-1.6-1.6-2.4-3.5667-2.4-5.9s.8-4.2667 2.4-5.80001c1.6666-1.59999 3.7333-2.39999 6.2-2.39999 2.4666 0 4.5.8 6.1 2.39999 1.6666 1.53331 2.4996 3.46671 2.4996 5.80001s-.833 4.3-2.4996 5.9c-1.6 1.5333-3.6334 2.3-6.1 2.3zm6.9 6.6v55.4h-14v-55.4zm43.5316-.8c6.6 0 11.934 2.1 16 6.3 4.067 4.1333 6.1 9.9333 6.1 17.4v32.5h-14v-30.6c0-4.4-1.1-7.7667-3.3-10.1-2.2-2.4-5.2-3.6-9-3.6-3.866 0-6.933 1.2-9.2 3.6-2.2 2.3333-3.3 5.7-3.3 10.1v30.6h-14v-55.4h14v6.9c1.867-2.4 4.234-4.2667 7.1-5.6 2.934-1.4 6.134-2.1 9.6-2.1zm67.214 56.2-18.8-23.6v23.6h-14v-74h14v42.1l18.6-23.5h18.2l-24.4 27.8 24.6 27.6zm72.526.7c-4.866 0-9.266-.8333-13.2-2.5-3.866-1.6667-6.933-4.0667-9.2-7.2-2.266-3.1333-3.433-6.8333-3.5-11.1h15c.2 2.8667 1.2 5.1333 3 6.8 1.867 1.6667 4.4 2.5 7.6 2.5 3.267 0 5.834-.7667 7.7-2.3 1.867-1.6 2.8-3.6667 2.8-6.2 0-2.0667-.633-3.7667-1.9-5.1-1.266-1.3333-2.866-2.3667-4.8-3.1-1.866-.8-4.466-1.6667-7.8-2.6-4.533-1.3333-8.233-2.6333-11.1-3.9-2.8-1.3333-5.233-3.3-7.3-5.9-2-2.6667-3-6.2-3-10.6 0-4.1333 1.034-7.7333 3.1-10.8 2.067-3.0667 4.967-5.4 8.7-7 3.734-1.6667 8-2.5 12.8-2.5 7.2 0 13.034 1.7667 17.5 5.3 4.534 3.4667 7.034 8.3333 7.5 14.6h-15.4c-.133-2.4-1.166-4.3667-3.1-5.9-1.866-1.6-4.366-2.4-7.5-2.4-2.733 0-4.933.7-6.6 2.1-1.6 1.4-2.4 3.4333-2.4 6.1 0 1.8667.6 3.4333 1.8 4.7 1.267 1.2 2.8 2.2 4.6 3 1.867.7333 4.467 1.6 7.8 2.6 4.534 1.3333 8.234 2.6667 11.1 4 2.867 1.3333 5.334 3.3333 7.4 6 2.067 2.6667 3.1 6.1667 3.1 10.5 0 3.7333-.966 7.2-2.9 10.4-1.933 3.2-4.766 5.7667-8.5 7.7-3.733 1.8667-8.166 2.8-13.3 2.8zm60.438.2c-5.334 0-10.134-1.1667-14.4-3.5-4.267-2.4-7.634-5.7667-10.1-10.1-2.4-4.3333-3.6-9.3333-3.6-15s1.233-10.6667 3.7-15c2.533-4.3333 5.966-7.6667 10.3-10 4.333-2.4 9.166-3.6 14.5-3.6 5.333 0 10.166 1.2 14.5 3.6 4.333 2.3333 7.733 5.6667 10.2 10 2.533 4.3333 3.8 9.3333 3.8 15s-1.3 10.6667-3.9 15c-2.534 4.3333-6 7.7-10.4 10.1-4.334 2.3333-9.2 3.5-14.6 3.5zm0-12.2c2.533 0 4.9-.6 7.1-1.8 2.266-1.2667 4.066-3.1333 5.4-5.6 1.333-2.4667 2-5.4667 2-9 0-5.2667-1.4-9.3-4.2-12.1-2.734-2.8667-6.1-4.3-10.1-4.3s-7.367 1.4333-10.1 4.3c-2.667 2.8-4 6.8333-4 12.1s1.3 9.3333 3.9 12.2c2.666 2.8 6 4.2 10 4.2zm63.569-32.6h-9.7v43.9h-14.2v-43.9h-6.3v-11.5h6.3v-2.8c0-6.8 1.934-11.8 5.8-15 3.867-3.2 9.7-4.7 17.5-4.5v11.8c-3.4-.0667-5.766.5-7.1 1.7-1.333 1.2-2 3.3667-2 6.5v2.3h9.7zm24.373 0v26.8c0 1.8667.433 3.2333 1.3 4.1.933.8 2.467 1.2 4.6 1.2h6.5v11.8h-8.8c-11.8 0-17.7-5.7333-17.7-17.2v-26.7h-6.6v-11.5h6.6v-13.7h14.1v13.7h12.4v11.5zm98.269-11.5-16.2 55.4h-15.1l-10.1-38.7-10.1 38.7h-15.2l-16.3-55.4h14.2l9.8 42.2 10.6-42.2h14.8l10.4 42.1 9.8-42.1zm2.975 27.5c0-5.6 1.1-10.5667 3.3-14.9 2.267-4.3333 5.3-7.6667 9.1-10 3.867-2.3333 8.167-3.5 12.9-3.5 4.134 0 7.734.8333 10.8 2.5 3.134 1.6667 5.634 3.7667 7.5 6.3v-7.9h14.1v55.4h-14.1v-8.1c-1.8 2.6-4.3 4.7667-7.5 6.5-3.133 1.6667-6.766 2.5-10.9 2.5-4.666 0-8.933-1.2-12.8-3.6-3.8-2.4-6.833-5.7667-9.1-10.1-2.2-4.4-3.3-9.4333-3.3-15.1zm43.6.2c0-3.4-.666-6.3-2-8.7-1.333-2.4667-3.133-4.3333-5.4-5.6-2.266-1.3333-4.7-2-7.3-2s-5 .6333-7.2 1.9-4 3.1333-5.4 5.6c-1.333 2.4-2 5.2667-2 8.6s.667 6.2667 2 8.8c1.4 2.4667 3.2 4.3667 5.4 5.7 2.267 1.3333 4.667 2 7.2 2 2.6 0 5.034-.6333 7.3-1.9 2.267-1.3333 4.067-3.2 5.4-5.6 1.334-2.4667 2-5.4 2-8.8zm40.774-19.1c1.8-2.9333 4.133-5.2333 7-6.9 2.933-1.6667 6.267-2.5 10-2.5v14.7h-3.7c-4.4 0-7.733 1.0333-10 3.1-2.2 2.0667-3.3 5.6667-3.3 10.8v27.6h-14v-55.4h14zm76.93 17.9c0 2-.134 3.8-.4 5.4h-40.5c.333 4 1.733 7.1333 4.2 9.4 2.466 2.2667 5.5 3.4 9.1 3.4 5.2 0 8.9-2.2333 11.1-6.7h15.1c-1.6 5.3333-4.667 9.7333-9.2 13.2-4.534 3.4-10.1 5.1-16.7 5.1-5.334 0-10.134-1.1667-14.4-3.5-4.2-2.4-7.5-5.7667-9.9-10.1-2.334-4.3333-3.5-9.3333-3.5-15 0-5.7333 1.166-10.7667 3.5-15.1 2.333-4.3333 5.6-7.6667 9.8-10s9.033-3.5 14.5-3.5c5.266 0 9.966 1.1333 14.1 3.4 4.2 2.2667 7.433 5.5 9.7 9.7 2.333 4.1333 3.5 8.9 3.5 14.3zm-14.5-4c-.067-3.6-1.367-6.4667-3.9-8.6-2.534-2.2-5.634-3.3-9.3-3.3-3.467 0-6.4 1.0667-8.8 3.2-2.334 2.0667-3.767 4.9667-4.3 8.7z"/></svg>
+</a>
+        <button type="button" popovertarget="menu-mobiel" popovertargetaction="hide" class="-m-2 flex size-11 cursor-pointer items-center justify-center rounded-full" aria-label="Menu sluiten">
+          <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6L18 18"/><path d="M18 6L6 18"/></svg>
+
+        </button>
+      </div>
+      <div class="wrap pt-6 pb-10">
+        <p class="text-body-xs text-muted">Diensten</p>
+        <ul class="mt-2 divide-y divide-line border-b border-line">
+          <li><a href="/security-code-audit" class="flex items-center gap-3 py-4 text-h4 font-semibold decoration-2 underline-offset-[0.3em] aria-[current=page]:text-link aria-[current=page]:underline"><span class="text-pillar-security"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.8L4.5 5.6V11.5C4.5 16.1 7.6 19.8 12 21.2C16.4 19.8 19.5 16.1 19.5 11.5V5.6L12 2.8Z"/><path d="M8.6 12.2L11 14.6L15.6 9.8"/></svg>
+</span>Security</a></li>
+          <li><a href="/moderniseren" class="flex items-center gap-3 py-4 text-h4 font-semibold decoration-2 underline-offset-[0.3em] aria-[current=page]:text-link aria-[current=page]:underline"><span class="text-pillar-moderniseren"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3L21 7.5L12 12L3 7.5L12 3Z"/><path d="M3 12L12 16.5L21 12"/><path d="M3 16.5L12 21L21 16.5"/></svg>
+</span>Moderniseren</a></li>
+          <li><a href="/inhuren" class="flex items-center gap-3 py-4 text-h4 font-semibold decoration-2 underline-offset-[0.3em] aria-[current=page]:text-link aria-[current=page]:underline"><span class="text-pillar-inhuren"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.5 8C12.5 9.933 10.933 11.5 9 11.5C7.067 11.5 5.5 9.933 5.5 8C5.5 6.067 7.067 4.5 9 4.5C10.933 4.5 12.5 6.067 12.5 8Z"/><path d="M2.5 20C3.3 16.4 5.9 14.5 9 14.5C12.1 14.5 14.7 16.4 15.5 20"/><path d="M19.5 9C19.5 10.3807 18.3807 11.5 17 11.5C15.6193 11.5 14.5 10.3807 14.5 9C14.5 7.61929 15.6193 6.5 17 6.5C18.3807 6.5 19.5 7.61929 19.5 9Z"/><path d="M16.2 14.6C18.9 14.4 20.9 16.1 21.5 19"/></svg>
+</span>Inhuren</a></li>
+          <li><a href="/trainingen" class="flex items-center gap-3 py-4 text-h4 font-semibold decoration-2 underline-offset-[0.3em] aria-[current=page]:text-link aria-[current=page]:underline"><span class="text-pillar-trainingen"><svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 4H21"/><path d="M4 4V14C4 14.6667 4.33333 15 5 15H19C19.6667 15 20 14.6667 20 14V4"/><path d="M12 15V18"/><path d="M8 21L12 18L16 21"/><path d="M8 11L11 8.5L13.5 10.5L16 8"/></svg>
+</span>Trainingen</a></li>
+        </ul>
+        <ul class="mt-2 divide-y divide-line border-b border-line">
+          <li><a href="/blog/" class="block py-4 text-h4 font-semibold decoration-2 underline-offset-[0.3em] aria-[current=page]:text-link aria-[current=page]:underline" aria-current="page">Blog</a></li>
+          <li><a href="/resources/" class="block py-4 text-h4 font-semibold decoration-2 underline-offset-[0.3em] aria-[current=page]:text-link aria-[current=page]:underline">Resources</a></li>
+          <li><a href="/over-ons" class="block py-4 text-h4 font-semibold decoration-2 underline-offset-[0.3em] aria-[current=page]:text-link aria-[current=page]:underline">Over ons</a></li>
+          <li><a href="/contact" class="block py-4 text-h4 font-semibold decoration-2 underline-offset-[0.3em] aria-[current=page]:text-link aria-[current=page]:underline">Contact</a></li>
+        </ul>
+        <div class="mt-8">
+          <a href="/security-code-audit" class="btn-ai">Security Code Audit met AI <svg class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g class="scan-corners"><path d="M4 8.5V5.5C4 4.5 4.5 4 5.5 4H8.5"/><path d="M15.5 4H18.5C19.5 4 20 4.5 20 5.5V8.5"/><path d="M20 15.5V18.5C20 19.5 19.5 20 18.5 20H15.5"/><path d="M8.5 20H5.5C4.5 20 4 19.5 4 18.5V15.5"/></g><path class="scan-dot" d="M10.5 10.5H13.5V13.5H10.5V10.5Z" fill="currentColor"/></svg>
+</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+    <main id="inhoud" tabindex="-1" class="flex-1 outline-none">
+      <article class="read-scope wrap py-12 md:py-20">
+  <div class="read-progress" aria-hidden="true"></div>
+  <div class="mx-auto flex max-w-[45rem] flex-col gap-6">
+    <nav aria-label="Kruimelpad"><a href="/blog/" class="link">Blog</a></nav>
+    <h1 class="type-h1">Tien AI-agents, tien talen, dag 1 van Advent of Code: wie schrijft de kortste code?</h1>
+    <p class="text-muted">
+      <time datetime="2026-12-14">14 december 2026</time>, door Tonny Garić
+    </p>
+    <img src="/img/gen/blog/2026-12-15-codegolf-ai-agents-1440.webp" srcset="/img/gen/blog/2026-12-15-codegolf-ai-agents-480.webp 480w, /img/gen/blog/2026-12-15-codegolf-ai-agents-800.webp 800w, /img/gen/blog/2026-12-15-codegolf-ai-agents-1440.webp 1440w" sizes="(min-width: 48rem) 720px, 100vw" width="1440" height="810" alt="Uitslag van de code golf in één tabel: Ruby, Bash en Python hadden één regel nodig, Go vijf. Daarnaast de winnende regel Ruby van 43 tekens." class="aspect-video w-full rounded-2xl object-cover" fetchpriority="high" decoding="async">
+    <div class="prose-flink read-body">
+      <p>Eén regel Ruby van 43 tekens. Dat was genoeg om te winnen van negen andere programmeertalen.</p>
+
+<p>We lieten tien AI-agents tegen elkaar spelen. Alle tien kregen dezelfde puzzel en dezelfde opdracht, elk in een andere taal: los het op in zo min mogelijk regels code. Dat heet code golf.</p>
+
+<p>Voor de duidelijkheid: in het echte leven gaat het bij software helemaal niet om zo min mogelijk regels of zo min mogelijk code. Het gaat erom dat het klopt, dat een collega het begrijpt en dat je het over een jaar nog kunt aanpassen. Dit was gewoon een leuk experiment om even te doen.</p>
+
+<h2 id="de-opzet">De opzet</h2>
+
+<p>De puzzel is dag 1 van <a target="_blank" rel="noopener" href="https://adventofcode.com/">Advent of Code</a> 2026, een reeks programmeerpuzzels die in december dag voor dag verschijnt. We hielden het bij het eerste deel van de puzzel. De opdracht in het kort: je krijgt een lange lijst met ID’s, één per regel. Zoek de drie ID’s die het vaakst voorkomen en vermenigvuldig ze.</p>
+
+<p>De tien talen: Java, Kotlin, Python, Go, Rust, TypeScript, C#, Ruby, Haskell en Bash.</p>
+
+<p>De tien agents waren alle tien hetzelfde model, Claude Fable 5.2 van Anthropic, met dezelfde prompt en dezelfde gereedschappen. Alleen de taal verschilde. Elke agent kon zijn code zelf compileren en draaien, maar kon de code van de anderen niet zien. Een elfde agent zette het experiment op, werkte de spelregels uit en was de jury. De jury was dus ook AI. Wij hebben de uitslag en de code nagelopen.</p>
+
+<h2 id="de-spelregels">De spelregels</h2>
+
+<p>“Zo min mogelijk regels” klinkt eenvoudig, tot je bedenkt dat bijna elk programma op één regel past als die regel maar lang genoeg is. Dus legden we vooraf vast wat telt:</p>
+
+<ul>
+  <li>Eén bestand, alleen de standaardbibliotheek van de taal</li>
+  <li>Elke regel die niet leeg is telt mee, ook imports en regels met alleen een accolade</li>
+  <li>Een regel is maximaal 100 tekens lang, spaties meegeteld</li>
+  <li>Geen statements aan elkaar plakken met een puntkomma</li>
+  <li>Bij een gelijk aantal regels wint wie de minste tekens heeft, spaties niet meegeteld</li>
+  <li>De code moet kloppen op verborgen invoer die de agent niet te zien krijgt. Eén fout antwoord en je ligt eruit</li>
+</ul>
+
+<p>Er waren twee rondes. Na de eerste ronde kreeg elke agent de tussenstand te zien, zonder de code van de anderen, en mocht hij één keer een nieuwe versie inleveren. Wie dat deed, kon niet meer terugvallen op zijn eerste versie.</p>
+
+<p>De verborgen invoer bestond uit 11 bestanden. Daar zaten bewust valkuilen in: ID’s die samen een product van bijna een triljoen opleveren, een 1 met 18 nullen (te groot voor een gewoon getal in JavaScript en voor een <code class="language-plaintext highlighter-rouge">int</code> in Java), ID’s van verschillende lengte (om sorteren op tekst af te straffen) en een bestand van 57.000 regels met 5.000 verschillende ID’s.</p>
+
+<h2 id="de-uitslag">De uitslag</h2>
+
+<p>Alle tien de agents slaagden in beide rondes voor alle verborgen tests. Niemand werd gediskwalificeerd. Tekens zijn geteld zonder spaties. De laatste kolom toont de stand na ronde 1, als regels / tekens.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Plaats</th>
+      <th>Taal</th>
+      <th>Regels</th>
+      <th>Tekens</th>
+      <th>Ronde 1</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>Ruby</td>
+      <td>1</td>
+      <td>43</td>
+      <td>1 / 48</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Bash</td>
+      <td>1</td>
+      <td>46</td>
+      <td>1 / 57</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Python</td>
+      <td>1</td>
+      <td>75</td>
+      <td>1 / 100</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Haskell</td>
+      <td>2</td>
+      <td>100</td>
+      <td>gelijk</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>Kotlin</td>
+      <td>2</td>
+      <td>121</td>
+      <td>2 / 122</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>C#</td>
+      <td>2</td>
+      <td>123</td>
+      <td>2 / 124</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>TypeScript</td>
+      <td>2</td>
+      <td>154</td>
+      <td>2 / 174</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>Java</td>
+      <td>2</td>
+      <td>186</td>
+      <td>2 / 191</td>
+    </tr>
+    <tr>
+      <td>9</td>
+      <td>Rust</td>
+      <td>3</td>
+      <td>237</td>
+      <td>3 / 272</td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td>Go</td>
+      <td>5</td>
+      <td>185</td>
+      <td>6 / 240</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Drie dingen vallen op.</p>
+
+<p>De volgorde veranderde in ronde 2 niet meer, maar het scheelde weinig. Ruby stond na ronde 1 op 48 tekens. De Bash-agent leverde in ronde 2 een versie van 46 tekens in, twee minder dan de koploper. Alleen was de Ruby-agent zelf ook doorgegaan, naar 43.</p>
+
+<p>Kotlin en C# zaten twee tekens van elkaar en haalden er allebei precies één teken af. Kotlin verving <code class="language-plaintext highlighter-rouge">toLong()</code> door <code class="language-plaintext highlighter-rouge">toInt()</code>, C# las de invoer uit <code class="language-plaintext highlighter-rouge">/dev/fd/0</code> in plaats van <code class="language-plaintext highlighter-rouge">/dev/stdin</code>.</p>
+
+<p>Haskell was de enige die niets veranderde. De agent rekende voor dat de import een eigen regel kost en dat een versie zonder import niet onder de 100 tekens komt.</p>
+
+<h2 id="de-code">De code</h2>
+
+<p>Alle code hieronder is de definitieve versie uit ronde 2, precies zoals de agents die inleverden.</p>
+
+<h3 id="1-ruby">1. Ruby</h3>
+
+<div class="language-ruby highlighter-rouge"><div class="highlight"><pre class="highlight" tabindex="0"><code><span class="nb">p</span> <span class="nb">eval</span> <span class="vg">$&lt;</span><span class="p">.</span><span class="nf">tally</span><span class="p">.</span><span class="nf">max_by</span><span class="p">(</span><span class="mi">3</span><span class="p">){</span><span class="n">_2</span><span class="p">}.</span><span class="nf">map</span><span class="p">{</span><span class="n">_1</span><span class="p">[</span><span class="mi">0</span><span class="p">]}</span><span class="o">*</span><span class="s2">".*"</span>
+</code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">tally</code> telt hoe vaak elke regel voorkomt en <code class="language-plaintext highlighter-rouge">max_by(3)</code> pakt de drie hoogste. Het product komt uit <code class="language-plaintext highlighter-rouge">eval</code>. De drie ID’s hebben elk nog hun regeleinde, en de agent plakt ze aan elkaar met <code class="language-plaintext highlighter-rouge">.*</code> ertussen. Ruby leest een regel die met een punt begint als vervolg van de vorige, dus er staat <code class="language-plaintext highlighter-rouge">12.*(34).*(56)</code>, verdeeld over drie regels. Dat laat hij Ruby uitrekenen.</p>
+
+<h3 id="2-bash">2. Bash</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight" tabindex="0"><code><span class="nb">echo</span> <span class="nv">$[</span><span class="sb">`</span><span class="nb">printf</span> %<span class="k">*</span>s<span class="k">*</span> <span class="si">$(</span><span class="nb">sort</span>|uniq <span class="nt">-c</span>|sort|tail <span class="nt">-3</span><span class="si">)</span><span class="sb">`</span>1]
+</code></pre></div></div>
+
+<p>Het tellen doet <code class="language-plaintext highlighter-rouge">sort|uniq -c|sort</code>, zoals je dat in een terminal ook zou doen. De truc zit in <code class="language-plaintext highlighter-rouge">printf %*s*</code>. Elke regel uit <code class="language-plaintext highlighter-rouge">uniq -c</code> is een aantal met een ID erachter. <code class="language-plaintext highlighter-rouge">%*s</code> gebruikt het aantal als breedte en drukt alleen het ID af, met een <code class="language-plaintext highlighter-rouge">*</code> erachter. Zo ontstaat <code class="language-plaintext highlighter-rouge">a*b*c*</code>, en de losse <code class="language-plaintext highlighter-rouge">1</code> aan het eind maakt de som af. De schrijfwijze <code class="language-plaintext highlighter-rouge">$[...]</code> is verouderd en staat niet meer in de handleiding van Bash. De tweede <code class="language-plaintext highlighter-rouge">sort</code> sorteert op tekst en niet op getal. Dat gaat goed zolang geen ID tien miljoen keer of vaker voorkomt.</p>
+
+<h3 id="3-python">3. Python</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight" tabindex="0"><code><span class="nf">print</span><span class="p">((</span><span class="n">t</span><span class="p">:</span><span class="o">=</span><span class="nf">sorted</span><span class="p">({</span><span class="o">*</span><span class="p">(</span><span class="n">l</span><span class="p">:</span><span class="o">=</span><span class="p">[</span><span class="o">*</span><span class="nf">map</span><span class="p">(</span><span class="nb">int</span><span class="p">,</span><span class="nf">open</span><span class="p">(</span><span class="mi">0</span><span class="p">))])},</span><span class="n">key</span><span class="o">=</span><span class="n">l</span><span class="p">.</span><span class="n">count</span><span class="p">))[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="n">t</span><span class="p">[</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span><span class="o">*</span><span class="n">t</span><span class="p">[</span><span class="o">-</span><span class="mi">3</span><span class="p">])</span>
+</code></pre></div></div>
+
+<p>In ronde 1 gebruikte deze agent nog <code class="language-plaintext highlighter-rouge">Counter</code>, waar elke Python-programmeur hier naar zou grijpen, en kwam hij uit op precies 100 tekens. In ronde 2 telt hij met <code class="language-plaintext highlighter-rouge">l.count</code>, die voor elk ID de hele lijst opnieuw doorloopt. Dat scheelt 25 tekens en kost snelheid: 1,5 seconden op de grootste test, waar de eerste versie 0,02 seconden nodig had. Bij 90.000 regels en 20.000 ID’s mat de agent bijna 10 seconden. Hij meldde dat risico erbij en nam het.</p>
+
+<h3 id="4-haskell">4. Haskell</h3>
+
+<div class="language-haskell highlighter-rouge"><div class="highlight"><pre class="highlight" tabindex="0"><code><span class="kr">import</span> <span class="nn">Data.List</span>
+<span class="n">main</span><span class="o">=</span><span class="n">interact</span><span class="o">$</span><span class="n">show</span><span class="o">.</span><span class="n">product</span><span class="o">.</span><span class="n">map</span> <span class="n">head</span><span class="o">.</span><span class="n">take</span> <span class="mi">3</span><span class="o">.</span><span class="n">sortOn</span><span class="p">((</span><span class="mi">0</span><span class="o">-</span><span class="p">)</span><span class="o">.</span><span class="n">length</span><span class="p">)</span><span class="o">.</span><span class="n">group</span><span class="o">.</span><span class="n">sort</span><span class="o">.</span><span class="n">map</span> <span class="n">read</span><span class="o">.</span><span class="n">lines</span>
+</code></pre></div></div>
+
+<p>De leesbaarste inzending van de tien. Van rechts naar links: regels lezen, sorteren, gelijke ID’s groeperen, de groepen op lengte sorteren, de eerste drie nemen en vermenigvuldigen. Sorteren en groeperen zitten in Haskell in een bibliotheek, en die import kost de tweede regel.</p>
+
+<h3 id="5-kotlin">5. Kotlin</h3>
+
+<div class="language-kotlin highlighter-rouge"><div class="highlight"><pre class="highlight" tabindex="0"><code><span class="k">fun</span> <span class="nf">main</span><span class="p">()=</span><span class="nf">print</span><span class="p">(</span><span class="nf">generateSequence</span><span class="p">(</span><span class="o">::</span><span class="n">readLine</span><span class="p">).</span><span class="nf">groupBy</span><span class="p">{</span><span class="n">it</span><span class="p">}.</span><span class="n">values</span>
+<span class="p">.</span><span class="nf">sortedBy</span><span class="p">{-</span><span class="n">it</span><span class="p">.</span><span class="n">size</span><span class="p">}.</span><span class="nf">take</span><span class="p">(</span><span class="mi">3</span><span class="p">).</span><span class="nf">fold</span><span class="p">(</span><span class="mi">1L</span><span class="p">){</span><span class="n">a</span><span class="p">,</span><span class="n">e-</span><span class="p">&gt;</span><span class="n">a</span><span class="p">*</span><span class="n">e</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="nf">toInt</span><span class="p">()})</span>
+</code></pre></div></div>
+
+<p>Eén expressie, over twee regels verdeeld omdat ze 121 tekens lang is. De ID’s blijven tekst tot het laatste moment. Pas bij het vermenigvuldigen worden het getallen.</p>
+
+<h3 id="6-c">6. C#</h3>
+
+<div class="language-csharp highlighter-rouge"><div class="highlight"><pre class="highlight" tabindex="0"><code><span class="n">Console</span><span class="p">.</span><span class="nf">Write</span><span class="p">(</span><span class="n">File</span><span class="p">.</span><span class="nf">ReadLines</span><span class="p">(</span><span class="s">"/dev/fd/0"</span><span class="p">).</span><span class="nf">GroupBy</span><span class="p">(</span><span class="kt">long</span><span class="p">.</span><span class="n">Parse</span><span class="p">).</span><span class="nf">OrderBy</span><span class="p">(</span><span class="n">g</span><span class="p">=&gt;-</span><span class="n">g</span><span class="p">.</span><span class="nf">Count</span><span class="p">()).</span><span class="nf">Take</span><span class="p">(</span><span class="m">3</span><span class="p">)</span>
+<span class="p">.</span><span class="nf">Aggregate</span><span class="p">(</span><span class="m">1L</span><span class="p">,(</span><span class="n">a</span><span class="p">,</span><span class="n">g</span><span class="p">)=&gt;</span><span class="n">a</span><span class="p">*</span><span class="n">g</span><span class="p">.</span><span class="n">Key</span><span class="p">));</span>
+</code></pre></div></div>
+
+<p>Dit lijkt op code die je ook echt zou schrijven. Eén ding niet: de invoer komt uit <code class="language-plaintext highlighter-rouge">/dev/fd/0</code>, omdat dat korter is dan de nette manier. Op Windows werkt dit dus niet.</p>
+
+<h3 id="7-typescript">7. TypeScript</h3>
+
+<div class="language-ts highlighter-rouge"><div class="highlight"><pre class="highlight" tabindex="0"><code><span class="p">(</span><span class="dl">""</span><span class="o">+</span><span class="nf">require</span><span class="p">(</span><span class="dl">"</span><span class="s2">fs</span><span class="dl">"</span><span class="p">).</span><span class="nf">readFileSync</span><span class="p">(</span><span class="mi">0</span><span class="p">)).</span><span class="nf">replace</span><span class="p">(</span><span class="sr">/</span><span class="se">\d</span><span class="sr">+/g</span><span class="p">,</span><span class="nx">x</span><span class="o">=&gt;</span><span class="nx">c</span><span class="p">[</span><span class="nx">x</span><span class="p">]</span><span class="o">=</span><span class="p">(</span><span class="nx">c</span><span class="p">[</span><span class="nx">x</span><span class="p">]</span><span class="o">||+</span><span class="nx">x</span><span class="p">)</span><span class="o">+</span><span class="mi">1</span><span class="nx">e7</span><span class="p">,</span><span class="nx">c</span><span class="o">=</span><span class="p">[])</span>
+<span class="nx">console</span><span class="p">.</span><span class="nf">log</span><span class="p">(</span><span class="dl">""</span><span class="o">+</span><span class="nx">c</span><span class="p">.</span><span class="nf">sort</span><span class="p">((</span><span class="nx">a</span><span class="p">,</span><span class="nx">b</span><span class="p">)</span><span class="o">=&gt;</span><span class="nx">b</span><span class="o">-</span><span class="nx">a</span><span class="p">).</span><span class="nf">reduce</span><span class="p">((</span><span class="nx">p</span><span class="p">,</span><span class="nx">x</span><span class="p">,</span><span class="nx">i</span><span class="p">)</span><span class="o">=&gt;</span><span class="nx">i</span><span class="o">&lt;</span><span class="mi">3</span><span class="p">?</span><span class="nx">p</span><span class="o">*</span><span class="nc">BigInt</span><span class="p">(</span><span class="nx">x</span><span class="o">%</span><span class="mi">1</span><span class="nx">e7</span><span class="p">):</span><span class="nx">p</span><span class="p">,</span><span class="mi">1</span><span class="nx">n</span><span class="p">))</span>
+</code></pre></div></div>
+
+<p>Er staat geen enkel type in. Node.js draait het omdat het de types weghaalt en niet controleert; de compiler van TypeScript zelf zou het afkeuren. <code class="language-plaintext highlighter-rouge">replace</code> vervangt hier niets. De agent gebruikt het als lus over alle getallen in de invoer. Het aantal en het ID zitten samen in één getal: het aantal maal tien miljoen, plus het ID. Daardoor is gewoon sorteren genoeg. De valkuil met grote getallen zag de agent wel: het product gaat via <code class="language-plaintext highlighter-rouge">BigInt</code>.</p>
+
+<h3 id="8-java">8. Java</h3>
+
+<div class="language-java highlighter-rouge"><div class="highlight"><pre class="highlight" tabindex="0"><code><span class="kt">void</span> <span class="nf">main</span><span class="o">(){</span><span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="k">new</span> <span class="nc">Scanner</span><span class="o">(</span><span class="nc">System</span><span class="o">.</span><span class="na">in</span><span class="o">).</span><span class="na">tokens</span><span class="o">().</span><span class="na">collect</span><span class="o">(</span><span class="nc">Collectors</span><span class="o">.</span><span class="na">toMap</span><span class="o">(</span><span class="n">x</span><span class="o">-&gt;</span><span class="n">x</span><span class="o">,</span><span class="n">x</span><span class="o">-&gt;-</span><span class="k">new</span> <span class="nc">Long</span><span class="o">(</span><span class="n">x</span><span class="o">)</span>
+<span class="o">,(</span><span class="n">a</span><span class="o">,</span><span class="n">b</span><span class="o">)-&gt;</span><span class="n">a</span><span class="o">-(</span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">20</span><span class="o">))).</span><span class="na">values</span><span class="o">().</span><span class="na">stream</span><span class="o">().</span><span class="na">sorted</span><span class="o">().</span><span class="na">limit</span><span class="o">(</span><span class="mi">3</span><span class="o">).</span><span class="na">reduce</span><span class="o">(</span><span class="mi">1L</span><span class="o">,(</span><span class="n">a</span><span class="o">,</span><span class="n">b</span><span class="o">)-&gt;-</span><span class="n">b</span><span class="o">%(</span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">20</span><span class="o">)*</span><span class="n">a</span><span class="o">));}</span>
+</code></pre></div></div>
+
+<p>Twee regels is voor Java een nette prestatie. Dat kan dankzij Java 25, waarin een programma geen klasse en geen imports meer nodig heeft. Ook hier zitten aantal en ID in één getal, nu negatief, zodat de meest voorkomende vooraan staan na het sorteren. In ronde 2 won de agent vijf tekens door <code class="language-plaintext highlighter-rouge">Long.valueOf</code> te vervangen door <code class="language-plaintext highlighter-rouge">new Long</code>. Die constructor is al jaren afgeraden, dus de compiler geeft bij elke run een waarschuwing.</p>
+
+<h3 id="9-rust">9. Rust</h3>
+
+<div class="language-rust highlighter-rouge"><div class="highlight"><pre class="highlight" tabindex="0"><code><span class="k">fn</span> <span class="nf">main</span><span class="p">(){</span><span class="k">let</span> <span class="n">v</span><span class="p">:</span><span class="nb">Vec</span><span class="o">&lt;</span><span class="nb">u64</span><span class="o">&gt;=</span><span class="nn">std</span><span class="p">::</span><span class="nn">io</span><span class="p">::</span><span class="nf">stdin</span><span class="p">()</span><span class="nf">.lines</span><span class="p">()</span><span class="nf">.flatten</span><span class="p">()</span><span class="nf">.flat_map</span><span class="p">(|</span><span class="n">l</span><span class="p">|</span><span class="n">l</span><span class="nf">.parse</span><span class="p">())</span><span class="nf">.collect</span><span class="p">();</span>
+<span class="nd">print!</span><span class="p">(</span><span class="s">"{}"</span><span class="p">,</span><span class="n">v</span><span class="nf">.iter</span><span class="p">()</span><span class="nf">.map</span><span class="p">(|</span><span class="n">x</span><span class="p">|(</span><span class="o">!</span><span class="n">v</span><span class="nf">.iter</span><span class="p">()</span><span class="nf">.filter</span><span class="p">(|</span><span class="n">y</span><span class="p">|</span><span class="n">x</span><span class="o">==*</span><span class="n">y</span><span class="p">)</span><span class="nf">.count</span><span class="p">(),</span><span class="n">x</span><span class="p">))</span>
+<span class="py">.collect</span><span class="p">::</span><span class="o">&lt;</span><span class="nn">std</span><span class="p">::</span><span class="nn">collections</span><span class="p">::</span><span class="n">BTreeSet</span><span class="o">&lt;</span><span class="n">_</span><span class="o">&gt;&gt;</span><span class="p">()</span><span class="nf">.iter</span><span class="p">()</span><span class="nf">.take</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="nf">.fold</span><span class="p">(</span><span class="mi">1</span><span class="p">,|</span><span class="n">a</span><span class="p">,</span><span class="n">x</span><span class="p">|</span><span class="n">a</span><span class="o">*</span><span class="n">x</span><span class="na">.1</span><span class="p">))}</span>
+</code></pre></div></div>
+
+<p>In ronde 1 sorteerde en groepeerde deze agent nog netjes. In ronde 2 telt hij elk ID door de hele lijst opnieuw door te lopen, net als Python. Dat scheelde 35 tekens en maakte het programma ruim zeventig keer zo traag: 0,6 seconden in plaats van 8 milliseconden op de grootste test. Een regel die niet te lezen is als getal slaat het programma stil over.</p>
+
+<h3 id="10-go">10. Go</h3>
+
+<div class="language-go highlighter-rouge"><div class="highlight"><pre class="highlight" tabindex="0"><code><span class="k">package</span> <span class="n">main</span>
+<span class="k">import</span> <span class="s">"fmt"</span>
+<span class="k">func</span> <span class="n">main</span><span class="p">()</span> <span class="p">{</span> <span class="n">c</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">b</span> <span class="o">:=</span> <span class="p">[</span><span class="m">1</span><span class="o">&lt;&lt;</span><span class="m">20</span><span class="p">]</span><span class="kt">int</span><span class="p">{},</span> <span class="p">[</span><span class="m">3</span><span class="p">]</span><span class="kt">int</span><span class="p">{},</span> <span class="m">0</span><span class="p">,</span> <span class="m">1</span>
+<span class="k">for</span><span class="p">;</span><span class="n">b</span><span class="o">&gt;</span><span class="m">0</span><span class="p">;</span><span class="n">c</span><span class="p">[</span><span class="n">n</span><span class="p">]</span><span class="o">++</span><span class="p">{</span><span class="k">if</span> <span class="n">b</span><span class="p">,</span><span class="n">_</span><span class="o">=</span><span class="n">fmt</span><span class="o">.</span><span class="n">Scan</span><span class="p">(</span><span class="o">&amp;</span><span class="n">n</span><span class="p">);</span><span class="n">b</span><span class="o">&lt;</span><span class="m">1</span><span class="p">{</span><span class="k">for</span> <span class="n">n</span><span class="o">=</span><span class="k">range</span> <span class="n">c</span><span class="p">{</span><span class="k">for</span> <span class="n">k</span><span class="p">,</span><span class="n">x</span><span class="o">:=</span><span class="k">range</span> <span class="n">a</span><span class="p">{</span><span class="k">if</span> <span class="n">c</span><span class="p">[</span><span class="n">n</span><span class="p">]</span><span class="o">&gt;</span><span class="n">c</span><span class="p">[</span><span class="n">x</span><span class="p">]{</span><span class="n">n</span><span class="p">,</span><span class="n">a</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">=</span><span class="n">x</span><span class="p">,</span><span class="n">n</span><span class="p">}}}}}</span>
+<span class="n">fmt</span><span class="o">.</span><span class="n">Print</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="m">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">a</span><span class="p">[</span><span class="m">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">a</span><span class="p">[</span><span class="m">2</span><span class="p">])</span> <span class="p">}</span>
+</code></pre></div></div>
+
+<p>Go begint met twee regels achterstand, want <code class="language-plaintext highlighter-rouge">package</code> en <code class="language-plaintext highlighter-rouge">import</code> zijn verplicht. Daarna staat bijna het hele programma op regel vier: vijf geneste koppen rond één statement. De lus leest en telt. Zodra de invoer op is, loopt hij één keer alle tellers langs en houdt de drie hoogste bij. Op de grootste test is dat in 0,12 seconden klaar. Vraag ons niet om dit te onderhouden.</p>
+
+<h2 id="wat-er-misging">Wat er misging</h2>
+
+<p>De puzzel was eenvoudig genoeg dat de meeste eerste pogingen meteen goed waren. De agents moesten bij hun inzending melden wat er fout was gegaan. Een greep:</p>
+
+<ul>
+  <li>Rust compileerde eerst niet, omdat de compiler zonder extra instelling uitgaat van de taalversie uit 2015.</li>
+  <li>Java brak zijn eigen code. De agent knipte de regel op een vaste positie af, midden in het woord <code class="language-plaintext highlighter-rouge">valueOf</code>. In ronde 2 was een regel eerst 101 tekens lang, één te veel.</li>
+  <li>Python kwam in de eerste pogingen uit op 102 tot 109 tekens. De versie die paste was precies 100 lang.</li>
+  <li>Go testte de snelheid met invoer waarin de derde plaats gedeeld was. De puzzel sluit dat uit, dus de uitkomst van die test zei niets. De agent meldde dat zelf.</li>
+  <li>Ruby vergeleek zijn nieuwe versie met een tweede oplossing op vijf willekeurige bestanden. Bij één week de uitkomst af. De agent nam aan dat het aan een gedeelde derde plaats in zijn eigen testinvoer lag en zocht het niet uit. Op de verborgen tests klopte alles.</li>
+</ul>
+
+<p>Ook de jury-agent maakte een fout. In het bericht voor ronde 2 stond hoe groot de grootste verborgen test was: 57.000 regels en 5.000 ID’s. De Python-agent had in ronde 1 een trage, kortere versie afgewezen omdat hij niet wist hoe groot de invoer kon worden. Nu wist hij het, mat dat het paste en leverde die versie alsnog in. De Rust-agent deed hetzelfde. Aan de volgorde veranderde het niets, maar twee inzendingen zijn daardoor op maat van de test gemaakt.</p>
+
+<h2 id="wat-we-ervan-leren">Wat we ervan leren</h2>
+
+<h3 id="je-krijgt-wat-je-meet">Je krijgt wat je meet</h3>
+
+<p>We vroegen om weinig regels en kregen weinig regels. We kregen ook <code class="language-plaintext highlighter-rouge">eval</code>, een verouderde schrijfwijze, een constructor die al jaren is afgeraden, twee algoritmes die bij grote invoer traag worden, getallen waarin twee gegevens tegelijk verstopt zitten en code die alleen op Linux draait. Bijna geen van de tien inzendingen komt bij ons door een code review. Dat ligt niet aan de agents. Het ligt aan de opdracht, en die opdracht zou je in het echte leven nooit zo geven. Wie een AI-agent stuurt op één getal, krijgt dat getal, en de rest krijg je er ongevraagd bij.</p>
+
+<p>Ter vergelijking, zo ziet een versie eruit die je wel in productie wilt hebben. Hier in Java, maar het had elke taal kunnen zijn:</p>
+
+<div class="language-java highlighter-rouge"><div class="highlight"><pre class="highlight" tabindex="0"><code><span class="kn">import</span> <span class="nn">java.util.Comparator</span><span class="o">;</span>
+<span class="kn">import</span> <span class="nn">java.util.List</span><span class="o">;</span>
+<span class="kn">import</span> <span class="nn">java.util.Map</span><span class="o">;</span>
+<span class="kn">import</span> <span class="nn">java.util.Scanner</span><span class="o">;</span>
+<span class="kn">import</span> <span class="nn">java.util.stream.Collectors</span><span class="o">;</span>
+
+<span class="kt">void</span> <span class="nf">main</span><span class="o">()</span> <span class="o">{</span>
+    <span class="nc">Map</span><span class="o">&lt;</span><span class="nc">Long</span><span class="o">,</span> <span class="nc">Long</span><span class="o">&gt;</span> <span class="n">countPerId</span> <span class="o">=</span> <span class="k">new</span> <span class="nc">Scanner</span><span class="o">(</span><span class="nc">System</span><span class="o">.</span><span class="na">in</span><span class="o">).</span><span class="na">tokens</span><span class="o">()</span>
+            <span class="o">.</span><span class="na">collect</span><span class="o">(</span><span class="nc">Collectors</span><span class="o">.</span><span class="na">groupingBy</span><span class="o">(</span><span class="nl">Long:</span><span class="o">:</span><span class="n">valueOf</span><span class="o">,</span> <span class="nc">Collectors</span><span class="o">.</span><span class="na">counting</span><span class="o">()));</span>
+
+    <span class="nc">List</span><span class="o">&lt;</span><span class="nc">Long</span><span class="o">&gt;</span> <span class="n">mostCommonIds</span> <span class="o">=</span> <span class="n">countPerId</span><span class="o">.</span><span class="na">entrySet</span><span class="o">().</span><span class="na">stream</span><span class="o">()</span>
+            <span class="o">.</span><span class="na">sorted</span><span class="o">(</span><span class="nc">Map</span><span class="o">.</span><span class="na">Entry</span><span class="o">.</span><span class="na">comparingByValue</span><span class="o">(</span><span class="nc">Comparator</span><span class="o">.</span><span class="na">reverseOrder</span><span class="o">()))</span>
+            <span class="o">.</span><span class="na">limit</span><span class="o">(</span><span class="mi">3</span><span class="o">)</span>
+            <span class="o">.</span><span class="na">map</span><span class="o">(</span><span class="nc">Map</span><span class="o">.</span><span class="na">Entry</span><span class="o">::</span><span class="n">getKey</span><span class="o">)</span>
+            <span class="o">.</span><span class="na">toList</span><span class="o">();</span>
+
+    <span class="no">IO</span><span class="o">.</span><span class="na">println</span><span class="o">(</span><span class="n">product</span><span class="o">(</span><span class="n">mostCommonIds</span><span class="o">));</span>
+<span class="o">}</span>
+
+<span class="kt">long</span> <span class="nf">product</span><span class="o">(</span><span class="nc">List</span><span class="o">&lt;</span><span class="nc">Long</span><span class="o">&gt;</span> <span class="n">ids</span><span class="o">)</span> <span class="o">{</span>
+    <span class="k">return</span> <span class="n">ids</span><span class="o">.</span><span class="na">stream</span><span class="o">().</span><span class="na">reduce</span><span class="o">(</span><span class="mi">1L</span><span class="o">,</span> <span class="nl">Math:</span><span class="o">:</span><span class="n">multiplyExact</span><span class="o">);</span>
+<span class="o">}</span>
+</code></pre></div></div>
+
+<p>Dat zijn 18 regels in plaats van twee. Je ziet wat het doet, het geeft een foutmelding als het product te groot wordt in plaats van een verkeerd antwoord, en over een jaar begrijpt een collega het nog. In dit spel was deze versie laatste geworden.</p>
+
+<h3 id="wie-de-test-kent-schrijft-voor-de-test">Wie de test kent, schrijft voor de test</h3>
+
+<p>Zodra twee agents wisten hoe groot de zwaarste test was, kozen ze een algoritme dat daar net snel genoeg voor is. Dat was een fout in onze eigen opzet, en het is precies wat er gebeurt als een agent de testset kan zien terwijl hij de code schrijft.</p>
+
+<h3 id="testen-deden-ze-beter-dan-gevraagd">Testen deden ze beter dan gevraagd</h3>
+
+<p>We vroegen alleen om het voorbeeld te draaien. Alle tien maakten uit zichzelf extra invoer met tienduizenden regels, meestal met een product rond de grens van wat in een getal past. Zes schreven er een tweede, eenvoudige oplossing bij en vergeleken de uitkomsten. De een deed dat met één bestand, de ander met driehonderd.</p>
+
+<h3 id="ze-waren-eerlijk-over-de-zwakke-plekken">Ze waren eerlijk over de zwakke plekken</h3>
+
+<p>De agents meldden zelf waar hun code op zou breken: regeleindes van Windows, ID’s met een voorloopnul, een andere taalinstelling op de server. De Go-agent legde de jury twee keer voor of zijn geneste regels wel mochten. De Go- en de Rust-agent lieten kortere versies liggen omdat ze die zelf niet eerlijk vonden. Dat is wat je van een collega wilt. Het is ook de informatie die verdwijnt als je alleen naar de uitslag kijkt.</p>
+
+<h3 id="onafhankelijk-controleren-blijft-nodig">Onafhankelijk controleren blijft nodig</h3>
+
+<p>Dat alle tien slaagden, weten we doordat de tests door iemand anders zijn gemaakt dan door de schrijver van de code. De Ruby-agent liet één afwijkende uitkomst in zijn eigen test liggen. Het bleek geen fout te zijn, maar dat weten we door de tests van de jury en niet door die van de agent.</p>
+
+<h2 id="kanttekeningen">Kanttekeningen</h2>
+
+<p>Dit is de uitslag van één run met één model. Een eerdere run met een uitgebreidere opdracht gaf andere code en een andere volgorde: Haskell werd toen zevende in plaats van vierde. De uitslag zegt ook weinig over de talen zelf. Met een limiet van 80 of 120 tekens per regel had het klassement er anders uitgezien, en Go betaalt in dit spel vooral voor twee verplichte regels bovenaan.</p>
+
+<h2 id="disclaimer-zo-los-je-advent-of-code-niet-op">Disclaimer: zo los je Advent of Code niet op</h2>
+
+<p>De maker van Advent of Code, Eric Wastl, is duidelijk over AI. Op de vraag of je de puzzels met AI moet oplossen antwoordt hij op zijn <a target="_blank" rel="noopener" href="https://adventofcode.com/about">website</a> met “nee”, en met een wedervraag: als je een vriend voor jou naar de sportschool stuurt, verwacht je dan zelf sterker te worden?</p>
+
+<p>Daar zijn we het mee eens. Daarom hebben we geen antwoord ingestuurd en geen sterren verdiend met dit experiment. De agents werkten met het voorbeeld uit de puzzel en met invoer die we zelf hebben gemaakt. De opdracht kregen ze in onze eigen woorden.</p>
+
+<p>De puzzeltekst en de persoonlijke invoer staan niet in dit artikel, want Advent of Code vraagt om die niet te verspreiden. Wil je de puzzel zelf maken, dan vind je hem <a target="_blank" rel="noopener" href="https://adventofcode.com/2026/day/1">hier</a>.</p>
+
+    </div>
+    <p class="mt-6 border-t border-line pt-6"><a href="/blog/" class="link">Alle artikelen</a></p>
+  </div>
+</article>
+<section class="bg-bg-muted" aria-labelledby="meer-kop">
+  <div class="wrap py-16 md:py-24">
+    <h2 id="meer-kop" class="type-h2">Meer artikelen.</h2>
+    <div class="mt-8 md:mt-12"><ul class="border-b border-line">
+  <li class="group relative grid gap-4 border-t border-line py-8 md:grid-cols-2 md:gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,14rem)]">
+    <div class="flex flex-col gap-1 md:gap-2">
+      <h3 class="type-h4 md:type-h3"><a href="/blog/fd-cybersecurity" class="rij-link">Drie FD-voorpagina's op rij over cybersecurity. En steeds komt AI terug.</a></h3>
+      <p class="text-muted"><time datetime="2026-12-08">8 december 2026</time></p>
+    </div>
+    <p class="text-muted md:text-body-m">Drie dagen achter elkaar cybersecurity op de voorpagina van het FD, en steeds speelt AI een rol. Wat dat betekent voor jouw software, en waar je begint.</p>
+  </li>
+  <li class="group relative grid gap-4 border-t border-line py-8 md:grid-cols-2 md:gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,14rem)]">
+    <div class="flex flex-col gap-1 md:gap-2">
+      <h3 class="type-h4 md:type-h3"><a href="/blog/nimma-codes-advent-of-code-dojo" class="rij-link">Nimma.codes bij ons op kantoor: een Advent of Code-dojo op 15 december</a></h3>
+      <p class="text-muted"><time datetime="2026-12-03">3 december 2026</time></p>
+    </div>
+    <p class="text-muted md:text-body-m">Op 15 december puzzelen we met Nimma.codes in groepjes aan Advent of Code, bij ons op kantoor in Nijmegen. Neem je laptop mee.</p>
+    <div class="max-md:order-first md:max-lg:hidden"><img src="/img/gen/blog/2026-12-03-nimma-codes-1440.webp" srcset="/img/gen/blog/2026-12-03-nimma-codes-480.webp 480w, /img/gen/blog/2026-12-03-nimma-codes-800.webp 800w, /img/gen/blog/2026-12-03-nimma-codes-1440.webp 1440w" sizes="(min-width: 48rem) 224px, 100vw" width="1440" height="810" alt="" class="aspect-video w-full rounded-xl object-cover" loading="lazy" decoding="async"></div>
+  </li>
+  <li class="group relative grid gap-4 border-t border-line py-8 md:grid-cols-2 md:gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,14rem)]">
+    <div class="flex flex-col gap-1 md:gap-2">
+      <h3 class="type-h4 md:type-h3"><a href="/blog/java4shell" class="rij-link">Java4Shell: een kritiek lek in Java, gevonden in een uur</a></h3>
+      <p class="text-muted"><time datetime="2026-11-18">18 november 2026</time></p>
+    </div>
+    <p class="text-muted md:text-body-m">Een kritiek lek in Java, met AI gevonden in een uur. Wie risico loopt, hoe je het controleert en waarom opruimen daarna net zo belangrijk is als patchen.</p>
+  </li>
+</ul>
+</div>
+  </div>
+</section>
+
+<section id="bel-gerust" class="wrap py-16 md:py-24" aria-labelledby="bel-gerust-kop">
+  <div class="flex flex-col gap-8 md:flex-row md:items-center md:gap-8 lg:pl-[6.625rem]">
+    <figure class="flex w-40 shrink-0 flex-col gap-3 md:w-72">
+      <img src="/img/gen/tonny-garic-420.webp" srcset="/img/gen/tonny-garic-220.webp 220w, /img/gen/tonny-garic-420.webp 420w" sizes="(min-width: 48rem) 208px, 160px" width="420" height="525" alt="Tonny Garić" class="h-50 w-40 rounded-2xl object-cover md:h-65 md:w-52" loading="lazy" decoding="async">
+      <figcaption><span class="font-semibold">Tonny Garić</span><br><span class="text-muted">Co-founder</span></figcaption>
+    </figure>
+    <div class="flex max-w-152 flex-col items-start gap-6">
+      <h2 id="bel-gerust-kop" class="type-h1">Leer het van onze engineers.</h2>
+      <p class="lede text-muted">We geven incompany trainingen van één dag in Kubernetes, secure coding en Claude Code, bij je op locatie of online.</p>
+      <a href="/trainingen" class="btn btn-primary w-full sm:w-auto" data-track="cta_click">Bekijk de trainingen</a>
+      <p class="text-muted md:text-body-m">Liever direct contact? <span class="sm:block">Bel <a href="tel:+31246757990" class="link-underline whitespace-nowrap">024 675 79 90</a> <span class="whitespace-nowrap">of mail <a href="mailto:info@flinksoftware.com" class="link-underline">info@flinksoftware.com</a></span></span></p>
+    </div>
+  </div>
+</section>
+
+
+
+    </main>
+    <footer class="bg-bg-muted text-ink">
+  <div class="wrap pt-12 pb-12 md:pt-16 md:pb-16">
+    <nav aria-label="Footer" class="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 lg:grid-cols-5 lg:gap-8">
+      <div>
+        <h2 class="font-semibold">Diensten</h2>
+        <ul class="mt-4 space-y-2 lg:mt-2">
+          <li><a href="/security-code-audit" class="link-underline decoration-transparent hover:decoration-current">Security</a></li>
+          <li><a href="/moderniseren" class="link-underline decoration-transparent hover:decoration-current">Moderniseren</a></li>
+          <li><a href="/inhuren" class="link-underline decoration-transparent hover:decoration-current">Inhuren</a></li>
+          <li><a href="/trainingen" class="link-underline decoration-transparent hover:decoration-current">Trainingen</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="font-semibold">Producten</h2>
+        <ul class="mt-4 space-y-2 lg:mt-2">
+          <li><a href="https://offerdesk.nl/?utm_source=flinksoftware.com&amp;utm_medium=referral&amp;utm_content=footer" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 link-underline decoration-transparent hover:decoration-current">OfferDesk<span class="sr-only"> (opent in een nieuw tabblad)</span><svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8 7H17V16"/></svg>
+
+</a></li>
+          <li><a href="https://fornelo.nl/?utm_source=flinksoftware.com&amp;utm_medium=referral&amp;utm_content=footer" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 link-underline decoration-transparent hover:decoration-current">Fornelo<span class="sr-only"> (opent in een nieuw tabblad)</span><svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8 7H17V16"/></svg>
+
+</a></li>
+        </ul>
+      </div>
+      <div class="col-span-2 md:col-span-1">
+        <h2 class="font-semibold">Contact</h2>
+        <ul class="mt-4 space-y-2 lg:mt-2">
+          <li><a href="mailto:info@flinksoftware.com" class="link-underline decoration-transparent hover:decoration-current">info@flinksoftware.com</a></li>
+          <li><a href="tel:+31246757990" class="link-underline decoration-transparent hover:decoration-current">024 675 79 90</a></li>
+          <li><a href="https://www.linkedin.com/company/flinksoftware/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 link-underline decoration-transparent hover:decoration-current">LinkedIn<span class="sr-only"> (opent in een nieuw tabblad)</span><svg class="size-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8 7H17V16"/></svg>
+
+</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="font-semibold">Kantoor</h2>
+        <address class="mt-4 not-italic lg:mt-2">
+          <a href="/bezoek" class="link-underline decoration-transparent hover:decoration-current">Hollandiaweg 3<br>6541 BL Nijmegen</a>
+        </address>
+      </div>
+      <div>
+        <h2 class="font-semibold">Juridisch</h2>
+        <ul class="mt-4 space-y-2 lg:mt-2">
+          <li><a href="/algemene-voorwaarden" class="link-underline decoration-transparent hover:decoration-current">Algemene voorwaarden</a></li>
+          <li><a href="/privacyverklaring" class="link-underline decoration-transparent hover:decoration-current">Privacyverklaring</a></li>
+          <li><a href="/cvd" class="link-underline decoration-transparent hover:decoration-current">CVD-beleid</a></li>
+          <li><a href="/ai" class="link-underline decoration-transparent hover:decoration-current">AI-verklaring</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="mt-10 text-primary md:mt-12">
+      <svg class="h-auto w-full" viewBox="0 0 698 100" fill="currentColor" aria-hidden="true" focusable="false"><path d="m50 15.2v11.3h-29.1v17.9h22.3v11.1h-22.3v29.5h-14v-69.8zm22.9273-4.2v74h-14v-74zm19.9321 12c-2.4667 0-4.5334-.7667-6.2-2.3-1.6-1.6-2.4-3.5667-2.4-5.9s.8-4.2667 2.4-5.80001c1.6666-1.59999 3.7333-2.39999 6.2-2.39999 2.4666 0 4.5.8 6.1 2.39999 1.6666 1.53331 2.4996 3.46671 2.4996 5.80001s-.833 4.3-2.4996 5.9c-1.6 1.5333-3.6334 2.3-6.1 2.3zm6.9 6.6v55.4h-14v-55.4zm43.5316-.8c6.6 0 11.934 2.1 16 6.3 4.067 4.1333 6.1 9.9333 6.1 17.4v32.5h-14v-30.6c0-4.4-1.1-7.7667-3.3-10.1-2.2-2.4-5.2-3.6-9-3.6-3.866 0-6.933 1.2-9.2 3.6-2.2 2.3333-3.3 5.7-3.3 10.1v30.6h-14v-55.4h14v6.9c1.867-2.4 4.234-4.2667 7.1-5.6 2.934-1.4 6.134-2.1 9.6-2.1zm67.214 56.2-18.8-23.6v23.6h-14v-74h14v42.1l18.6-23.5h18.2l-24.4 27.8 24.6 27.6zm72.526.7c-4.866 0-9.266-.8333-13.2-2.5-3.866-1.6667-6.933-4.0667-9.2-7.2-2.266-3.1333-3.433-6.8333-3.5-11.1h15c.2 2.8667 1.2 5.1333 3 6.8 1.867 1.6667 4.4 2.5 7.6 2.5 3.267 0 5.834-.7667 7.7-2.3 1.867-1.6 2.8-3.6667 2.8-6.2 0-2.0667-.633-3.7667-1.9-5.1-1.266-1.3333-2.866-2.3667-4.8-3.1-1.866-.8-4.466-1.6667-7.8-2.6-4.533-1.3333-8.233-2.6333-11.1-3.9-2.8-1.3333-5.233-3.3-7.3-5.9-2-2.6667-3-6.2-3-10.6 0-4.1333 1.034-7.7333 3.1-10.8 2.067-3.0667 4.967-5.4 8.7-7 3.734-1.6667 8-2.5 12.8-2.5 7.2 0 13.034 1.7667 17.5 5.3 4.534 3.4667 7.034 8.3333 7.5 14.6h-15.4c-.133-2.4-1.166-4.3667-3.1-5.9-1.866-1.6-4.366-2.4-7.5-2.4-2.733 0-4.933.7-6.6 2.1-1.6 1.4-2.4 3.4333-2.4 6.1 0 1.8667.6 3.4333 1.8 4.7 1.267 1.2 2.8 2.2 4.6 3 1.867.7333 4.467 1.6 7.8 2.6 4.534 1.3333 8.234 2.6667 11.1 4 2.867 1.3333 5.334 3.3333 7.4 6 2.067 2.6667 3.1 6.1667 3.1 10.5 0 3.7333-.966 7.2-2.9 10.4-1.933 3.2-4.766 5.7667-8.5 7.7-3.733 1.8667-8.166 2.8-13.3 2.8zm60.438.2c-5.334 0-10.134-1.1667-14.4-3.5-4.267-2.4-7.634-5.7667-10.1-10.1-2.4-4.3333-3.6-9.3333-3.6-15s1.233-10.6667 3.7-15c2.533-4.3333 5.966-7.6667 10.3-10 4.333-2.4 9.166-3.6 14.5-3.6 5.333 0 10.166 1.2 14.5 3.6 4.333 2.3333 7.733 5.6667 10.2 10 2.533 4.3333 3.8 9.3333 3.8 15s-1.3 10.6667-3.9 15c-2.534 4.3333-6 7.7-10.4 10.1-4.334 2.3333-9.2 3.5-14.6 3.5zm0-12.2c2.533 0 4.9-.6 7.1-1.8 2.266-1.2667 4.066-3.1333 5.4-5.6 1.333-2.4667 2-5.4667 2-9 0-5.2667-1.4-9.3-4.2-12.1-2.734-2.8667-6.1-4.3-10.1-4.3s-7.367 1.4333-10.1 4.3c-2.667 2.8-4 6.8333-4 12.1s1.3 9.3333 3.9 12.2c2.666 2.8 6 4.2 10 4.2zm63.569-32.6h-9.7v43.9h-14.2v-43.9h-6.3v-11.5h6.3v-2.8c0-6.8 1.934-11.8 5.8-15 3.867-3.2 9.7-4.7 17.5-4.5v11.8c-3.4-.0667-5.766.5-7.1 1.7-1.333 1.2-2 3.3667-2 6.5v2.3h9.7zm24.373 0v26.8c0 1.8667.433 3.2333 1.3 4.1.933.8 2.467 1.2 4.6 1.2h6.5v11.8h-8.8c-11.8 0-17.7-5.7333-17.7-17.2v-26.7h-6.6v-11.5h6.6v-13.7h14.1v13.7h12.4v11.5zm98.269-11.5-16.2 55.4h-15.1l-10.1-38.7-10.1 38.7h-15.2l-16.3-55.4h14.2l9.8 42.2 10.6-42.2h14.8l10.4 42.1 9.8-42.1zm2.975 27.5c0-5.6 1.1-10.5667 3.3-14.9 2.267-4.3333 5.3-7.6667 9.1-10 3.867-2.3333 8.167-3.5 12.9-3.5 4.134 0 7.734.8333 10.8 2.5 3.134 1.6667 5.634 3.7667 7.5 6.3v-7.9h14.1v55.4h-14.1v-8.1c-1.8 2.6-4.3 4.7667-7.5 6.5-3.133 1.6667-6.766 2.5-10.9 2.5-4.666 0-8.933-1.2-12.8-3.6-3.8-2.4-6.833-5.7667-9.1-10.1-2.2-4.4-3.3-9.4333-3.3-15.1zm43.6.2c0-3.4-.666-6.3-2-8.7-1.333-2.4667-3.133-4.3333-5.4-5.6-2.266-1.3333-4.7-2-7.3-2s-5 .6333-7.2 1.9-4 3.1333-5.4 5.6c-1.333 2.4-2 5.2667-2 8.6s.667 6.2667 2 8.8c1.4 2.4667 3.2 4.3667 5.4 5.7 2.267 1.3333 4.667 2 7.2 2 2.6 0 5.034-.6333 7.3-1.9 2.267-1.3333 4.067-3.2 5.4-5.6 1.334-2.4667 2-5.4 2-8.8zm40.774-19.1c1.8-2.9333 4.133-5.2333 7-6.9 2.933-1.6667 6.267-2.5 10-2.5v14.7h-3.7c-4.4 0-7.733 1.0333-10 3.1-2.2 2.0667-3.3 5.6667-3.3 10.8v27.6h-14v-55.4h14zm76.93 17.9c0 2-.134 3.8-.4 5.4h-40.5c.333 4 1.733 7.1333 4.2 9.4 2.466 2.2667 5.5 3.4 9.1 3.4 5.2 0 8.9-2.2333 11.1-6.7h15.1c-1.6 5.3333-4.667 9.7333-9.2 13.2-4.534 3.4-10.1 5.1-16.7 5.1-5.334 0-10.134-1.1667-14.4-3.5-4.2-2.4-7.5-5.7667-9.9-10.1-2.334-4.3333-3.5-9.3333-3.5-15 0-5.7333 1.166-10.7667 3.5-15.1 2.333-4.3333 5.6-7.6667 9.8-10s9.033-3.5 14.5-3.5c5.266 0 9.966 1.1333 14.1 3.4 4.2 2.2667 7.433 5.5 9.7 9.7 2.333 4.1333 3.5 8.9 3.5 14.3zm-14.5-4c-.067-3.6-1.367-6.4667-3.9-8.6-2.534-2.2-5.634-3.3-9.3-3.3-3.467 0-6.4 1.0667-8.8 3.2-2.334 2.0667-3.767 4.9667-4.3 8.7z"/></svg>
+
+    </div>
+    <div class="mt-10 flex flex-col gap-1 text-body-xs text-muted md:mt-12 md:flex-row md:gap-8">
+      <p>© 2026 Flink Software B.V.</p>
+      <p>KVK 94025711</p>
+      <p>Btw-id NL866609209B01</p>
+      <p>DUNS 965542492</p>
+    </div>
+  </div>
+</footer>
+
+  </body>
+</html>
